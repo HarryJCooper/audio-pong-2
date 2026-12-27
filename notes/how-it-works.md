@@ -1,6 +1,6 @@
 # How it works
 
-The page loads its scripts in this order: `data.js`, `court.js`, `foes.js`, `hrtf-renderer.js`, `engine.js`, `play.js`, `modes.js`, `audio-settings.js`, `online.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
+The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `hrtf-renderer.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
 
 ## The court (`court.js`)
 
@@ -10,14 +10,14 @@ Position and rules only. `x` runs from -1 to 1 across the court; `y` is 1 at the
 
 ## Sound (`engine.js`)
 
-- Everything is timed by the audio clock, so if the sound stops the game stops. `PB.onCut` shows the pause menu when that happens.
+- Everything is timed by the audio clock, so if the sound stops the game stops. `PB.onStall` tries to wake it, then shows the pause menu.
 - The ball has its own channel that skips the compressor. Speech, music and background drop as the ball arrives.
 - Direction uses the browser's own 3D sound by default. Players can choose one of two measured heads in settings.
-- `PB.play(name, options)` plays a sound, `PB.wait` waits on the audio clock, and `PB.cancel` stops the current scene. Anything still waiting after a cancel throws `PB.Stop`, which `AP.go` swallows. Load sounds through `PB.getPack`, `PB.get` and `PB.warm`, so a scene that was quit while loading stays quit.
+- `PB.play(name, options)` plays a sound, `PB.wait` waits on the audio clock, and `PB.cancel` stops the current scene. Anything still waiting after a cancel throws `PB.Stop`, which `AP.go` swallows. `PB.freezeGame` and `PB.thawGame` hold every sound where it is during a pause. Load sounds through `PB.getPack`, `PB.get` and `PB.warm`, so a scene that was quit while loading stays quit.
 
 ## The script (`data.js`)
 
-`PB.lines` is `{ id: [speaker, words] }`, and `PB.index` is `{ pack: { id: [first byte, length] } }`. Each pack is several complete mp3 files joined together. Line names carry meaning: `far_hi` greets you at the Farmer's, `phase_far_1` announces his second stage. Captions come from the same table, so every line is also readable.
+`PB.lines` is `{ id: [speaker, words] }`, and `PB.index` is `{ pack: { id: [first byte, length] } }`. Each pack is several complete mp3 files joined together, and is fetched when a mode first needs it, so the title page only waits for `main`. Line names carry meaning: `far_hi` greets you at the Farmer's, `phase_far_1` announces his second stage. Captions come from the same table, so every line is also readable.
 
 ## Balance
 
@@ -25,4 +25,4 @@ Position and rules only. `x` runs from -1 to 1 across the court; `y` is 1 at the
 
 ## Saved progress
 
-In the browser, under `pitch-black-audio-pong-2-improved`. Past online courts are saved too. Nothing about progress is sent anywhere.
+In the browser, under `pitch-black-audio-pong-2-improved`. Past online courts are saved too. `progress.js` downloads it as a file and reads one back, after checking it. Nothing about progress is sent anywhere.

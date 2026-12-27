@@ -13,7 +13,7 @@ await g.goto(link);await g.waitForSelector('#online:not([hidden])');await g.wait
 await Promise.all([h,g].map(p=>p.waitForFunction(()=>!document.getElementById('game').hidden,{},{timeout:60000})));console.log('both in the game');
 await h.evaluate(`(${bot})(true)`);await g.evaluate(`(${bot})(false)`);
 await h.waitForFunction(()=>AP.C?.score&&AP.C.score[0]+AP.C.score[1]>=2,{},{timeout:120000});console.log('mid match',JSON.stringify(await st(h)),JSON.stringify(await st(g)));
-await h.evaluate(()=>PB.onUnplug());await g.waitForFunction(()=>net.away===1,{},{timeout:9000});console.log('host unplugged: paused, friend told');await h.click('#resume');
+await h.evaluate(()=>AP.pause());await g.waitForFunction(()=>net.away===1,{},{timeout:9000});console.log('host paused, friend told');await h.click('#resume');
 await h.evaluate(()=>net.ws.close());await h.waitForFunction(()=>net.both,{},{timeout:30000});console.log('line dropped and came back');
 await h.waitForFunction(()=>net.s.wins[0]+net.s.wins[1]>=1,{},{timeout:150000});console.log('match over',JSON.stringify((await st(h)).wins),JSON.stringify((await st(g)).wins));
 await h.evaluate(()=>AP.pause());await h.click('#quit');await h.waitForTimeout(5000);console.log('after quit',await h.evaluate(()=>[net,document.getElementById('menu').hidden].join()),'friend:',(await st(g)).cap);

@@ -1,0 +1,564 @@
+{
+  "freesound/gate-1": {
+    "sha256": "6a00d7a68371eb25727cd47ff1bf34e61df597868ffe40833c41461899ef9cf4",
+    "path": "public/sounds/freesound/gate-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/eval/54269.wav",
+      "page": "https://freesound.org/s/54269/",
+      "by": "jaava73",
+      "license": "CC0 1.0"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/unlock-3": {
+    "sha256": "37fe07e273713e603a42a475eef89edae494de66ba35ae8fff3596fd2e6f34f6",
+    "path": "public/sounds/opengameart/unlock-3.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-11/fantasy-accessory-sfx-library/accessory/sfx/keyhole-lockbox-turn-03.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "822745": {
+    "title": "Foley_Creak_Wood_Floor_Sequence_Stereo",
+    "creator": "Nox_Sound",
+    "id": 822745,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/Nox_Sound/sounds/822745/",
+    "preview_url": "https://cdn.freesound.org/previews/822/822745_9250976-hq.ogg",
+    "sha256": "6144aef5109d3596520b2bba9cc1a2618a209e3a49e3deda57a11af1380e3b60"
+  },
+  "rpg-audio/metalClick": {
+    "sha256": "34ccc670a5947c02c38dddf192c08a071109f809d360fffd03840a2e6590fc69",
+    "path": "public/sounds/rpg-audio/metalClick.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney rpg-audio CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "freesound/porcelain-2": {
+    "sha256": "281c546a4c1f043f20975facd2e22878aa26c98301ab1434127418626318339d",
+    "path": "public/sounds/freesound/porcelain-2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/dev/322406.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "freesound/porcelain-1": {
+    "sha256": "9a12de1b22fa14528dc1b9018972d478a5c4b7333e99f232ec373e021ad66640",
+    "path": "public/sounds/freesound/porcelain-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/dev/322404.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/pour-2": {
+    "sha256": "568a454e87736d96bbf2d7c0c04bd9542427b50ff92bc810552d48247ec72fa0",
+    "path": "public/sounds/opengameart/pour-2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-6/teapot-sounds/pour_tea.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "freesound/porcelain-4": {
+    "sha256": "760dc73cd234647e119bd5ee6a0634901bb0aa1115dc7bb93279c9f5f0c3f327",
+    "path": "public/sounds/freesound/porcelain-4.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/dev/377044.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/plastic-3": {
+    "sha256": "e6e5119fa93781289699b5d5034584b005903741fd6b479f3791b36795413343",
+    "path": "public/sounds/opengameart/plastic-3.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/202-more-sound-effects/MoreSounds/Plastic/Plastic_03.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/unlock-1": {
+    "sha256": "4288d0773645e502b96172c43f6ffdd24783d24554a50f47f1563db0f5d9db03",
+    "path": "public/sounds/opengameart/unlock-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-9/100-cc0-sfx-2/sfx_100_v2/sfx100v2_lock_open_01.ogg"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/lever-2": {
+    "sha256": "f1f63ff0ce61c2bebda5a61ea0354464011981b5c403be9ea2bc21cd06941b8b",
+    "path": "public/sounds/opengameart/lever-2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/sfx-circuit-breaker/Circuit Breaker/switch off.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/lever-1": {
+    "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
+    "path": "public/sounds/opengameart/lever-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/sfx-circuit-breaker/Circuit Breaker/switch on.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/chain-1": {
+    "sha256": "1c20e4019567ab068cecb4c35186366a520603578eb732c318fdf1dd9ff03f40",
+    "path": "public/sounds/opengameart/chain-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/58-random-sound-effects/Sound Effects/Small_Chain_Rattle_01.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/wrench-1": {
+    "sha256": "61c5c636e516f09604fbab2670180493292999af5312148771e8e3fddd76242e",
+    "path": "public/sounds/opengameart/wrench-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - ratchet1.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/wrench-2": {
+    "sha256": "918f0ecaee7d789de14b6c7e97a2a505928d3df1163c82e8695e1d7773f40dce",
+    "path": "public/sounds/opengameart/wrench-2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - ratchet2.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "211667": {
+    "title": "Suzuki1250BanditStart.wav",
+    "creator": "Sclolex",
+    "id": 211667,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/Sclolex/sounds/211667/",
+    "preview_url": "https://cdn.freesound.org/previews/211/211667_985466-hq.ogg",
+    "sha256": "fa6ba29942e7ad32eb1a59dd0068e55ae4e12ef5f69424f021c5941ee5b633c9"
+  },
+  "338106": {
+    "title": "Footsteps, barefoot on wet tile.wav",
+    "creator": "SpliceSound",
+    "id": 338106,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/SpliceSound/sounds/338106/",
+    "preview_url": "https://cdn.freesound.org/previews/338/338106_1480854-hq.ogg",
+    "sha256": "2fe6a155022b7d24d02705389fc7b0c91f7c956fd0309541261fefa1f39718ee"
+  },
+  "480617": {
+    "title": "R10-31-Walking in Water.wav",
+    "creator": "craigsmith",
+    "id": 480617,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/craigsmith/sounds/480617/",
+    "preview_url": "https://cdn.freesound.org/previews/480/480617_2524442-hq.ogg",
+    "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e"
+  },
+  "freesound/drip-1": {
+    "sha256": "40170fdbb2562bf978b086a3322dd1a039f67086aaec24b07d2681c3a8a7535d",
+    "path": "public/sounds/freesound/drip-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/dev/371830.wav",
+      "page": "https://freesound.org/s/371830/",
+      "by": "Iamgiorgio",
+      "license": "CC0 1.0"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "freesound/matchstick-4": {
+    "sha256": "82a8391545b75495a28628cb40be99278dc2d3d519094bd56dc8212ff20838fa",
+    "path": "public/sounds/freesound/matchstick-4.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/dev/423809.wav",
+      "page": "https://freesound.org/s/423809/",
+      "by": "scalywhale",
+      "license": "CC0 1.0"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "freesound/matchstick-1": {
+    "sha256": "8bb0861c7cd5c12d92f1f1bd724116b4323f8281489945a62077ea1e0e15eba9",
+    "path": "public/sounds/freesound/matchstick-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/dev/423811.wav",
+      "page": "https://freesound.org/s/423811/",
+      "by": "scalywhale",
+      "license": "CC0 1.0"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "rpg-audio/bookOpen": {
+    "sha256": "996110c69a20fb6e319fe8ae47371301d9ea74959a5ae0e9d0a3f6061692cb31",
+    "path": "public/sounds/rpg-audio/bookOpen.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney rpg-audio CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "rpg-audio/bookFlip1": {
+    "sha256": "0337d0e0ad6558ed49ab16998d232d9e82ae3700f50a395ff720e0ee1e885089",
+    "path": "public/sounds/rpg-audio/bookFlip1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney rpg-audio CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "rpg-audio/bookClose": {
+    "sha256": "af9e6a5d1f30bbed1fc03d41d776e84911d6b3d8eacd08ec21d8787440265377",
+    "path": "public/sounds/rpg-audio/bookClose.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney rpg-audio CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/paper-3": {
+    "sha256": "4e3c3fdbf7de87deff68cfa19545638ab3ac6da2519447a265badfd468c11d91",
+    "path": "public/sounds/opengameart/paper-3.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Sound - 3.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/paper-1": {
+    "sha256": "6c30239e508cce437e771d6e13e9d053b7f2fb69e0bacce0d44df40da0272122",
+    "path": "public/sounds/opengameart/paper-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Sound - 1.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "freesound/gavel-1": {
+    "sha256": "5600094f664467f1fef5e51468c489e4a298f758938302d6d46aa68498500bc4",
+    "path": "public/sounds/freesound/gavel-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/eval/173941.wav",
+      "page": "https://freesound.org/s/173941/",
+      "by": "JohnsonBrandEditing",
+      "license": "CC0 1.0"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/paper-4": {
+    "sha256": "cfe1cc5913396bae27f939df87127ee602da41f64a21b16a77086412a888d44e",
+    "path": "public/sounds/opengameart/paper-4.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/paper_01.ogg"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/pencil-1": {
+    "sha256": "b9bc1dae19af0e59f044e58d715ba9f47f00784500f752d630504378722d8322",
+    "path": "public/sounds/opengameart/pencil-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-9/pencil-sounds/pencil/ogg/pencil_write.ogg"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/typewriter-4": {
+    "sha256": "ba370385e81d24450c780f06ae5eb67fa696397e8fbca7c517256f9cb3b45bed",
+    "path": "public/sounds/opengameart/typewriter-4.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter4.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/typewriter-3": {
+    "sha256": "95698d39e737f8e37b9598c14ba56093884c8100351740e453e96b11dae2aa9b",
+    "path": "public/sounds/opengameart/typewriter-3.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter3.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/typewriter-2": {
+    "sha256": "8ace7e8ed344f7be0b6b37c687426ef01dddd09fbdc42c3e6155d79e50d7adb8",
+    "path": "public/sounds/opengameart/typewriter-2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter2.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/paper-2": {
+    "sha256": "0a31f45ca26419b9efad7d131b2b048bbe95a733366ced8de7ddda5f2297b812",
+    "path": "public/sounds/opengameart/paper-2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Ripped - 1.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "rpg-audio/cloth3": {
+    "sha256": "3ecfc588fa733afe2911e6fc00d01b7129ae64242afebdce54ed21dab28d9db4",
+    "path": "public/sounds/rpg-audio/cloth3.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney rpg-audio CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "freesound/porcelain-5": {
+    "sha256": "2dd3383ea1a2d6807d5ef8286b2b15d5771524c3b576c48cf24e0b3c6d6ea3bd",
+    "path": "public/sounds/freesound/porcelain-5.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/dev/418523.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/dishes-2": {
+    "sha256": "59784df5c8f34fdd7add4e6dbcfc1c848c3681743ebe0f1b0316b07ff4cc829d",
+    "path": "public/sounds/opengameart/dishes-2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/dishes_04.ogg"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/chain-3": {
+    "sha256": "6e474f59f89cf4bda3a14813a975c6e788b28ce16f6df9972bc96993e77297e5",
+    "path": "public/sounds/opengameart/chain-3.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_03.ogg"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/chain-2": {
+    "sha256": "43bcf6dbfe70366f9f3dd685518f00fe961e90bd412c90342a31b1848607b704",
+    "path": "public/sounds/opengameart/chain-2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_01.ogg"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "rpg-audio/clothBelt2": {
+    "sha256": "fb611f0bf96cd3ff717ed905f37957105039235ea89febe214a9d4834d27058a",
+    "path": "public/sounds/rpg-audio/clothBelt2.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney rpg-audio CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "rpg-audio/clothBelt": {
+    "sha256": "f56d15b0d4ced4f603af2102171fe99eb7902db029544fc281f73fca2df4f922",
+    "path": "public/sounds/rpg-audio/clothBelt.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney rpg-audio CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/rain-3": {
+    "sha256": "68f70ba1d3f77fe1bb4bab53a3671e48b501fe459c2dc4a32bf6fb8dafbe6166",
+    "path": "public/sounds/opengameart/rain-3.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-10/30-cc0-sfx-loops/sfx_loops/rain.ogg"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "freesound/traffic-4": {
+    "sha256": "1387cc3727fcaa8b16d836b403b83e4e5044975a8437d418c0b761e2c24463a3",
+    "path": "public/sounds/freesound/traffic-4.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "fsd50k/dev/251960.wav",
+      "page": "https://freesound.org/s/251960/",
+      "by": "cliftonmcarlson",
+      "license": "CC0 1.0"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "170506": {
+    "title": "Footsteps, Tile, Male Sneakers, Slow Pace.wav",
+    "creator": "SpliceSound",
+    "id": 170506,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/SpliceSound/sounds/170506/",
+    "preview_url": "https://cdn.freesound.org/previews/170/170506_1480854-hq.ogg",
+    "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f"
+  },
+  "778502": {
+    "title": "Cloth_And_Shoes_On_Concrete_22",
+    "creator": "BlondPanda",
+    "id": 778502,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/BlondPanda/sounds/778502/",
+    "preview_url": "https://cdn.freesound.org/previews/778/778502_8927049-hq.ogg",
+    "sha256": "4c21d1a8d8ab5874a1699c3abd616cb15444e188d829527145cee1ade9f6f5c5"
+  },
+  "impact-sounds/impactPlank_medium_000": {
+    "sha256": "97c87acf8b627c19533f89cfe645081c7fdf40836187ca8fe9e448e8279eacd4",
+    "path": "public/sounds/impact-sounds/impactPlank_medium_000.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney impact-sounds CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "rpg-audio/metalLatch": {
+    "sha256": "2263714427627e3795e7e8b7ceb61a49fb9e965f6f670f4567c21eb88783efab",
+    "path": "public/sounds/rpg-audio/metalLatch.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney rpg-audio CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "interface-sounds/switch_004": {
+    "sha256": "8da5383d55829c1f1676d7d8e200668d5549d1ae3138527f07a4d9c292135407",
+    "path": "public/sounds/interface-sounds/switch_004.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney interface-sounds CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/hiss-3": {
+    "sha256": "b17a6b07c89314f2801d46f2c202017894db10b0bdab3f2d20abf25471a7b6fb",
+    "path": "public/sounds/opengameart/hiss-3.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-12/steam-release-sounds/steam_hisses/steam hisses - Marker #3.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "interface-sounds/switch_005": {
+    "sha256": "2c46e49fc2d1c3a129f937cf95983922d40064e65ea2eb2eae7304981220f2c2",
+    "path": "public/sounds/interface-sounds/switch_005.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "Kenney interface-sounds CC0 effects, cited by the package README"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  },
+  "opengameart/hiss-1": {
+    "sha256": "a5df612bd8473af5a7516d0ce9702118c79823b76087a4acb178e8c31f7e9b4e",
+    "path": "public/sounds/opengameart/hiss-1.mp3",
+    "package": "game-sound-effects@0.2.6",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "lineage": {
+      "from": "zuujis-cc0/opengameart-sound-effect-12/steam-release-sounds/steam_hisses/steam hisses - Marker #1.wav"
+    },
+    "archive_sha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020"
+  }
+}

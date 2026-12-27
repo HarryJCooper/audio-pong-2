@@ -74,10 +74,109 @@ const ap2phases = {
   ]
 };
 for (const foe of globalThis.FOES) foe.phases = ap2phases[foe.id];
+// These are habits, never corrections to a ball that's already moving.
+// A player can learn them by ear, then play against what the rival expects.
+// The court still bounds travel, handles banks and announces actual effects.
+function rivalShot(c,b,stroke){
+  const {foeId:id,f,phaseStage:stage,p,q}=c;
+  const fromCentre=Math.sign(p.x)||1;
+  const prev=c.lastTarget;
+  const cross=-fromCentre;
+  const edge=(sign,near=.36,far=.82)=>sign*c.r(near,far);
+  const favour=c.rand();
+  const turn=(c.exchanges||0)+1;
+  const opening=turn===1;
+  const soft=c.level===0;
+  let {target,bank,hush}=stroke;
+  // Their recovery is audible in the same shoes as their ordinary chase.
+  // Pick a defensive position before seeing where the next shot goes.
+  const side=Math.sign(b.x)||cross;
+  c.guardX=0;
+  switch(id){
+    case 'far':
+      // A slow, clean first exchange. Later the Farmer plays down
+      // the side Brenda has just left open.
+      if(opening){
+        const near=c.sheep.x>0?-1:1;
+        target=edge(near,.43,.61);
+        bank=false;
+      }
+      else if(favour<.53)target=edge(c.sheep.x>0?-1:1,.31,.76);
+      c.guardX=c.sheep.x>0?-.37:.37;
+      break;
+    case 'mau':
+      // Where the paddle is sliding to is an invitation to wrong-foot it.
+      if(stage>0&&favour<.56)target=edge(Math.abs(p.v)>.45?-Math.sign(p.v):cross,.32,soft?.64:.76);
+      break;
+    case 'sla':
+      // Set up the corner with a slow feed. Spend a coin down the line.
+      c.guardX=side*(stroke.turbo?.56:.39);
+      if(stroke.turbo){target=edge(Math.sign(q.x)||cross,.46,.84);bank=false;}
+      else if(favour<.54)target=edge(cross,.33,.77);
+      break;
+    case 'don':
+      // Leave a clear, straight test of the gearbox before adding banks.
+      if(opening){bank=false;target=edge(cross,.33,.66);}
+      if(favour<.64&&c.lastGear!==undefined)b.plan.gearUp=!c.lastGear;
+      c.lastGear=b.plan.gearUp;
+      c.guardX=side*(c.lastGear?.34:.13);
+      break;
+    case 'meg':
+      // Gerald's legs shift his weight. Half his shots land on the side
+      // of the opening he just covered. The gap itself has moved on.
+      if(favour<.48)target=edge(c.gap.x>0?1:-1,.27,.65);
+      break;
+    case 'sis':
+      // A plain shot, then the bell. No second hush without an audible
+      // answer in between. The first quiet ball goes straight.
+      hush=!c.lastHush&&(turn===2||!opening&&hush);
+      if(hush&&(!c.heardHush||soft))bank=false;
+      if(hush)c.heardHush=true;
+      c.lastHush=hush;
+      if(hush)c.guardX=q.x;
+      break;
+    case 'off':
+      // Nine on the left prefers the low ball, Nine on the right the high.
+      if(favour<.64)target=edge(b.id===1?1:-1,.26,.69);
+      break;
+    case 'dir':
+      // A conservative real shot, with the assistants free to run wide.
+      if(favour<.56)target=edge(cross,.22,.64);
+      // Cover the line only after seeing it twice.
+      if(c.lastLane===side)c.guardX=.41*side;
+      c.lastLane=side;
+      break;
+    case 'mum':
+      // She knows the corner you keep returning to. The advice remains
+      // independent of whether the ball really goes back there.
+      if(prev!==undefined&&favour<.40){target=prev;bank=false;}
+      c.guardX=side*.44;
+      break;
+    case 'emp':
+      // An arbitrary decree, the exact same placement. Only the listener's
+      // response has to change. A mounted Emperor aims further out.
+      if(f.flip&&prev!==undefined&&c.rally<=1){target=prev;bank=false;}
+      else if(f.horse&&favour<.67)target=edge(cross,.48,.91);
+      c.guardX=f.horse?side*.51:0;
+      break;
+    case 'cln':
+      // Colin's learned from the player, too. Give a deliberate placement
+      // straight back down its line. He can still be beaten to the corner.
+      if(stroke.placed&&favour<.75){target=b.x*.80;bank=false;}
+      else if(favour<.36)target=edge(cross,.36,.84);
+      if(f.hush&&c.rally<=1){hush=true;bank=false;}
+      if(stroke.placed)c.favouredSide=side;
+      c.guardX=hush?q.x:(c.favouredSide||0)*.38;
+      break;
+  }
+  c.exchanges=turn;
+  return {target,bank,hush};
+}
+
 /* Gentle, Standard, Sharp */
 globalThis.DIFF = [
   { T: 1.3, w: .32, err: 1.2, smashWin: .23 },
   { T: 1, w: .25, err: 1, smashWin: .18 },
   { T: .78, w: .21, err: .704, smashWin: .13 },
 ];
-if (typeof module !== 'undefined') module.exports = { FOES: globalThis.FOES, DIFF: globalThis.DIFF };
+if (typeof module !== 'undefined') module.exports = { FOES: globalThis.FOES, DIFF: globalThis.DIFF, rivalShot };

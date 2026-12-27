@@ -4,7 +4,7 @@ A game of tennis you play entirely by ear. You are the paddle. The ball beeps wh
 
 There are eleven opponents with voices, tricks and arenas of their own, plus a school, four side games, a shop, trophies, two players sharing one pair of headphones, and online matches where you send a friend a link and trash-talk each other. It is the sequel to Purple Jam's *Pitch Black: Audio Pong* (2020).
 
-The game is plain JavaScript with no build step. This is version 2.0.0, the version that is online.
+The game is plain JavaScript with no build step. This is version 2.1.0. [notes/history.md](notes/history.md) says what changed.
 
 ## Play it
 
@@ -32,7 +32,9 @@ Either way, open http://127.0.0.1:8787/. Opening `index.html` as a file does not
 | `site/court.js` | Ball and paddle physics. No sound, no screen, so it runs in Node |
 | `site/engine.js`, `hrtf-renderer.js`, `hrtf/` | Sound: positions, mixing, loading, measured ears |
 | `site/online.js`, `voice-worklet.js` | Online matches and live voice |
-| `site/data.js`, `site/audio/` | Every line, and the 809 sounds, joined into packs |
+| `site/data.js`, `site/audio/` | Every line, and the 920 sounds, joined into packs |
+| `site/places.js`, `radio.js`, `duo.js`, `progress.js` | Room sounds, Dusklight FM, two-player cues, and moving saved progress |
+| `site/court.css` | How the page looks |
 | `server/` | The match server, a Cloudflare Worker |
 | `voices/` | The script, the voice descriptions, and the tools that record them |
 | `sounds/`, `tools/clips.py` | How the effects and music were made, and how to change a sound |

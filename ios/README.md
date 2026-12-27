@@ -2,19 +2,7 @@
 
 A thin wrapper that carries the whole game inside it, so it plays with no signal. Swift files are in `Shared/`.
 
-On every build, `copy-web.sh` copies `../site` into the app and applies `app.patch`, the changes only the app needs:
-
-- it notices when iOS stops the sound (a call, Siri, an alarm) and shows the pause menu instead of freezing
-- it pauses when headphones are unplugged
-- it looks for the match server again when the signal comes back
-- small wording and layout fixes
-
-So change the game in `site/`, not here. If a change to `site/` clashes with the patch, the build stops. To remake the patch:
-
-```sh
-cp -R ../site /tmp/a && ./copy-web.sh /tmp/b      # b is the app's version. Fix whatever failed in b
-cd /tmp && diff -ru a b > app.patch               # keep AP_SERVER="__SERVER__" in the result
-```
+On every build, `copy-web.sh` copies `../site` into the app and tells it where the match server is. The game itself is the same as on the website, so change it in `site/`, not here.
 
 ## Build and install
 

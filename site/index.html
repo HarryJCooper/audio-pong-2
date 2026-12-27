@@ -1,56 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Pitch Black Audio Pong 2</title>
 <meta name="claude:search" content="A comedy audio game played by ear with headphones: Pitch Black Audio Pong 2, a sequel to an audio-only pong. The player is a paddle who fights eleven voiced opponents by listening to a beeping ball, with insults, a goose, a shop, endless mode, a talking brick wall, a be-the-ball stage and a two-player mode that shares one pair of headphones. The title screen is a red poster of a wooden paddle and a screaming ball. An accessible arcade sports game.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
-<style>
-@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one.woff2);font-display:swap}@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-400.woff2);font-display:swap}@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(fonts/atkinson-700.woff2);font-display:swap}
-:root{color-scheme:dark;--bg:#2a0b14;--deep:#16060b;--ink:#fff3e2;--dim:#e3b9ae;--red:#e2402b;--wood:#f0b35f}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer;min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#art{background:var(--red);height:min(50vh,520px);overflow:hidden}#art svg{display:block;width:100%;height:100%}
-.in{max-width:1000px;margin:0 auto;padding:0 max(20px,4vw) 56px}
-h1{font:400 clamp(38px,8.4vw,84px)/.98 "Bowlby One",Impact,sans-serif;margin:-.42em 0 14px;position:relative;text-wrap:balance}
-.go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:center}.go p{margin:0;max-width:52ch}
-#begin{background:var(--wood);color:#2a0b14;font:400 26px/1 "Bowlby One",Impact,sans-serif;padding:20px 44px;border-radius:14px 14px 30px 30px;box-shadow:0 7px 0 #a8682a}#begin:active{transform:translateY(5px);box-shadow:0 2px 0 #a8682a}#begin:disabled{opacity:.6}
-#ready{min-height:1.6em;color:var(--dim);margin-top:10px}label{display:inline-flex;align-items:center;gap:12px;min-height:44px}input{width:22px;height:22px;accent-color:var(--wood)}
-h2{font:400 25px/1.15 "Bowlby One",Impact,sans-serif;margin:36px 0 12px}
-#modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 36px;margin:0;padding:0;list-style:none}#modes b{display:block}#modes li{color:var(--dim)}#modes b{color:var(--ink)}
-dl{margin:0;display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:8px 18px}dt{font-weight:700}dd{margin:0;color:var(--dim)}a{color:var(--wood)}
-@media(max-width:640px){.go{grid-template-columns:1fr}#begin{width:100%;margin-top:12px}#art{height:42vh}.pa{transform:translate(182px,52px) scale(.8)}.co{transform:translate(50px,20px) scale(.9)}}
-/* the game: a scoreboard nobody can see, and big things to hold */
-#game{position:fixed;inset:0;background:#000;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,1.9fr);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
-#top{display:flex;justify-content:space-between}#top button{background:none;color:var(--dim);padding:10px 18px}
-#board{display:grid;grid-template-columns:minmax(56px,1fr) minmax(0,5fr) minmax(56px,1fr);align-items:center;padding:0 16px;max-width:1000px;width:100%;margin:0 auto}
-#sa,#sb{font:400 clamp(44px,11vw,104px)/1 "Bowlby One",Impact,sans-serif;color:var(--wood);text-align:center}#sb{color:var(--red)}
-#mid{text-align:center;padding:0 10px}#who{color:var(--dim);min-height:1.5em}#cap{font-size:20px;line-height:1.4;text-wrap:balance}#cap p{margin:4px 0}#cap b{color:var(--wood)}
-#pad{display:grid;gap:10px;padding:10px;grid-template-columns:1fr 1fr;grid-template-rows:.7fr 1.5fr 1fr;grid-template-areas:"U U" "L R" "A A";max-width:1100px;width:100%;margin:0 auto}
-#pad button{position:relative;overflow:hidden;background:#1d080e;border-radius:18px;font-size:21px;font-weight:700;touch-action:none;color:var(--ink)}
-#kL{grid-area:L}#kR{grid-area:R}#kA{grid-area:A;border-radius:18px 18px 44px 44px!important}#kU{grid-area:U}#pad button:disabled{background:none;color:#0000}
-#pad button.on{background:var(--red)}#meter{position:absolute;inset:auto auto 0 0;height:8px;width:0;background:var(--wood)}#kU.hot{background:var(--wood)!important;color:#2a0b14!important}
-#duo{display:grid;grid-template-rows:1fr 1fr;gap:10px;padding:10px}#duo div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}#duo div:first-child{transform:rotate(180deg)}#duo button{background:#1d080e;border-radius:18px;font-weight:700;touch-action:none}#duo button.on{background:var(--red)}
-#menu{position:absolute;inset:0;background:#000d;display:grid;place-content:center;gap:14px;padding:24px}#menu h2{margin:0;font-size:44px}#menu button{background:#3a1019;border-radius:12px;padding:12px 40px;font-weight:700}#resume{background:var(--wood)!important;color:#2a0b14}
-body[data-gfx="2"] #game{background:radial-gradient(circle at 50% 30%,#030303,#000)}
-@media(max-height:520px){#game{grid-template-rows:auto auto minmax(0,1fr)}#cap{font-size:16px}#pad{grid-template-columns:1fr 1.2fr 1.2fr 1fr;grid-template-rows:1fr;grid-template-areas:"L U A R"}#top button{min-height:40px;padding:4px 16px}#sa,#sb{font-size:36px}}
-/* Compact, native controls for touch and keyboard users. */
-.quick-actions{margin-top:18px}.quick-actions h2{margin:0 0 12px}.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}.quick-grid button{border:1px solid #c36a53;background:#4b1620;border-radius:12px;color:var(--ink);padding:10px 14px;font-weight:700;text-align:center}.quick-grid button:active{background:#723033}.audio-options{margin:18px 0 8px;border:1px solid #9b5449;border-radius:14px;padding:12px 14px;background:#210810}.audio-options summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}.audio-options p{margin:0 0 10px;color:var(--dim);font-size:15px;line-height:1.35}.sound-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 20px}.sound-settings label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font-size:16px;min-height:36px}.sound-settings input[type=range],.sound-settings select{grid-column:1/-1;width:100%;min-height:38px;accent-color:var(--wood)}.sound-settings output{font-variant-numeric:tabular-nums;color:var(--wood)}.sound-settings select{padding:8px;background:#3a1019;color:var(--ink);border:1px solid #a56753;border-radius:8px;font:inherit}.sound-settings .wide{grid-column:1/-1}.sound-settings [role=status]{grid-column:1/-1;min-height:1.2em;color:var(--dim)}.pause-options{margin:0;max-width:580px;max-height:45vh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}.pause-options .sound-settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}.pause-options[open]{max-height:50vh}#menu{overflow-y:auto;touch-action:pan-y;place-content:safe center}#menu .pause-options input,#menu .pause-options select{touch-action:auto}.quick-grid button:disabled{opacity:.5}.audio-options select:disabled{opacity:.6}
-@media(max-width:480px){.pause-options .sound-settings{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.quick-grid button{font-size:15px;padding:9px 6px}}@media(max-height:520px){#menu{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px;overflow:auto;gap:8px}#menu h2{font-size:26px}.pause-options{width:min(560px,100%);max-height:50vh}}
-</style><style>
-#oopen{display:block;width:100%;margin-top:18px;background:var(--red);font:400 21px/1.1 "Bowlby One",Impact,sans-serif;padding:18px 24px;border-radius:14px;box-shadow:0 6px 0 #8c1d10}#oopen:active{transform:translateY(4px);box-shadow:0 2px 0 #8c1d10}
-#online{margin:22px 0 10px;border:2px solid var(--wood);border-radius:18px;padding:20px clamp(16px,3vw,28px) 24px;background:var(--deep)}#online h2{margin:0 0 8px;font-size:clamp(25px,5vw,36px)}#online h2:focus{outline:none}#online p{margin:0 0 14px;max-width:60ch;color:var(--dim)}
-#oform label,#oinvite label{display:grid;gap:4px;min-height:0;font-weight:700}.ofields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 20px;margin-bottom:18px}#ohostonly{display:contents}#ohostonly[hidden]{display:none!important}
-#online input,#online select{width:100%;height:auto;min-height:48px;padding:10px 12px;background:#3a1019;color:var(--ink);border:1px solid #a56753;border-radius:10px;font:inherit;font-weight:400}#online small{font-weight:400;color:var(--dim)}
-.oacts{display:flex;flex-wrap:wrap;gap:12px}.oacts button,#opastlist button{background:#4b1620;border:1px solid #c36a53;border-radius:12px;padding:12px 22px;font-weight:700}.oacts .main{background:var(--wood);color:#2a0b14;border-color:var(--wood);font:400 20px/1 "Bowlby One",Impact,sans-serif;padding:16px 28px}#ostat{min-height:1.6em;margin-top:14px;font-weight:700}
-#opast h3{margin:22px 0 8px;font-size:17px}#opastlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}#opastlist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}#opastlist span{color:var(--dim)}
-body.guest .go,body.guest .quick-actions,body.guest #oopen{display:none}#top button.only-online{color:var(--ink)}#omic.hot{color:#2a0b14!important;background:var(--wood)!important;border-radius:0 0 12px 12px}
-@media(max-width:480px){#top button{padding:10px 12px}.oacts button{width:100%}}
-</style>
+<meta name="theme-color" content="#270a13">
+<link rel="stylesheet" href="court.css">
 <meta property="og:title" content="Pitch Black Audio Pong 2"><meta property="og:description" content="Table tennis you play by ear. Bring headphones and a thick skin."><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 </head><body>
 <main id="home">
-<div id="art"><svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<div class="opening"><div id="art"><svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#f7c373"/><stop offset="1" stop-color="#dd8f3f"/></linearGradient><clipPath id="pc"><rect x="-120" y="-215" width="240" height="330" rx="70"/></clipPath></defs>
 <path fill="#c9301f" d="M640 250L-60 -60H120ZM640 250L300 -60H470ZM640 250L650 -60H820ZM640 250L1010 -60H1260ZM640 250L1260 90V250ZM640 250L-60 130V300Z"/>
 <circle cx="640" cy="250" r="196" fill="#12050a"/>
@@ -61,29 +19,118 @@ body.guest .go,body.guest .quick-actions,body.guest #oopen{display:none}#top but
 <g clip-path="url(#pc)"><path fill="#c6762f" d="M70 -220H130V120H44Q92 -40 70 -220Z"/><path d="M-70 -220Q-96 -60 -60 120M-20 -220Q-34 -150 -24 -110M34 -220Q22 -170 34 -120M-24 80Q-30 100 -24 120M24 84Q30 100 24 120" stroke="#b96b2b" stroke-width="5" fill="none"/></g>
 <path d="M-74 -62Q-48 -40 -22 -62M22 -62Q48 -40 74 -62" stroke="#2a0b14" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-84 -104L-24 -92M84 -104L24 -92" stroke="#2a0b14" stroke-width="10" stroke-linecap="round"/><rect x="-58" y="-2" width="116" height="50" rx="22" fill="#2a0b14"/><path fill="#fff3e2" d="M-48 6H48V21H-48ZM-48 26H48V40H-48Z"/><path stroke="#2a0b14" stroke-width="4" d="M-24 6V40M0 6V40M24 6V40"/></g></g>
 <g class="co"><g transform="translate(866 212)"><path stroke="#ffd9b8" stroke-width="9" stroke-linecap="round" d="M96 -48L196 -92M110 -8L236 -22M102 36L190 50"/><circle r="84" fill="#fff3e2"/><path fill="#f0cdb4" d="M52 -66A84 84 0 1 1 -58 60A92 92 0 0 0 52 -66Z"/><circle cx="-40" cy="-24" r="17" fill="#2a0b14"/><circle cx="16" cy="-28" r="17" fill="#2a0b14"/><circle cx="-45" cy="-30" r="5" fill="#fff"/><circle cx="11" cy="-34" r="5" fill="#fff"/><path d="M-66 -54L-34 -62M8 -68L40 -58" stroke="#2a0b14" stroke-width="7" stroke-linecap="round"/><ellipse cx="-14" cy="33" rx="27" ry="31" fill="#2a0b14"/><ellipse cx="-14" cy="50" rx="17" ry="12" fill="#e2402b"/></g></g>
-<g transform="translate(1040 420)"><path fill="#fff3e2" d="M-86 40Q-70 -26 14 -18Q26 -22 24 -60L20 -128Q20 -160 50 -160Q78 -160 76 -132L70 -40Q74 40 8 62Q-60 72 -104 26Z"/><path fill="#e3bfa9" d="M-60 30Q-20 -10 34 14Q14 54 -30 52Z"/><path fill="#f0a02c" d="M20 -148L-34 -158L18 -130ZM22 -126L-22 -118L28 -114Z"/><circle cx="44" cy="-140" r="6" fill="#2a0b14"/><path d="M32 -156L54 -150" stroke="#2a0b14" stroke-width="5" stroke-linecap="round"/><path d="M-16 62V108M26 58V108" stroke="#f0a02c" stroke-width="10"/><path fill="#f0a02c" d="M-44 114L-10 100V114ZM-2 114L32 100V114Z"/></g>
+<g class="goose"><g transform="translate(1040 420)"><path fill="#fff3e2" d="M-86 40Q-70 -26 14 -18Q26 -22 24 -60L20 -128Q20 -160 50 -160Q78 -160 76 -132L70 -40Q74 40 8 62Q-60 72 -104 26Z"/><path fill="#e3bfa9" d="M-60 30Q-20 -10 34 14Q14 54 -30 52Z"/><path fill="#f0a02c" d="M20 -148L-34 -158L18 -130ZM22 -126L-22 -118L28 -114Z"/><circle cx="44" cy="-140" r="6" fill="#2a0b14"/><path d="M32 -156L54 -150" stroke="#2a0b14" stroke-width="5" stroke-linecap="round"/><path d="M-16 62V108M26 58V108" stroke="#f0a02c" stroke-width="10"/><path fill="#f0a02c" d="M-44 114L-10 100V114ZM-2 114L32 100V114Z"/></g></g>
 </svg></div>
-<div class="in"><h1>Pitch Black<br>Audio Pong 2</h1>
+<div class="club">
+<h1><span>Pitch Black</span>Audio Pong 2</h1>
 <section id="online" aria-labelledby="ohead" hidden><h2 id="ohead" tabindex="-1">Play a friend online</h2><p id="osay"></p>
 <form id="oform"><div class="ofields"><label>Your name<input id="oname" maxlength="20" autocomplete="nickname" placeholder="What they call you"></label><label>Who shouts your insults<select id="omouth"></select></label><label>Your special<select id="ospecial"></select></label><label>Your microphone<select id="omicmode"></select><small>Wireless headphones sounding flat? Choose between points only.</small></label><div id="ohostonly"><label>Where you play first<select id="oplace"></select></label><label>Speed<select id="ospeed"></select></label></div></div>
 <div class="oacts"><button class="main" id="omake" type="submit">Make my link</button><button id="oprac" type="button" hidden>Practise first, then join</button><button id="oback" type="button">Not now</button></div>
 <p style="margin:14px 0 0">Your voice goes to the other player and nowhere else. It is never recorded.</p><div id="opast" hidden><h3>Unfinished business</h3><ul id="opastlist"></ul></div></form>
 <div id="oroom" hidden><div id="oinvite"><label>Your link<input id="olink" readonly></label><div class="oacts" style="margin-top:12px"><button class="main" id="oshare" type="button">Share the link</button><button class="main" id="ocopy" type="button">Copy the link</button></div><p style="margin:14px 0 0">Only the first person to open it can play you. It keeps working, so you can both come back to it another day.</p></div><div class="oacts" style="margin-top:14px"><button class="main" id="oplay" type="button" hidden>Start the match</button><button id="ostop" type="button">Close the court</button></div></div>
 <div id="ostat" role="status"></div></section>
-<div class="go"><p>You are still the paddle. Beat eleven ridiculous opponents by ear alone, and maybe get turned back into a person. There is nothing to look at after this page, so put your headphones on, right way round.</p><button id="begin" type="button">Play</button></div>
-<button id="oopen" type="button" hidden>Play a friend online</button><div id="ready" role="status"></div><section class="quick-actions" aria-label="Jump straight in"><h2>Jump straight in</h2><div class="quick-grid"><button type="button" data-mode-start="quick">Quick match</button><button type="button" data-mode-start="practice">Practice</button><button type="button" data-mode-start="advancedSchool">Advanced school</button><button type="button" data-mode-start="calibrate">Headphone calibration</button><button type="button" data-mode-start="duo">Two players</button><button type="button" data-mode-start="duoCalibration">Two-player calibration</button></div></section>
-<details class="audio-options" data-audio-settings><summary>Audio and accessibility settings</summary><p>Find the mix and directional cues that work best for your ears. Measured HRTF profiles are alternatives, not guaranteed to suit everyone.</p><div class="sound-settings"></div></details><label for="caps"><input type="checkbox" id="caps"> Show captions while playing</label>
-<h2>What is in here</h2><ul id="modes"><li><b>The Dusklight Open</b> Eleven opponents, each with a dirty trick, an insult to answer and an arena of their own. Two endings.</li><li><b>Paddle School</b> Get straight into a return and smash; try optional advanced drills for banks, spin and placement.</li><li><b>Endless</b> Three lives. The rules change every eight hits.</li><li><b>The Wall</b> Fifteen bricks who would rather you didn't.</li><li><b>Be the ball</b> Fly down an air vent full of paddles.</li><li><b>Silly rules</b> Ruin any match you have won, ten different ways.</li><li><b>Play a friend online</b> Send a link. Talk over each other. The loser picks where you play next, and what goes wrong there.</li><li><b>Two players</b> One pair of headphones, one ear each. Calibrate before the match.</li><li><b>Nan's shop and the trophy cabinet</b> Spend biscuits. Win sixteen pointless prizes.</li></ul>
-<h2>Controls</h2><dl><dt>Slide</dt><dd>Hold the left or right arrow, A or D, or the big Left and Right buttons.</dd><dt>Swing</dt><dd>Space or Enter, just as the ball arrives. The ball bounces off you anyway, but a swing on time is a smash.</dd><dt>Aim</dt><dd>Keep holding left or right as the ball hits you.</dd><dt>Special</dt><dd>Up arrow or W, once your fury is full.</dd><dt>Other keys</dt><dd>S or the down arrow says the score. H repeats the question. Escape pauses.</dd><dt>Online</dt><dd>T throws an insult. M turns your microphone on and off. Between points, left is an insult, right is a boast, and the middle says you are ready.</dd><dt>Listening</dt><dd>Fast, high beeps mean the ball is close. The alignment sparkle predicts the ball’s landing; the final approach has a distinct smash-ready cue.</dd></dl>
-<h2>Credits</h2><dl><dt>Original game</dt><dd>Pitch Black: Audio Pong by Purple Jam, 2020.</dd><dt>Effects</dt><dd><a href="https://kenney.nl">Kenney</a>, <a href="https://opengameart.org">OpenGameArt</a> and <a href="https://freesound.org">Freesound</a> authors, through <a href="https://www.npmjs.com/package/game-sound-effects">game-sound-effects</a>, CC0. Some drums from the <a href="https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples">Sonic Pi samples</a>, CC0.</dd><dt>Places</dt><dd>New arena soundscapes made from individually documented CC0 recordings and original synthesis.</dd><dt>Voices</dt><dd>Computer voices made with <a href="https://github.com/QwenLM/Qwen3-TTS">Qwen3-TTS</a> VoiceDesign, the model used in Pitch Black episode 2, from written character descriptions. The crowd reactions use new bespoke Qwen VoiceDesign voices and documented CC0 applause. The model is Apache 2.0. These voices do not copy the original cast.</dd><dt>Music</dt><dd>Written for this game. It is one tune in thirteen hats, with traceable CC0 source samples.</dd><dt>Measured HRTFs</dt><dd>University of York SADIE II, Apache 2.0. <a href="hrtf/NOTICE.txt">Notices</a> and <a href="hrtf/LICENSE.txt">licence</a>.</dd><dt>Open fonts</dt><dd><a href="rights/AtkinsonHyperlegible-OFL.txt">Atkinson Hyperlegible</a> and <a href="rights/BowlbyOne-OFL.txt">Bowlby One</a>, SIL OFL 1.1.</dd><dt>Audio decoder</dt><dd>Optional <a href="mp3-decoder/NOTICE.txt">minimp3-wasm</a>, Apache 2.0 wrapper and CC0 decoder.</dd><dt>Asset rights</dt><dd><a href="rights/release-asset-register.json">Per-asset register</a>. </dd></dl>
+<div class="go">
+<p>You’re still a paddle. Beat eleven opponents by ear to win your body back.</p>
+<button id="begin" type="button"><span>Play</span><span id="startHint">Learn the controls</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L17 12 7 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></button>
+</div>
+<div id="ready" role="status"></div>
+<p data-save-issue role="status" hidden></p>
+<div id="soundNotice" hidden>
+<p role="status"></p>
+<button id="adjustSound" type="button">Adjust sound</button>
+</div>
+<dialog id="preparing" aria-labelledby="openingMode" aria-describedby="openingStatus">
+<h2 id="openingMode"></h2>
+<p id="openingStatus" role="status">Loading sounds…</p>
+<button id="stopOpening" type="button">Cancel</button>
+</dialog>
+<p id="record"></p>
+<section class="quick-actions" aria-label="Jump straight in">
+<div class="quick-grid">
+<button type="button" data-mode-start="quick">Quick match</button>
+<button type="button" data-mode-start="practice">Practice</button>
+<button type="button" data-mode-start="tour">Dusklight Open</button>
+<button type="button" data-mode-start="duo" aria-describedby="localNote">Two players<small>Share one device</small></button>
+</div>
+<button id="oopen" type="button" hidden>Play a friend online</button>
+</section>
+<p class="headsets" id="localNote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16V11a9 9 0 0118 0v5M3 14h5v7H5a2 2 0 01-2-2zm18 0h-5v7h3a2 2 0 002-2z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><span id="localStatus">Stereo headphones work best.</span></p>
+</div></div>
+<div class="in">
+<section class="quick-actions training" aria-labelledby="training">
+<h2 id="training">Paddle school</h2>
+<div class="quick-grid">
+<button type="button" data-mode-start="calibrate">Left &amp; right check</button>
+<button type="button" data-mode-start="advancedSchool">Advanced drills</button>
+<button type="button" data-mode-start="duoCalibration">Two-player check</button>
+</div>
+</section>
+<button id="fm" type="button" data-mode-start="radio" hidden>
+<svg viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 14 36 3"/><rect x="3" y="14" width="46" height="26" rx="5"/><circle cx="15" cy="27" r="6"/><path d="M28 24h14m-14 6h14m-5-9v6"/></svg>
+<span>Dusklight FM<small id="fmRecord"></small></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 16 12 8 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+</button>
+<details id="listenGuide" class="instructions">
+<summary>Hear the court</summary>
+<p>Try a sound at a comfortable volume. Tap it again to stop.</p>
+<div class="quick-grid">
+<button type="button" data-listen="stereo" aria-pressed="false">Left then right</button>
+<button type="button" data-listen="guide" aria-pressed="false">Line up</button>
+<button type="button" data-listen="smash" aria-pressed="false">Smash timing</button>
+<button type="button" data-listen="feet" aria-pressed="false">Footwork</button>
+<button type="button" data-listen="hits" aria-pressed="false">Racket hits</button>
+<button type="button" data-listen="bounce" aria-pressed="false">Wall bounce</button>
+</div>
+<p id="listenStatus" role="status"></p>
+</details>
+<details class="audio-options" data-audio-settings><summary>Audio and accessibility settings</summary><p>Choose a voice and effects balance. Try the left and right check to find the clearest headphone profile.</p><div class="sound-settings"></div></details><label for="caps"><input type="checkbox" id="caps"> Show captions while playing</label>
+<details class="instructions"><summary>Game modes</summary><ul id="modes"><li><b>The Dusklight Open</b> Eleven opponents, each with a dirty trick, an insult to answer and an arena of their own. Two endings.</li><li><b>Paddle School</b> Get straight into a return and smash. Try optional advanced drills for banks, spin and placement.</li><li><b>Endless</b> Three lives. The rules change every eight hits.</li><li><b>The Wall</b> Fifteen bricks who would rather you didn't.</li><li><b>Be the ball</b> Fly down an air vent full of paddles.</li><li><b>Silly rules</b> Ruin any match you have won, ten different ways.</li><li id="olist" hidden><b>Play a friend online</b> Send a link. Talk over each other. The loser picks where you play next, and what goes wrong there.</li><li><b>Two players</b> One pair of headphones, one ear each. Calibrate before the match.</li><li><b>Nan's shop and the trophy cabinet</b> Spend biscuits. Win sixteen pointless prizes.</li></ul></details>
+<details class="instructions"><summary>Controls</summary><dl><dt>Slide</dt><dd>Hold the left or right arrow, A or D, or the big Left and Right buttons.</dd><dt>Swing</dt><dd>Space or Enter, just as the ball arrives. The ball bounces off you anyway, but a swing on time is a smash.</dd><dt>Aim</dt><dd>Hold left or right as the ball hits you. Listen for the far player’s steps. Try the corner they have left open.</dd><dt>Special</dt><dd>Up arrow or W, once your fury is full.</dd><dt>Other keys</dt><dd>S or the down arrow says the score. H or Repeat replays the question. In practice, Repeat replays the instruction and the ball. During a solo rally, Repeat or Score pauses to read the rule or score. Choose Carry on to play. Escape pauses or resumes.</dd><dt class="onlineHelp" hidden>Online</dt><dd class="onlineHelp" hidden>T throws an insult. M turns your microphone on and off. Between points, left is an insult, right is a boast, and the middle says you are ready.</dd><dt>Be the ball</dt><dd>Move away from the hum. Lower pitches mark the left lane, higher pitches the right. Two pitches mean two paddles. If you hear one on each side, stay in the gap. Score pauses to announce your dodges and remaining lives.</dd><dt>Endless and The Wall</dt><dd>Score pauses play to read out your hits or bricks broken, then your remaining lives. Repeat reviews the current rule.</dd><dt>The Wall</dt><dd>Use Who is left? or the up arrow to stop the ball and hear the remaining columns, low to high. Choose Continue or press Space to return early. Hold a direction at contact to aim one column over, or two with a smash.</dd><dt>Nan’s shop</dt><dd>Press the middle button or Space for the price. Wait for Nan to finish, then press again to buy. H repeats the price. Left and right browse. Up leaves. Choose an owned special to equip it.</dd><dt>Four in a row</dt><dd>Choose Paddle School in the spoken menu, then Four in a row. H explains the drill. S gives your count. Up leaves. Try it again with Space.</dd><dt>Now aiming</dt><dd>In Paddle School, listen for the coach’s last footstep. Hold the opposite side when the ball hits you. H or Repeat replays the same shot. Up or Back leaves.</dd><dt>After a win</dt><dd>Play on or wait to hear your awards. If you earned a trophy, press Up to open the cabinet with the new trophies first.</dd><dt>After a defeat</dt><dd>In the Open under regular rules, press Up at the rematch menu to practise the shot you missed. Repeat gives you the same ball again. No points or lives are at stake.</dd><dt>Dusklight FM</dt><dd>After your first Open victory, find the station on the title screen or in the trophy cabinet. Pick an opponent with Left or Right and press Listen. During a broadcast, H restarts it, Space skips one part and Up returns to the list.</dd><dt>Silly rules</dt><dd>Press Swing or Space to toggle a rule and Up to start. The last option takes you back to the opponents. H reads your rules during play.</dd><dt>Two players</dt><dd>Share one device and one pair of headphones. The left ear uses A and D to move, W to swing, or the top row facing away from you. The right ear uses the arrow keys, up to swing, or the bottom row. Follow one low beep to move left and a high double beep to move right. During a rally, Repeat or Score pauses for both players.</dd><dt>Listening</dt><dd>Fast, high beeps mean the ball is close. With guidance on, tap for a click just off centre. Keep sliding for a click out by your ear. Release at the soft sparkle. Swing on the sharper, higher sparkle after the heartbeat.</dd></dl></details>
+<details class="instructions" id="transfer" hidden>
+<summary>Move saved progress</summary>
+<p>Move your Open, records, purchases, trophies and Dusklight FM highlights between browsers. Device settings and online details stay here.</p>
+<button id="exportProgress" type="button">Download backup</button>
+<label for="progressFile">Preview a backup</label>
+<input type="file" id="progressFile" accept=".json,application/json">
+<p id="fileStatus" role="status" tabindex="-1"></p>
+<dialog id="reviewFile" aria-labelledby="reviewHeading" aria-describedby="reviewSummary">
+<h2 id="reviewHeading">Replace progress?</h2>
+<div id="reviewSummary" tabindex="0" role="region" aria-label="Compare saved games">
+<h3>On this device</h3><p id="hereProgress"></p>
+<h3>In the backup</h3><p id="nextProgress"></p>
+<p>You can’t undo a replacement. Keep this game to back it up first.</p>
+</div>
+<div><button type="button" id="keepProgress" autofocus>Keep current game</button>
+<button type="button" id="useProgress">Replace progress</button></div>
+</dialog>
+</details>
+<details class="instructions"><summary>Credits and licences</summary><dl><dt>Original game</dt><dd>Pitch Black: Audio Pong by Purple Jam, 2020.</dd><dt>Court sounds</dt><dd>New racket, ball and shoe sounds made with Sound and <a href="rights/court-sources.json">CC0 field recordings</a>.</dd><dt>Effects</dt><dd><a href="https://kenney.nl">Kenney</a>, <a href="https://opengameart.org">OpenGameArt</a> and <a href="https://freesound.org">Freesound</a> authors, through <a href="https://www.npmjs.com/package/game-sound-effects">game-sound-effects</a>, CC0. Some drums from the <a href="https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples">Sonic Pi samples</a>, CC0.</dd><dt>Places</dt><dd>Arena soundscapes use original synthesis and documented CC0 recordings. <a href="rights/places-sources.json">Room and street recordings</a>.</dd><dt>Voices</dt><dd>Computer voices made with <a href="https://github.com/QwenLM/Qwen3-TTS">Qwen3-TTS</a> VoiceDesign, the model used in Pitch Black episode 2, from written character descriptions. The crowd reactions use new bespoke Qwen VoiceDesign voices and documented CC0 applause. The model is Apache 2.0. These voices do not copy the original cast.</dd><dt>Music</dt><dd>Written for this game. It is one tune in thirteen hats, with traceable CC0 source samples.</dd><dt>Measured HRTFs</dt><dd>University of York SADIE II, Apache 2.0. <a href="hrtf/NOTICE.txt">Notices</a> and <a href="hrtf/LICENSE.txt">licence</a>.</dd><dt>Open fonts</dt><dd><a href="rights/AtkinsonHyperlegible-OFL.txt">Atkinson Hyperlegible</a> and <a href="rights/BowlbyOne-OFL.txt">Dusklight Display</a>, adapted from Vernon Adams’ Bowlby One with corrected glyph bounds. Both fonts use the SIL Open Font License 1.1.</dd><dt>Audio decoder</dt><dd>Optional <a href="mp3-decoder/NOTICE.txt">minimp3-wasm</a>, Apache 2.0 wrapper and CC0 decoder.</dd><dt>Asset rights</dt><dd><a href="rights/release-asset-register.json">Per-asset register</a>. </dd></dl></details>
 </div></main>
 <div id="game" role="application" aria-label="Pitch Black Audio Pong 2" hidden>
 <div id="top"><button id="repeat" type="button">Repeat</button><button id="score" type="button">Score</button><button id="oheck" class="only-online" type="button" hidden>Insult</button><button id="omic" class="only-online" type="button" hidden>Mic on</button><button id="pause" type="button">Pause</button></div>
-<div id="board"><div id="sa"></div><div id="mid"><div id="who"></div><div id="cap"></div></div><div id="sb"></div></div>
+<div id="board">
+<div id="sa"></div><div id="who"></div><div id="sb"></div>
+<div id="cueText" aria-hidden="true"></div>
+<div id="mid"><div id="menuPosition"></div><div id="cap" aria-live="off" aria-atomic="true"></div></div>
+</div>
 <div id="pad"><button id="kU" type="button"><span></span><i id="meter"></i></button><button id="kL" type="button"><span></span></button><button id="kR" type="button"><span></span></button><button id="kA" type="button"><span></span></button></div>
-<div id="duo" hidden><div><button type="button" data-p="0" data-k="-1">Left</button><button type="button" data-p="0" data-k="A">Swing</button><button type="button" data-p="0" data-k="1">Right</button></div><div><button type="button" data-p="1" data-k="-1">Left</button><button type="button" data-p="1" data-k="A">Swing</button><button type="button" data-p="1" data-k="1">Right</button></div></div>
-<div id="menu" role="dialog" aria-label="Paused" hidden><h2>Paused</h2><details class="audio-options pause-options" data-audio-settings><summary>Audio and accessibility settings</summary><div class="sound-settings"></div><p>Renderer applies to newly started sounds; try the next rally.</p></details><button id="resume" type="button">Carry on</button><button id="quit" type="button">Quit to the menu</button></div>
+<div id="duo" hidden><div role="group" aria-label="Player one, left ear"><button type="button" data-p="0" data-k="-1">Left</button><button type="button" data-p="0" data-k="A"><small>Left ear</small>Swing</button><button type="button" data-p="0" data-k="1">Right</button></div><div role="group" aria-label="Player two, right ear"><button type="button" data-p="1" data-k="-1">Left</button><button type="button" data-p="1" data-k="A"><small>Right ear</small>Swing</button><button type="button" data-p="1" data-k="1">Right</button></div></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Paused" hidden>
+<div class="break">
+<h2>Paused</h2><p id="pausedScore"></p>
+<p id="stall" role="alert" hidden></p>
+<div class="pause-buttons">
+<button id="resume" type="button">Carry on</button><button id="quit" type="button">Quit to the menu</button>
+</div>
+<div class="reviews">
+<button id="hearRule" type="button" hidden>Repeat the rule</button>
+<button id="hearScore" type="button" hidden>Hear score</button>
+</div>
+<p id="ruleText" aria-live="off" aria-atomic="true"></p>
+<p data-save-issue role="status" hidden></p>
+<details class="audio-options pause-options" data-audio-settings><summary>Audio and accessibility settings</summary><div class="sound-settings"></div><p>Your headphone profile takes effect as each new sound starts.</p></details>
+</div></div>
 </div>
 <audio id="unmute" loop playsinline preload="none" src="audio/silent.wav"></audio>
-<script src="data.js"></script><script src="court.js"></script><script src="foes.js"></script><script src="hrtf-renderer.js"></script><script src="engine.js"></script><script src="play.js"></script><script src="modes.js"></script><script src="audio-settings.js"></script><script src="online.js"></script>
+<script src="data.js"></script><script src="court.js"></script><script src="duo.js"></script><script src="foes.js"></script><script src="hrtf-renderer.js"></script><script src="engine.js"></script><script src="radio.js"></script><script src="play.js"></script><script src="places.js"></script><script src="modes.js"></script><script src="audio-settings.js"></script><script src="online.js"></script><script src="progress.js"></script>
 </body></html>

@@ -5,7 +5,8 @@
 - Nobody has listened to all of it on headphones. Start with the menu, Paddle School and the Farmer.
 - Online play has only been tested by bots. Try two real phones, on mobile data, both talking.
 - Without headphones, an online player's microphone will pick up the game. Echo cancelling helps but has not been tried in a room.
-- The app's fixes live in `ios/app.patch`. Most would also help the website: noticing a frozen audio clock, never waiting for ever on `resume()`, and looking for the server again after losing signal. Moving them into `site/` would shrink the patch.
+- Tests written for 2.1.0 while it was being made were not kept. Version 2.1.0 was checked with the tests here, which cover the new parts only lightly: see [testing.md](testing.md).
+- Changing or losing headphones no longer pauses the game, on purpose, because switching Bluetooth pairs kept interrupting people. If the sound really stops, the pause menu appears. Try it on a real phone.
 - `tests/play/` covers the same ground more than once, because it grew during a review.
 
 ## Ideas

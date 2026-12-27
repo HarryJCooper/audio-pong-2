@@ -40,7 +40,6 @@ struct GameView: UIViewRepresentable {
         #if DEBUG
         v.isInspectable = true
         #endif
-        context.coordinator.watchHeadphones(v)
         context.coordinator.watchMemoryPressure(v)
         v.load(URLRequest(url: BundleFiles.home))
         return v
@@ -62,24 +61,8 @@ struct GameView: UIViewRepresentable {
         deinit {
             if let memoryWarning { NotificationCenter.default.removeObserver(memoryWarning) }
         }
-        /// Pauses the game when headphones are unplugged or a Bluetooth pair drops out.
-        func watchHeadphones(_ v: WKWebView) {
-            NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak v] n in
-                let why = (n.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt).flatMap(AVAudioSession.RouteChangeReason.init)
-                guard why == .oldDeviceUnavailable else { return }
-                log.notice("[PitchBlack] headphones disconnected")
-                v?.evaluateJavaScript("PB.onUnplug?.()")
-            }
-            #if DEBUG
-            // The Simulator has no headphones to unplug: notifyutil -p pitchblack.unplug
-            CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), nil, { _, _, _, _, _ in
-                NotificationCenter.default.post(name: AVAudioSession.routeChangeNotification, object: nil,
-                    userInfo: [AVAudioSessionRouteChangeReasonKey: AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue])
-            }, "pitchblack.unplug" as CFString, nil, .deliverImmediately)
-            #endif
-        }
         func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {
-            // iOS reports route changes reliably only to an active session.
+            // The game asks for this when it needs the sound back, for example after a call.
             if m.name == "playing" {
                 do { try AVAudioSession.sharedInstance().setActive(true) } catch { log.error("[PitchBlack] audio session: \(error.localizedDescription, privacy: .public)") }
                 return

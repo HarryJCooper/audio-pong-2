@@ -22,4 +22,15 @@ The same pass traced every sound to its source and replaced 24 whose source coul
 
 **iPhone app, 26 December.** The same game in a native wrapper, with fixes for interruptions and unplugged headphones.
 
+**Version 2.1.0, 27 December.** A long round of improvements made separately, starting from 2.0.0, then checked and brought together here with online matches:
+
+- Real footsteps, new racket sounds, a goose with six calls, and more than 40 small sounds that make each of the eleven arenas a room.
+- Dusklight FM: win a match in the Open and hear your deciding shot again, in its own arena.
+- The school teaches aiming, an early practice ball can be repeated, and the title page has six sounds to try.
+- Pausing holds the game exactly where it was, and it comes back quickly after a call. The app's own fixes moved into the game.
+- While paused or in the background, no voice is sent or played in an online match, and a muted microphone stays muted.
+- Saved progress can be moved to another browser.
+- Colin adapts to how you play and remembers long rallies. After losing in the Open you can practise the shot that beat you. Two-player cues are balanced between the ears.
+- A new page layout, text for the important sounds, and a much smaller first download.
+
 The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are records of that work. The build scripts among them expect folders from the computer they ran on, and some names in them refer to files that were not kept. `rights/audit-evidence/lines.json` lists the exact words and voice description used for each original line.

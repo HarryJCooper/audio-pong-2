@@ -1,0 +1,108 @@
+{
+  "170506": {
+    "title": "Footsteps, Tile, Male Sneakers, Slow Pace.wav",
+    "creator": "SpliceSound",
+    "id": 170506,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/SpliceSound/sounds/170506/",
+    "preview_url": "https://cdn.freesound.org/previews/170/170506_1480854-hq.ogg",
+    "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f"
+  },
+  "582202": {
+    "title": "Shoe footsteps on Wood.wav",
+    "creator": "Noted451",
+    "id": 582202,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/Noted451/sounds/582202/",
+    "preview_url": "https://cdn.freesound.org/previews/582/582202_9818404-hq.ogg",
+    "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681"
+  },
+  "150444": {
+    "title": "Footsteps, Solid Wood Rug, Male Boots, Medium Pace and Scuffs.wav",
+    "creator": "SpliceSound",
+    "id": 150444,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/SpliceSound/sounds/150444/",
+    "preview_url": "https://cdn.freesound.org/previews/150/150444_1480854-hq.ogg",
+    "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6"
+  },
+  "749711": {
+    "title": "Steps boots on metal surface",
+    "creator": "RFCaldas",
+    "id": 749711,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/RFCaldas/sounds/749711/",
+    "preview_url": "https://cdn.freesound.org/previews/749/749711_3838926-hq.ogg",
+    "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d"
+  },
+  "376809": {
+    "title": "MUDDY AND WET FOOTSTEPS.wav",
+    "creator": "Alex_hears_things",
+    "id": 376809,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/Alex_hears_things/sounds/376809/",
+    "preview_url": "https://cdn.freesound.org/previews/376/376809_2309965-hq.ogg",
+    "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1"
+  },
+  "paddle": {
+    "title": "Table tennis paddle taps",
+    "description": "A hollow plastic ball against a rubber-faced bat, ten isolated taps and firmer attacks.",
+    "creator": "OpenAI Sound",
+    "source": "Original generated sound effect for Audio Pong 2",
+    "id": "paddle",
+    "sha256": "497e00a1f4f79d62cb84bd6a575cb0177f5a9b5a8a202b1d97973bc8d77fec2d"
+  },
+  "court": {
+    "title": "Lateral shuffle",
+    "description": "Indoor sports shoes landing in pairs on a hardwood gym floor.",
+    "creator": "OpenAI Sound",
+    "source": "Original generated sound effect for Audio Pong 2",
+    "id": "court",
+    "sha256": "af267fc86f6f1412ebecbc00785b01ad2f3b3087dcd1b7b592b470e73f1791de"
+  },
+  "skid": {
+    "title": "Rubber shoe on wood",
+    "description": "Short changes of direction, the rubber grips the floor and releases.",
+    "creator": "OpenAI Sound",
+    "source": "Original generated sound effect for Audio Pong 2",
+    "id": "skid",
+    "sha256": "f61091989b8b2659628c6b1203f3970fbaec09d6f5a78aaed35aaf75f120b6f1"
+  },
+  "whoosh5": {
+    "id": "whoosh5",
+    "title": "Quick swish",
+    "creator": "OpenGameArt CC0 contributors",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "Audio Pong 2 existing effect",
+    "source_id": "whoosh5",
+    "sha256": "7babc826edc1342b1f7464a4ada0f819d1fdec9c30b3d9f7879ccafd7629a08a"
+  },
+  "wind-2": {
+    "title": "wind-2",
+    "creator": "OpenGameArt CC0 contributors",
+    "id": "wind-2",
+    "collection": "game-sound-effects@0.2.6",
+    "path": "public/sounds/opengameart/wind-2.mp3",
+    "source": {
+      "from": "zuujis-cc0/opengameart-sound-effect-11/wind/wind/wind/Wind.ogg"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://www.npmjs.com/package/game-sound-effects/v/0.2.6",
+    "sha256": "a43092dce480cbe4fd4fa5c336ee3ddbbd3c38f224fab72ffad26e80f9e439ad"
+  },
+  "goose": {
+    "title": "Single goose giving six calls",
+    "description": "One bird in isolation. Short calls with an audible inhalation and uneven pitch.",
+    "creator": "OpenAI Sound",
+    "source": "Original generated sound effect for Audio Pong 2",
+    "id": "goose",
+    "sha256": "2a4e74a11c35d043fff60bfb6a931f068937266dd4f804635de5fc32d616faff"
+  }
+}

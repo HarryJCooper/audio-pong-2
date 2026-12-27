@@ -3,12 +3,33 @@
 'use strict';
 const PB = globalThis.PB || (globalThis.PB = {});
 {
-let ctx, master, music, musG, out;
+let ctx, master, music, musG, out, scored, scenery;
 const routes = {}, rooms = {}, warped = {};
 const MIX_KEY = 'audio-pong-2-mix-v1';
 const mixDefaults = {speech:1,music:1,environment:1,effects:1,master:1};
 const mix = {...mixDefaults};
 try {const saved=JSON.parse(localStorage.getItem(MIX_KEY)); for(const k of Object.keys(mix)) if(Number.isFinite(saved?.[k])) mix[k]=Math.max(0,Math.min(1.5,saved[k]));}catch(_){}
+// This is an estimate of audio output latency, never a test for a
+// particular accessory. Keep it separate from progression and mix levels.
+const timingKey='audio-pong-2-timing-v1';
+const offsets=['auto','0','60','120','180','240'];
+let timing='auto';
+try{
+  const saved=localStorage.getItem(timingKey);
+  if(offsets.includes(saved))timing=saved;
+}catch{}
+function cueLead(){
+  if(timing!=='auto')return Number(timing)/1000;
+  const reported=ctx?.outputLatency;
+  return Number.isFinite(reported)&&reported>.018?Math.min(.24,reported):0;
+}
+function setTiming(value){
+  if(offsets.includes(value)){
+    timing=value;
+    try{localStorage.setItem(timingKey,value);}catch{}
+  }
+}
+Object.assign(PB,{getTiming:()=>timing,setTiming,cueLead});
 let rallyPriority=0;
 const busNames=['speech','music','environment','effects','cue'];
 // Cue identity is stable: in addition to explicit cue:true, preserve existing ball,
@@ -30,40 +51,196 @@ function smoothed(param,n,seconds=.06) {
   try{param.cancelAndHoldAtTime(t);}catch(_){param.cancelScheduledValues(t);param.setValueAtTime(current,t);}
   param.linearRampToValueAtTime(n,t+seconds); // exact mute, not an asymptotic near-zero
 }
+// Reserve space for spoken words, including the coach and the score.
+// Crossfade only the continuous beds and the existing score. Room actions,
+// movement, the ball and contact cues keep the same perspective and timing.
+const speaking=new Set();
+function speechSpace(){
+  if(!ctx)return;
+  const active=speaking.size>0&&mix.speech>0;
+  smoothed(scored.gain,active?.57:1,active?.062:.58);
+  smoothed(scenery.gain,active?.54:1,active?.062:.58);
+}
 function applyMix(snap=false,prior=0) {
   if(!ctx)return;
   const target={speech:mix.speech*(1-.82*rallyPriority),music:mix.music*(1-.88*rallyPriority),environment:mix.environment*(1-.78*rallyPriority),effects:mix.effects*(1-.38*rallyPriority),cue:mix.effects};
   const set=(p,v)=>{if(snap){p.value=v;mixTargets.set(p,v);}else smoothed(p,v,rallyPriority>=prior?.075:.18);};
   for(const id of busNames)set(routes[id].gain,target[id]);
   set(out.gain,.85*mix.master);
+  speechSpace();
 }
 function setRallyPriority(v=0){if(!Number.isFinite(v))return rallyPriority;v=Math.max(0,Math.min(1,v));if(v===rallyPriority)return v;const old=rallyPriority;rallyPriority=v;applyMix(false,old);return v;}
-function setMix(values={}){for(const k of Object.keys(mix))if(Number.isFinite(values[k]))mix[k]=Math.max(0,Math.min(1.5,values[k]));try{localStorage.setItem(MIX_KEY,JSON.stringify(mix))}catch(_){}applyMix();return {...mix};}
+function setMix(values={}){for(const k of Object.keys(mix))if(Number.isFinite(values[k]))mix[k]=Math.max(0,Math.min(1.5,values[k]));try{localStorage.setItem(MIX_KEY,JSON.stringify(mix))}catch(_){}applyMix();promptPlaying?.gain();PB.onMix?.();return {...mix};}
 
 const raw = {}, buf = new Map(), waits = new Set(), srcs = new Set(), ticks = new Set(), packs = {};
 let run = 0, last = 0, keep = new Set();
 class Stop extends Error {}
-const now = () => ctx.currentTime, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a);
+class SoundFailure extends Error {}
+// Gameplay follows an audio clock from which time spent in the menu is
+// removed. Web Audio parameter deadlines still use the real device clock.
+let lostTime=0,frozen=null,gate,holdSupported=false;
+const now=()=>frozen?.time??(ctx.currentTime-lostTime);
+const isFrozen=()=>frozen!==null;
+
+// Some engines ignore a playback rate of zero. Test a tiny ramp offline,
+// with no connection to the speakers. In those engines use suspend/resume.
+async function supportsHold(){
+  try{
+    const ac=new OfflineAudioContext(1,4096,44100),source=ac.createBufferSource();
+    const b=ac.createBuffer(1,4096,44100),p=b.getChannelData(0);
+    for(let i=0;i<p.length;i++)p[i]=i/p.length;
+    source.buffer=b;source.connect(ac.destination);
+    source.playbackRate.setValueAtTime(0,1024/44100);
+    source.playbackRate.setValueAtTime(1,3072/44100);source.start();
+    const out=(await ac.startRendering()).getChannelData(0);
+    holdSupported=Math.abs(out[3584]-.375)<.02;
+  }catch{}
+}
+supportsHold();
+
+function rampGate(value){
+  const g=gate.gain,t=ctx.currentTime,at=g.value;
+  g.cancelScheduledValues(t);g.setValueAtTime(at,t);g.linearRampToValueAtTime(value,t+.006);
+}
+function freezeGame(){
+  if(!ctx||frozen)return;
+  const at=ctx.currentTime;
+  frozen={time:at-lostTime,hold:holdSupported};
+  rampGate(0);
+  if(frozen.hold){
+    for(const s of srcs)s.hold(at);
+  }else ctx.suspend().catch(()=>{});
+}
+function thawGame(){
+  if(!ctx||!frozen)return;
+  const at=ctx.currentTime;
+  lostTime=at-frozen.time;
+  if(frozen.hold)for(const s of srcs)s.release(at);
+  last=frozen.time;
+  frozen=null;
+  // Time alone cannot tell a fresh delivery from one that drained
+  // into a paused output queue. No wall clock or device information.
+  PB.thawCount=(PB.thawCount||0)+1;
+  rampGate(1);
+}
+
+// During a route change a browser may report 'running' before any samples
+// move, or restart a clock without settling the old resume promise. Check
+// the clock itself. Only ask the OS for an audio route when it is stalled.
+function resumeAudio(ms=4000) {
+  const at=ctx.currentTime,started=performance.now();
+  let asked=false,reason=null;
+  const wake=()=>{
+    if(asked)return;
+    asked=true;
+    try { window.webkit?.messageHandlers?.playing?.postMessage(1); } catch {}
+    try{ctx.resume().catch(e=>{reason=e;});}catch(e){reason=e;}
+  };
+  if(ctx.state!=='running')wake(); // keep the original user activation
+  return new Promise((resolve,reject)=>{
+    const check=()=>{
+      if(ctx.state==='running'&&ctx.currentTime>at){resolve();return;}
+      const elapsed=performance.now()-started;
+      if(elapsed>=ms||ctx.state==='closed'){
+        reject(reason||new Error('Audio clock did not restart'));return;
+      }
+      if(elapsed>=120||ctx.state!=='running')wake();
+      setTimeout(check,elapsed<125?13:55);
+    };
+    check();
+  });
+}
+/* The whole game runs on the audio clock, so a clock that stops without a pause is a frozen game.
+   Counts only time the page is really drawing, then tells the game, which shows its pause menu. */
+let clockSeen = -1, clockStill = 0, clockWall = 0;
+function watchClock() {
+  const w = performance.now(), step = Math.min(100, w - clockWall); clockWall = w;
+  if (!ctx||isFrozen()||document.hidden) {clockStill=0;return;}
+  if (ctx.currentTime !== clockSeen) { clockSeen = ctx.currentTime; clockStill = 0; return; }
+  if ((clockStill += step) < 720) return;
+  clockStill = 0; PB.onStall?.();
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a);
 const bags = new Map();                                   // pick without repeats until the bag is empty
 function pick(a) { const k = a.join(); let b = bags.get(k); if (!b || !b.length) { b = [...a].sort(() => Math.random() - .5); if (b.length > 1 && b[b.length - 1] === (bags.get(k + '!'))) b.reverse(); bags.set(k, b); } const v = b.pop(); bags.set(k + '!', v); return v; }
 
+// On a cold start some native HRTFs can consume the first sound while
+// their filters initialise. Require actual samples from one native panner,
+// in parallel with pack fetch and decoding. Nothing reaches the game mix
+// or the speakers, and no microphone or route information is involved.
+let spatialReady,nativePrime;
+async function primeNative(){
+  // Some engines output silence while loading. Others briefly pass
+  // through mono. Require the left test tone in the nearer ear first.
+  let source,pan,split,sink;
+  const meters=[];
+  try{
+    pan=ctx.createPanner();pan.panningModel='HRTF';
+    if(pan.positionZ){pan.positionX.value=-1;pan.positionZ.value=-.24;}
+    else pan.setPosition(-1,0,-.24);
+    split=ctx.createChannelSplitter(2);
+    sink=ctx.createGain();sink.gain.value=0;sink.connect(ctx.destination);
+    source=ctx.createOscillator();source.frequency.value=3471;
+    source.connect(pan);pan.connect(split);
+    for(let i=0;i<2;i++){
+      const meter=ctx.createAnalyser();
+      meter.fftSize=512;
+      split.connect(meter,i);meter.connect(sink);
+      meters.push(meter);
+    }
+    const signal=new Float32Array(512);
+    const power=meter=>{
+      meter.getFloatTimeDomainData(signal);
+      let sum=0;
+      for(const sample of signal)sum+=sample*sample;
+      return sum;
+    };
+    let directional=0;
+    const deadline=performance.now()+2300;
+    source.start();source.stop(ctx.currentTime+2.4);
+    while(performance.now()<deadline&&ctx.state!=='closed'){
+      await new Promise(ok=>setTimeout(ok,16));
+      const left=power(meters[0]),right=power(meters[1]);
+      // A single partially filled analyser window can briefly appear
+      // lopsided even though the fall-through signal is still mono.
+      if(left>1&&right>1e-6&&left>right*1.7){
+        if(++directional>=3)return;
+      }else directional=0;
+    }
+  }catch{
+    // Older WebViews may lack the analyser. Don't prevent play.
+  }finally{
+    try{source?.stop();}catch{}
+    for(const node of [source,pan,split,...meters,sink])node?.disconnect();
+  }
+}
+function connectAudio(){
+  const live=resumeAudio();
+  // A first tap can arrive during a call. If its context never started,
+  // perform the spatial check on the first subsequent successful tap.
+  const native=live.then(()=>nativePrime??=primeNative(),()=>{});
+  spatialReady=typeof PBHRTF!=='undefined'&&PBHRTF.selected!=='native'
+    ?PBHRTF.load(PBHRTF.selected,ctx.sampleRate).catch(()=>native)
+    :native;
+  return live;
+}
 function start() {
-  if (ctx) return ctx.resume();
+  if (ctx) return connectAudio();
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   ctx = PB.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
-  ctx.addEventListener('statechange', () => { if (ctx.state !== 'running') PB.onCut?.(); });
   const g = (to, v = 1) => { const n = ctx.createGain(); n.gain.value = v; n.connect(to); return n; };
   const lim = ctx.createWaveShaper(), cv = new Float32Array(2049);              // rounds off peaks so nothing clips
   for (let i = 0; i < 2049; i++) { const x = i / 1024 - 1, a = Math.abs(x); cv[i] = Math.sign(x) * (a < .6 ? a : .6 + .36 * Math.tanh((a - .6) / .36)); }
   lim.curve = cv; lim.connect(ctx.destination); PB.end = lim;
-  out = PB.out = g(lim, .85); master = ctx.createDynamicsCompressor();
+  gate = g(lim); out = PB.out = g(gate, .85); master = ctx.createDynamicsCompressor();
   // The priority cue bus bypasses the background compressor: dialogue or crowd
   // energy must not compress away an incoming ball. All sum at the safety limiter.
   master.threshold.value = -12; master.ratio.value = 4; master.attack.value = .004; master.release.value = .15; master.connect(out);
   for(const id of busNames) routes[id]=g(id==='cue'?out:master);
   // Scene fader and music toggle are independent of user music level and ducking.
-  musG=g(routes.music,1); music=g(musG,.5);
+  scored=g(routes.music);musG=g(scored);music=g(musG,.5);
   for(const id of ['environment','effects']) {const f=warped[id]=ctx.createBiquadFilter(); f.frequency.value=20000;f.connect(routes[id]);}
+  scenery=g(warped.environment);
   // Keep each wet send within its original mix bus: muting/ducking a sound
   // must also mute/duck its tail. A common generated IR is shared across buses.
   for(const id of ['speech','environment','effects','cue']){
@@ -71,31 +248,73 @@ function start() {
     input.connect(cv);cv.connect(wet);rooms[id]={input,cv,wet};
   }
   applyMix(true);
-  // A measured profile selected before context creation must load at the actual device rate.
-  if(typeof PBHRTF!=='undefined'&&PBHRTF.selected!=='native')PBHRTF.load(PBHRTF.selected,ctx.sampleRate).catch(e=>console.warn('Measured HRTF unavailable',e));
-  return ctx.resume();
+  return connectAudio();
 }
+let roomKey;
 function setRoom(secs, wet, dark = 4000, size = .02) {    // early echoes that reach one ear first, then a tail that differs in each ear
-  const sr = ctx.sampleRate, n = Math.floor(Math.max(.15, secs) * sr), b = ctx.createBuffer(2, n, sr), L = b.getChannelData(0), R = b.getChannelData(1), a = Math.exp(-2 * Math.PI * dark / sr);
+  const sr = ctx.sampleRate;
+  const key=[sr,secs,dark,size].join('|');
+  if (key===roomKey) {
+    for (const room of Object.values(rooms)) room.wet.gain.value=wet;
+    return;
+  }
+  const n = Math.floor(Math.max(.15, secs) * sr), b = ctx.createBuffer(2, n, sr), L = b.getChannelData(0), R = b.getChannelData(1), a = Math.exp(-2 * Math.PI * dark / sr);
+  roomKey=key;
+  let seed=2166136261;
+  for(const ch of key) seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;
+  const roomRandom=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
   let l = 0, r = 0;
-  for (let i = 0; i < n; i++) { const e = Math.pow(1 - i / n, 2) * Math.exp(-4.6 * i / n) * Math.min(1, i / (size * sr * 2)); l = l * a + (1 - a) * (Math.random() * 2 - 1); r = r * a + (1 - a) * (Math.random() * 2 - 1); L[i] = l * e; R[i] = r * e; }
-  for (let k = 0; k < 7; k++) { const t = size * (1 + k * .8 + Math.random() * .5), s = k % 2 ? 1 : -1, g = .5 * Math.pow(.72, k), i = Math.floor(t * sr), j = Math.floor((t + .0005 * s) * sr); if (i < n) L[i] += g * (s < 0 ? 1 : .6); if (j < n && j > 0) R[j] += g * (s > 0 ? 1 : .6); }
+  for (let i = 0; i < n; i++) { const e = Math.pow(1 - i / n, 2) * Math.exp(-4.6 * i / n) * Math.min(1, i / (size * sr * 2)); l = l * a + (1 - a) * (roomRandom() * 2 - 1); r = r * a + (1 - a) * (roomRandom() * 2 - 1); L[i] = l * e; R[i] = r * e; }
+  for (let k = 0; k < 7; k++) { const t = size * (1 + k * .8 + roomRandom() * .5), s = k % 2 ? 1 : -1, g = .5 * Math.pow(.72, k), i = Math.floor(t * sr), j = Math.floor((t + .0005 * s) * sr); if (i < n) L[i] += g * (s < 0 ? 1 : .6); if (j < n && j > 0) R[j] += g * (s > 0 ? 1 : .6); }
   for(const r of Object.values(rooms)){r.cv.buffer=b;r.wet.gain.value=wet;}
 }
 
 // ---- loading. Sounds arrive in packs, one file per place, and are decoded when needed
+// Keep complete packs or none. A partial response must never leave a
+// collection of apparently valid, truncated sounds in the cache.
+const completePacks=new Set();
+const packOf=new Map();
+for(const [p,index] of Object.entries(PB.index))for(const n of Object.keys(index))packOf.set(n,p);
 function getPack(p) {
+  if(!Object.hasOwn(PB.index,p))return Promise.reject(new Error('Unknown pack '+p));
   return packs[p] ||= (async () => {
-    for (let t = 0; ; t++) try {
-      const r = await fetch('audio/' + p + '.mp3'); if (!r.ok) throw new Error(r.status); const all = await r.arrayBuffer();
-      for (const n in PB.index[p]) { const [a, l] = PB.index[p][n]; raw[n] = all.slice(a, a + l); } return;
-    } catch (e) { if (t > 2) { delete packs[p]; throw e; } await new Promise(r => setTimeout(r, 500 * (t + 1))); }
+    const entries=Object.entries(PB.index[p]);
+    const expected=Math.max(...entries.map(([, [offset,length]])=>offset+length));
+    for(let t=0;;t++){
+      const control=new AbortController();
+      const timeout=setTimeout(()=>control.abort(),18000);
+      try{
+        const r=await fetch('audio/'+p+'.mp3',{signal:control.signal,...(t?{cache:'reload'}:{})});
+        if(!r.ok)throw new Error('Audio pack '+p+' returned '+r.status);
+        const all=await r.arrayBuffer();
+        if(all.byteLength!==expected)throw new Error('Incomplete sound pack '+p);
+        for(const [n,[a,l]] of entries)raw[n]=all.slice(a,a+l);
+        completePacks.add(p);
+        return;
+      }catch(e){
+        if(t>=2){delete packs[p];throw new SoundFailure('Unavailable audio pack '+p);}
+        await new Promise(r=>setTimeout(r,320*(t+1)));
+      }finally{clearTimeout(timeout);}
+    }
   })();
+}
+// Called by the native memory warning. Decoded sources retain their own
+// AudioBuffer. Never withdraw compressed bytes from a running decoder.
+function trimIdleCompressed(){
+  let released=0;
+  for(const p of completePacks){
+    const names=Object.keys(PB.index[p]);
+    if(p==='main'||names.some(n=>pendingDecodes.has(n))) continue;
+    for(const n of names){released+=raw[n]?.byteLength||0;delete raw[n];}
+    completePacks.delete(p);delete packs[p];
+  }
+  evictIdle(8);
+  return released;
 }
 // Some Firefox builds stall (rather than reject) on independent MP3 clips.
 // Native is preferred, with a bounded fallback to Apache-2.0 / CC0 minimp3-wasm.
 // All clips are known local assets; gapless trimming is vital to game cue timing.
-const decodeStats={native:0,fallback:0,failed:0,timeouts:0};
+const decodeStats={native:0,fallback:0,failed:0,timeouts:0,aligned:0,peak:0};
 let nativeStalled=false, nativeReady=false, nativeProbe, decoderReady, fallbackTail=Promise.resolve();
 const pendingDecodes=new Map();
 const bounded=(task,ms)=>new Promise((ok,no)=>{const timer=setTimeout(()=>no(new Error('native MP3 timeout')),ms);task.then(v=>{clearTimeout(timer);ok(v)},e=>{clearTimeout(timer);no(e)})});
@@ -105,20 +324,56 @@ function fallbackDecoder(){
     if(!res.ok)throw new Error('Local MP3 decoder missing');return {Decoder,module:await WebAssembly.compile(await res.arrayBuffer())};
   })().catch(e=>{decoderReady=null;throw e});
 }
-function gaplessTrim(bytes,rate,frames){
-  // LAME/Lavc Info/Xing header, skipping optional flags (frames/bytes/toc/quality).
-  let h=0;if(bytes[0]===73&&bytes[1]===68&&bytes[2]===51&&bytes.length>=10)h=10+(bytes[6]<<21|bytes[7]<<14|bytes[8]<<7|bytes[9]);
-  if(bytes[h]!==255||(bytes[h+1]&224)!==224)return {start:0,count:frames};
-  const mpeg1=(bytes[h+1]&24)===24,mono=(bytes[h+3]&192)===192,crc=(bytes[h+1]&1)===0;
-  let i=h+4+(crc?2:0)+(mpeg1?(mono?17:32):(mono?9:17));const text=(j,k)=>String.fromCharCode(...bytes.subarray(j,j+k));
-  if(text(i,4)!=='Info'&&text(i,4)!=='Xing')return {start:0,count:frames};
-  if(i+8>bytes.length)return {start:0,count:frames};
-  const flags=(bytes[i+4]<<24)|(bytes[i+5]<<16)|(bytes[i+6]<<8)|bytes[i+7];i+=8;
-  for(const [flag,n] of [[1,4],[2,4],[4,100],[8,4]])if(flags&flag)i+=n;
-  if(i+24>bytes.length||!['LAME','Lavc','Lavf'].includes(text(i,4)))return {start:0,count:frames};
-  const delay=(bytes[i+21]<<4)|(bytes[i+22]>>4),padding=((bytes[i+22]&15)<<8)|bytes[i+23],headerFrame=mpeg1?1152:576;
-  const start=headerFrame+delay+529,count=frames-headerFrame-delay-padding;
-  return count>0&&start<frames&&count<=frames?{start,count}:{start:0,count:frames};
+// Decoders differ on MP3 priming. Native gapless output is already
+// correct. Some decoders return every audio frame, while minimp3 also
+// decodes the Xing header frame. Use the file's own declared frame count,
+// delay and padding. Never infer silence from a quiet consonant or breath.
+function frameInfo(bytes){
+  let h=0;
+  if(bytes[0]===73&&bytes[1]===68&&bytes[2]===51&&bytes.length>=10){
+    h=10+(bytes[6]<<21|bytes[7]<<14|bytes[8]<<7|bytes[9]);
+  }
+  if(h+4>bytes.length||bytes[h]!==255||(bytes[h+1]&224)!==224)return;
+  const version=(bytes[h+1]>>3)&3;
+  const hz=[44100,48000,32000][(bytes[h+2]>>2)&3]/[4,0,2,1][version];
+  if(!Number.isFinite(hz)||hz<8000)return;
+  const mpeg1=version===3,mono=(bytes[h+3]&192)===192,crc=(bytes[h+1]&1)===0;
+  const samples=mpeg1?1152:576;
+  let i=h+4+(crc?2:0)+(mpeg1?(mono?17:32):(mono?9:17));
+  const text=(j,k)=>String.fromCharCode(...bytes.subarray(j,j+k));
+  if(!['Info','Xing'].includes(text(i,4))||i+16>bytes.length)return;
+  const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+  const flags=d.getUint32(i+4);
+  if((flags&3)!==3||d.getUint32(i+12)+h!==bytes.length)return;
+  const full=d.getUint32(i+8)*samples;
+  i+=16+(flags&4?100:0)+(flags&8?4:0);
+  if(i+24>bytes.length||!['LAME','Lavc','Lavf'].includes(text(i,4)))return;
+  const delay=(bytes[i+21]<<4)|(bytes[i+22]>>4);
+  const padding=((bytes[i+22]&15)<<8)|bytes[i+23];
+  if(!delay||full<=delay+padding)return;
+  return {hz,samples,full,padding,lead:delay+529,length:full-delay-padding};
+}
+function gaplessTrim(bytes,rate,frames,header=false){
+  const meta=frameInfo(bytes);
+  const unchanged={start:0,count:frames};
+  if(!meta)return unchanged;
+  const {hz,samples,full,padding,lead,length}=meta;
+  const fromHeader=header?samples:0;
+  // Three lossless excerpts end at a complete MP3 frame (no end padding).
+  // Some native decoders then remove the 529 decoder samples but leave the
+  // encoder delay. Match that exact output length before touching its lead.
+  if(!header&&!padding&&lead>529&&Math.abs((full-529)*rate/hz-frames)<=2){
+    const start=Math.round((lead-529)*rate/hz);
+    if(start<frames)return {start,count:frames-start};
+  }
+  // Rounding a resample may shift length by one or two samples. Skip
+  // anything else, including any native decoder which already trimmed.
+  if(Math.abs((full+fromHeader)*rate/hz-frames)>2)return unchanged;
+  const start=Math.round((lead+fromHeader)*rate/hz);
+  // Direct frame copies with no recorded end padding keep every remaining
+  // sample. In particular, never remove the end of an extracted word.
+  const count=padding>=529?Math.min(Math.round(length*rate/hz),frames-start):frames-start;
+  return count>0&&start>0?{start,count}:unchanged;
 }
 async function mp3Fallback(rawData){
   const turn=fallbackTail.then(async()=>{
@@ -127,7 +382,7 @@ async function mp3Fallback(rawData){
     if(!Number.isFinite(d.duration)||d.duration<=0||d.duration>150)throw new Error('Invalid MP3 clip duration');
     const r=d.decode(d.duration+.1),rate=r.samplingRate,ch=r.numChannels;
     if(![1,2].includes(ch)||!Number.isFinite(rate)||rate<8000||rate>96000||!r.numSamples||r.numSamples!==r.pcm.length)throw new Error('Invalid MP3 decode');
-    const {start,count}=gaplessTrim(bytes,rate,r.numSamples/ch), b=ctx.createBuffer(ch,count,rate);
+    const {start,count}=gaplessTrim(bytes,rate,r.numSamples/ch,true), b=ctx.createBuffer(ch,count,rate);
     for(let k=0;k<ch;k++){const to=b.getChannelData(k);for(let j=0;j<count;j++){const i=(start+j)*ch+k;to[j]=i<r.pcm.length?r.pcm[i]/32768:0;}}
     return b;
   });
@@ -137,41 +392,165 @@ async function mp3Fallback(rawData){
 }
 async function nativeDecode(n){
   const b=await bounded(new Promise((ok,no)=>ctx.decodeAudioData(raw[n].slice(0),ok,no)),2500);
-  if(!b||!b.length)throw new Error('No decoded samples');return b;
+  if(!b||!b.length)throw new Error('No decoded samples');
+  // Music loops use the existing authored music treatment.
+  if(n.startsWith('u_'))return b;
+  const {start,count}=gaplessTrim(new Uint8Array(raw[n]),b.sampleRate,b.length);
+  if(!start)return b;
+  const aligned=ctx.createBuffer(b.numberOfChannels,count,b.sampleRate);
+  for(let ch=0;ch<b.numberOfChannels;ch++){
+    aligned.getChannelData(ch).set(b.getChannelData(ch).subarray(start,start+count));
+  }
+  decodeStats.aligned++;
+  return aligned;
 }
 function nativeError(e){
   if(String(e.message).includes('timeout')){nativeStalled=true;decodeStats.timeouts++;}
 }
+// A cold court requests more than 180 clips. A single unbounded burst
+// can exhaust a phone's media workers or time out dozens of good clips
+// while they are queued. Start the timeout only once a slot is available.
+const decoderSlots=6,decodeQueue=[];
+let activeDecoders=0;
+async function boundedNative(n){
+  if(activeDecoders<decoderSlots){
+    activeDecoders++;
+    decodeStats.peak=Math.max(activeDecoders,decodeStats.peak);
+  }else await new Promise(ok=>decodeQueue.push(ok));
+  try{
+    if(nativeStalled)return null;
+    return await nativeDecode(n);
+  }catch(e){
+    nativeError(e);
+    return null;
+  }finally{
+    const next=decodeQueue.shift();
+    if(next)next();else activeDecoders--;
+  }
+}
 async function decode(n){
-  if(!raw[n]){const pack=Object.keys(PB.index).find(p=>Object.prototype.hasOwnProperty.call(PB.index[p],n));if(pack)await getPack(pack);if(!raw[n])throw new Error('no sound '+n);}
+  if(!raw[n]){const pack=packOf.get(n);if(pack)await getPack(pack);if(!raw[n])throw new Error('no sound '+n);}
   // Probe one clip before warm() fans out. A stalling browser gets only one
   // abandoned native decode, instead of hundreds of stuck concurrent callbacks.
-  let probed=false;
   if(!nativeReady&&!nativeStalled){
-    if(nativeProbe){try{await nativeProbe}catch(_){}}
+    if(nativeProbe)await nativeProbe;
     else {
-      probed=true;nativeProbe=nativeDecode(n);
-      try{const b=await nativeProbe;nativeReady=true;decodeStats.native++;return b;}
-      catch(e){nativeError(e);}finally{nativeProbe=null;}
+      nativeProbe=boundedNative(n);
+      const b=await nativeProbe;
+      nativeProbe=null;
+      if(b){nativeReady=true;decodeStats.native++;return b;}
+      return decodeBackup(n);
     }
   }
-  if(!probed&&!nativeStalled)try{
-    const b=await nativeDecode(n);nativeReady=true;decodeStats.native++;return b;
-  }catch(e){nativeError(e);}
+  if(!nativeStalled){
+    const b=await boundedNative(n);
+    if(b){nativeReady=true;decodeStats.native++;return b;}
+  }
+  return decodeBackup(n);
+}
+async function decodeBackup(n){
   try{const b=await mp3Fallback(raw[n]);decodeStats.fallback++;return b;}
   catch(e){decodeStats.failed++;throw e;}
+}
+// reserve a small, independent LRU for newly requested clips. A large
+// match already pins more than 170 items. The old global limit could
+// discard the very sound that a caller had just awaited before playing.
+function evictIdle(limit){
+  if(buf.size<=limit)return;
+  const discard=[];
+  for(const k of buf.keys())if(k!=='q_paus'&&!keep.has(k)&&!pendingDecodes.has(k))discard.push(k);
+  for(let i=0;i<discard.length-limit;i++)buf.delete(discard[i]);
+}
+function cacheInfo(){
+  let bytes=0,compressed=0;
+  for(const b of buf.values())bytes+=b.numberOfChannels*b.length*4;
+  for(const b of Object.values(raw))compressed+=b.byteLength;
+  return {loaded:buf.size,pinned:keep.size,pending:pendingDecodes.size,bytes,compressed};
 }
 async function get(n) {
   let b = buf.get(n); if (b) { buf.delete(n); buf.set(n, b); return b; }
   if(pendingDecodes.has(n))return pendingDecodes.get(n);
   const p=(async()=>{try{b=await decode(n);}catch(e){console.warn('Unable to decode '+n+': '+String(e.message||e));return null;}
-    buf.set(n,b);if(buf.size>170)for(const k of buf.keys()){if(k!=='q_paus'&&!keep.has(k)){buf.delete(k);if(buf.size<=150)break;}}return b;})();
+    buf.set(n,b);if(buf.size>keep.size+40)evictIdle(28);return b;})();
   pendingDecodes.set(n,p);try{return await p;}finally{pendingDecodes.delete(n);}
 }
-// A paused menu can play a cached narration via HTMLAudio without the suspended
-// game context or a browser's broken native MP3 decoder. No network or transcoder.
-function wavBlob(n){
-  const b=buf.get(n);if(!b)return null;
+// Place the pause announcement after the game gate. Keep a local WAV path
+// for engines whose AudioContext must suspend to hold a source in place.
+let promptPlaying=null,promptTicket=0;
+function stopPrompt(){
+  ++promptTicket;
+  promptPlaying?.stop();
+}
+function promptLevel(){
+  return Math.min(1,.8*mix.master*mix.speech);
+}
+// Render an optional score and lives as one utterance. A single stop
+// cancels the whole request, even on browsers using the media-element
+// fallback. The game clock must not advance to read a multi-part score.
+function joinSpeech(parts){
+  if(parts.length===1)return parts[0];
+  const hz=ctx.sampleRate;
+  const sizes=parts.map(b=>Math.round(b.duration*hz));
+  const gap=Math.round(.055*hz);
+  const length=sizes.reduce((x,n)=>x+n)+(parts.length-1)*gap;
+  const speech=ctx.createBuffer(1,length,hz),dst=speech.getChannelData(0);
+  let cursor=0;
+  parts.forEach((b,i)=>{
+    const src=b.getChannelData(0);
+    if(b.sampleRate===hz)dst.set(src,cursor);
+    else for(let k=0;k<sizes[i];k++){
+      const pos=k*b.sampleRate/hz,a=Math.floor(pos),b1=Math.min(src.length-1,a+1);
+      dst[cursor+k]=src[a]+(src[b1]-src[a])*(pos-a);
+    }
+    cursor+=sizes[i]+gap;
+  });
+  return speech;
+}
+async function announcePause(id='q_paus'){
+  stopPrompt();
+  const ids=Array.isArray(id)?id:[id];
+  if(document.hidden||!frozen||!promptLevel()||!ids.length||ids.some(k=>!PB.lines[k]))return false;
+  const ticket=promptTicket;
+  // A paused scene cannot await PB.get(), which intentionally completes only
+  // after unpausing. This private request is independent of game time.
+  const parts=ids.map(k=>buf.get(k));
+  for(let i=0;i<ids.length;i++){
+    if(!parts[i])parts[i]=await get(ids[i]);
+    if(!parts[i]||document.hidden||ticket!==promptTicket||!frozen||!promptLevel())return false;
+  }
+  const b=joinSpeech(parts);
+  return new Promise(done=>{
+    let source,level,url,audio;
+    const row=promptPlaying={
+      stop(){
+        if(promptPlaying!==row)return;
+        promptPlaying=null;
+        if(audio){audio.pause();URL.revokeObjectURL(url);}
+        if(source){try{source.stop();}catch{}source.disconnect();level.disconnect();}
+        done(true);
+      },
+      gain(){
+        if(level)level.gain.setTargetAtTime(promptLevel(),ctx.currentTime,.01);
+        if(audio)audio.volume=promptLevel();
+      }
+    };
+    if(frozen.hold){
+      source=ctx.createBufferSource();level=ctx.createGain();
+      source.buffer=b;level.gain.value=promptLevel();
+      source.connect(level);level.connect(PB.end);
+      source.onended=row.stop;source.start();
+    }else{
+      url=URL.createObjectURL(bufferWav(b));audio=new Audio(url);
+      audio.onended=audio.onerror=row.stop;row.gain();audio.play().catch(row.stop);
+    }
+  });
+}
+PB.announcePause=announcePause;
+PB.stopPrompt=stopPrompt;
+
+function wavBlob(n){return bufferWav(buf.get(n));}
+function bufferWav(b){
+  if(!b)return null;
   const ch=b.numberOfChannels,size=b.length*ch*2,ab=new ArrayBuffer(44+size),v=new DataView(ab);
   const tag=(o,z)=>{for(let i=0;i<4;i++)v.setUint8(o+i,z.charCodeAt(i));};
   tag(0,'RIFF');v.setUint32(4,36+size,true);tag(8,'WAVE');tag(12,'fmt ');v.setUint32(16,16,true);
@@ -180,77 +559,211 @@ function wavBlob(n){
   for(let i=0;i<b.length;i++)for(let k=0;k<ch;k++){const x=Math.max(-1,Math.min(1,chans[k][i]));v.setInt16(44+(i*ch+k)*2,Math.round(x*(x<0?32768:32767)),true);}
   return new Blob([ab],{type:'audio/wav'});
 }
-const warm = (names, hold) => { if (hold) keep = new Set(names); return Promise.all(names.map(get)); };
-const more = names => { for (const n of names) keep.add(n); return Promise.all(names.map(get)); };
+const warm=(names,hold)=>{
+  const scene=[...new Set(names)];
+  if(hold){keep=new Set(scene);evictIdle(18);}
+  return Promise.all([Promise.all(scene.map(get)),spatialReady]).then(([clips])=>{
+    // A missing pack can silence every ball or the entire spoken menu.
+    // Never send the player on court after an incomplete scene load.
+    const gap=clips.indexOf(null);
+    if(gap!==-1)throw new SoundFailure('Unavailable sound '+scene[gap]);
+    return clips;
+  });
+};
+const more=names=>{for(const n of names)keep.add(n);return warm(names);};
 
 /* mode: world (placed), voice (placed, not slowed or filtered), self (inside your head), bed (stereo place), music, ear (one ear only: pan -1 or 1) */
+// Measured with tests/profile.cjs and tests/beacons.py on the actual
+// output graph. Match the school's median level without losing the
+// difference in timbre. The crown and Colin get bright at higher rates.
+const ballDB={
+  b_sla:[-1.8,-2.6,-3.2],b_far:[1.4,1.1,.2],b_mau:[1.9,1.5,.8],
+  b_emp:[1.8,1.6,1],b_meg:[1.1,1.1,1.1],b_dir:[0,-2.1,-3.6],
+  b_cln:[-1,-3.3,-7.4],b_wal:[-1.3,-1.3,-1.3],b_fake:[-2,-2,-2]
+};
+function adjustedBallLevel(n,rate){
+  const levels=ballDB[n];
+  if(!levels)return 1;
+  const [a,b,c]=levels;
+  const db=rate<1.37?a+(b-a)*clamp((rate-.9)/.47,0,1):b+(c-b)*clamp((rate-1.37)/.33,0,1);
+  return Math.pow(10,db/20);
+}
+// Derived in memory only. The room, pitch, pause cursor and selected take
+// stay identical to the source. Use playback-relative time so the whole
+// envelope, including a held note, survives a manual pause.
+const envelopes=new WeakMap();
+function contour(source,follow){
+  const cached=envelopes.get(source);
+  if(cached)return cached;
+  const hz=source.sampleRate;
+  const b=ctx.createBuffer(source.numberOfChannels,source.length,hz);
+  for(let ch=0;ch<b.numberOfChannels;ch++){
+    const input=source.getChannelData(ch),out=b.getChannelData(ch);
+    for(let i=0;i<out.length;i++){
+      const t=i/hz;
+      // The paddle transient is at 6–14 ms. The shoe and air follow.
+      // Leave the chime's up/down sweep intact, then make space before
+      // the first spoken consonant at 450 ms after the point.
+      const gain=follow ? clamp((t-.016)/.017,0,1) :
+        1-.92*clamp((t-.302)/.138,0,1);
+      out[i]=input[i]*gain;
+    }
+  }
+  envelopes.set(source,b);
+  return b;
+}
 class Src {
   constructor(n, o = {}) {
     Object.assign(this, { n, x: 0, z: -1, y: 0, g: 1, ref: 2.5, mode: 'world', wet: .25, rate: 1, loop: false }, o);
-    const b = buf.get(n); if (!b) { this.dead = true; this.dur = 0; if (raw[n]) get(n); else console.warn('missing sound', n); return; }
+    // Keep the cue ID stable for the mixer, tests and controls. Resolve
+    // distinct recorded takes only when a game contact actually occurs.
+    const choices=PB.courtTakes[n];
+    const takes=choices?[n,...choices].filter(id=>buf.has(id)):null;
+    this.asset=o.take&&takes?.includes(o.take)?o.take:takes?.length?pick(takes):n;
+    const b = buf.get(this.asset); if (!b) { this.dead = true; this.dur = 0; if (packOf.has(n)) get(n); else console.warn('missing sound', n); return; }
     this.dur = b.duration / this.rate;
-    const s = this.s = ctx.createBufferSource(), P = PB.loops[n]; s.buffer = b; s.playbackRate.value = this.rate;
+    this.startedAt = Math.max(now(),this.at||0);
+    const s=this.s=ctx.createBufferSource(),P=PB.loops[n];
+    if(n==='smash'&&o.followThrough)s.buffer=contour(b,true);
+    else if(n==='up'||n==='down')s.buffer=contour(b,false);
+    else s.buffer=b;
+    s.playbackRate.value=this.rate;
+    this.g*=adjustedBallLevel(n,this.rate);
+    // These three original synthesised cues have a strong DC offset.
+    // Reject it below audible bass, before panning or summing channels.
+    let signal=s;
+    if(n==='b_sla'||n==='up'||n==='down'){
+      signal=this.filter=ctx.createBiquadFilter();
+      signal.type='highpass';
+      signal.frequency.value=24;
+      signal.Q.value=-3;
+      s.connect(signal);
+    }
     if (this.loop) { s.loop = true; if (P) { s.loopStart = .12; s.loopEnd = .12 + P; } }
     const v = this.vol = ctx.createGain(); v.gain.value = this.g;
     this.bus=busFor(n,this);const target=routes[this.bus], positioned=this.mode==='world'||this.mode==='bed';
     const to=positioned&&warped[this.bus]?warped[this.bus]:target;
-    if (this.mode === 'self') { s.connect(v); v.connect(target); }
-    else if (this.mode === 'bed') { s.connect(v); v.connect(to); }
+    if (this.mode === 'self') { signal.connect(v); v.connect(target); }
+    else if (this.mode === 'bed') { s.connect(v); v.connect(this.bus==='environment'?scenery:to); }
     else if (this.mode === 'music') { s.connect(v); v.connect(music); }
-    else if (this.mode === 'ear') { s.connect(v); const m = ctx.createChannelMerger(2); v.channelCount = 1; v.channelCountMode = 'explicit'; v.connect(m, 0, this.pan < 0 ? 0 : 1); m.connect(target); this.earMerger=m; this.pan = null; }
+    else if (this.mode === 'ear') { signal.connect(v); const m = ctx.createChannelMerger(2); v.channelCount = 1; v.channelCountMode = 'explicit'; v.connect(m, 0, this.pan < 0 ? 0 : 1); m.connect(target); this.earMerger=m; this.pan = null; }
     else {
       this.lp = ctx.createBiquadFilter(); this.lp.Q.value = .3;
       const measured=typeof PBHRTF!=='undefined'?PBHRTF.create(ctx):null;
       const p=this.pan=measured||ctx.createPanner();
       if(!measured){p.panningModel='HRTF';p.distanceModel='linear';p.rolloffFactor=0;}
-      s.connect(this.lp);this.lp.connect(v);v.connect(measured?p.input:p);
+      signal.connect(this.lp);this.lp.connect(v);v.connect(measured?p.input:p);
       let output=p;
       if (this.bal !== undefined && ctx.createStereoPanner) { this.lean = ctx.createStereoPanner(); this.lean.pan.value = this.bal; p.connect(this.lean);output=this.lean; }
       output.connect(to);
       const r=rooms[this.bus];if(r){this.send=ctx.createGain();this.send.gain.value=this.bus==='cue'?Math.min(.16,this.wet):this.wet;output.connect(this.send);this.send.connect(r.input);}
       this.place(true);
     }
-    s.start(o.at || 0, this.loop && P ? .12+Math.random()*P*(o.top?0:1) : 0);
-    s.onended = () => { this.dead = true; srcs.delete(this); for(const node of [s,v,this.lp,this.pan,this.lean,this.send,this.earMerger])try{node?.disconnect()}catch(e){} };
+    if (frozen?.hold) this.hold(ctx.currentTime);
+    const start=o.at?ctx.currentTime+Math.max(0,o.at-now()):0;
+    const offset=this.loop&&P ? .12+Math.random()*P*(o.top?0:1):0;
+    if(!this.loop&&(o.slice||o.startAt)){
+      // Coach feedback can use just the applicable sentence from a
+      // longer recording. Both offsets are in original clip seconds.
+      const from=clamp(o.startAt||0,0,b.duration);
+      const seconds=Math.min(b.duration-from,o.slice||b.duration);
+      this.dur=seconds/this.rate;
+      s.start(start,from,seconds);
+    }else s.start(start,offset);
+    if(this.bus==='speech'&&PB.lines[n]){
+      speaking.add(this);
+      speechSpace();
+    }
+    s.onended = () => { this.dead = true; srcs.delete(this); if(speaking.delete(this))speechSpace(); for(const node of [s,v,this.filter,this.lp,this.pan,this.lean,this.send,this.earMerger])try{node?.disconnect()}catch(e){} };
     srcs.add(this);
+  }
+  hold(t){
+    if(this.dead||this.heldRate!==undefined)return;
+    const r=this.s.playbackRate;
+    this.heldRate=r.value||this.targetRate||this.rate;
+    r.cancelScheduledValues(t);
+    r.setValueAtTime(0,t);
+  }
+  release(t){
+    if(this.dead||this.heldRate===undefined)return;
+    // A latch or other source scheduled just ahead of the pause must
+    // still wait the rest of that interval before becoming audible.
+    const start=t+Math.max(0,(this.at||0)-now()),r=this.s.playbackRate;
+    r.cancelScheduledValues(t);
+    r.setValueAtTime(this.heldRate,start);
+    r.setTargetAtTime(this.targetRate??this.rate,start,.025);
+    delete this.heldRate;
   }
   place(snap) {
     if (!this.pan || this.dead) return;
     const d = Math.hypot(this.x, this.z, this.y), a = Math.atan2(this.x, -this.z), back = clamp((Math.abs(a) - 1.6) / 1.4, 0, 1);
     const g = this.g * this.ref / (this.ref + Math.max(0, d - 1)) * (1 - .18 * back), f = clamp(20000 / (1 + d * .035) * (1 - .6 * back), 180, 20000);
-    const m = Math.max(d, .35), k = m < 1 ? 1 / m : 1, t = now(), set = (ap, v) => { if (snap) ap.value = v; else ap.setTargetAtTime(v, t, .02); }, p = this.pan, Z = this.z * k || -.001;
+    const m = Math.max(d, .35), k = m < 1 ? 1 / m : 1, t = ctx.currentTime, set = (ap, v) => { if (snap) ap.value = v; else ap.setTargetAtTime(v, t, .02); }, p = this.pan, Z = this.z * k || -.001;
     if (p.positionX) { set(p.positionX, this.x * k); set(p.positionY, this.y * k); set(p.positionZ, Z); } else p.setPosition(this.x * k, this.y * k, Z);
     set(this.vol.gain, g); if (this.lean && !snap) set(this.lean.pan, this.bal); set(this.lp.frequency, this.cut ? Math.min(this.cut, f) : f);
   }
-  stop(f = .08) { if (!this.s || this.dead) return; const t = now(); this.dead = true; srcs.delete(this); try { this.vol.gain.cancelScheduledValues(t); this.vol.gain.setTargetAtTime(0, t, f / 3); this.s.stop(t + f * 1.6 + .02); } catch (e) {} }
-  fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g, now(), s / 3); }
-  speed(r, s = .05) { this.s && this.s.playbackRate.setTargetAtTime(r, now(), s); }
+  stop(f=.08){
+    if(!this.s||this.dead)return;
+    const t=ctx.currentTime;
+    this.dead=true;
+    srcs.delete(this);
+    if(speaking.delete(this))speechSpace();
+    try{
+      this.vol.gain.cancelScheduledValues(t);
+      if(this.startedAt>now()){
+        this.cancelled=true;
+        // No tail to fade. A release envelope could otherwise make an
+        // obsolete timing cue audible during its first few milliseconds.
+        this.vol.gain.setValueAtTime(0,t);
+        this.s.stop(t);
+      }else{
+        this.vol.gain.setTargetAtTime(0,t,f/3);
+        this.s.stop(t+f*1.6+.02);
+      }
+    }catch{}
+  }
+  fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g, ctx.currentTime, s / 3); }
+  speed(r, s = .05) {
+    if (!this.s || this.dead || r===this.targetRate) return;
+    this.targetRate=r;
+    if (this.heldRate===undefined) this.s.playbackRate.setTargetAtTime(r,ctx.currentTime,s);
+  }
 }
 const play = (n, o) => new Src(n, o);
 
 // A scene that was quit while it was still loading must stop there, not carry on underneath the menu.
-function ours(p) { const r = run, q = p.then(v => { if (r !== run) throw new Stop(); return v; }); q.catch(() => {}); return q; }
+function ours(p) {
+  const r=run;
+  const q=p.then(async v=>{
+    if (r!==run) throw new Stop();
+    if (isFrozen()) await wait(0);
+    if (r!==run) throw new Stop();
+    return v;
+  });
+  q.catch(()=>{});
+  return q;
+}
 
 // ---- time: scenes wait on the audio clock, so pausing the sound pauses everything
 const wait = s => { const r = run; return new Promise((ok, no) => waits.add({ t: now() + s, ok: () => run === r ? ok() : no(new Stop()), r })); };
 const until = (fn, max = 1e9) => { const r = run; return new Promise((ok, no) => waits.add({ fn, t: now() + max, ok: v => run === r ? ok(v) : no(new Stop()), r })); };
 function frame() {
-  if (!ctx || ctx.state !== 'running') return;
+  if (!ctx || isFrozen() || ctx.state !== 'running') return;
   const t = now(); let dt = Math.min(.12, t - last); if (dt <= 0) return; last = t;
   for (const f of [...ticks]) f(dt, t);
   for (const s of srcs) s.place();
   for (const w of [...waits]) { if (w.r !== run) { waits.delete(w); w.ok(); continue; } const hit = w.fn ? w.fn() : false; if (hit || t >= w.t) { waits.delete(w); w.ok(hit); } }
 }
-const loopF = () => { requestAnimationFrame(loopF); frame(); }; requestAnimationFrame(loopF);
-function cancel() { run++; ticks.clear(); for (const s of [...srcs]) s.stop(.2); if (ctx) for(const f of Object.values(warped)) f.frequency.setTargetAtTime(20000,now(),.02); setRallyPriority(0); for (const w of [...waits]) { waits.delete(w); w.ok(); } }
+const loopF = () => { requestAnimationFrame(loopF); watchClock(); frame(); }; requestAnimationFrame(loopF);
+function cancel() { run++; PB.fm?.clear();PB.places?.leave(); ticks.clear(); for (const s of [...srcs]) s.stop(.2); if (ctx) for(const f of Object.values(warped)) f.frequency.setTargetAtTime(20000,ctx.currentTime,.02); setRallyPriority(0); for (const w of [...waits]) { waits.delete(w); w.ok(); } }
 /* somebody talking right now, placed in the room. It ducks with the rest of the speech when a ball is close */
 function liveVoice(node){
   const g=ctx.createGain(),p=ctx.createPanner(),s=ctx.createGain();g.gain.value=2.2;s.gain.value=.2;p.panningModel='HRTF';p.distanceModel='linear';p.rolloffFactor=0;
   node.connect(g);g.connect(p);p.connect(routes.speech);p.connect(s);s.connect(rooms.speech.input);
-  const place=(x,z)=>{if(p.positionX){p.positionX.setTargetAtTime(x,now(),.05);p.positionZ.setTargetAtTime(z,now(),.05);}else p.setPosition(x,0,z);};place(0,-2.6);
+  const place=(x,z)=>{if(p.positionX){p.positionX.setTargetAtTime(x,ctx.currentTime,.05);p.positionZ.setTargetAtTime(z,ctx.currentTime,.05);}else p.setPosition(x,0,z);};place(0,-2.6);
   return {place,gain:g.gain,end(){for(const n of [g,p,s])n.disconnect();}};
 }
-Object.assign(PB, { liveVoice, start, setRoom, getPack: p => ours(getPack(p)), get: n => ours(get(n)), warm: (n, h) => ours(warm(n, h)), more: n => ours(more(n)), play, wait, until, cancel, Stop, clamp, rnd, pick, ticks, srcs, now, raw, frame, has: n => buf.has(n),
-  setMix, getMix:()=>({...mix}), wavBlob, audioDecodeStats:()=>({...decodeStats}), setRallyPriority, getRallyPriority:()=>rallyPriority, busFor,
-  slow: on => {for(const f of Object.values(warped))f.frequency.setTargetAtTime(on ? 2400 : 20000,now(),.1);}, musVol: (v, s = .5) => music?.gain.setTargetAtTime(v, now(), Math.max(.003,s/3)), musOn: v => { if(musG)musG.gain.value = v; } });
+Object.assign(PB, { liveVoice, start, resumeAudio, freezeGame, thawGame, isFrozen, setRoom, getPack: p => ours(getPack(p)), get: n => ours(get(n)), warm: (n, h) => ours(warm(n, h)), more: n => ours(more(n)), play, wait, until, cancel, Stop, clamp, rnd, pick, ticks, srcs, now, raw, frame, has: n => buf.has(n),
+  SoundFailure,trimIdleCompressed, cacheInfo, setMix, getMix:()=>({...mix}), wavBlob, audioDecodeStats:()=>({...decodeStats}), setRallyPriority, getRallyPriority:()=>rallyPriority, busFor,
+  slow: on => {for(const f of Object.values(warped))f.frequency.setTargetAtTime(on ? 2400 : 20000,ctx.currentTime,.1);}, musVol: (v, s = .5) => {if(music) smoothed(music.gain,v,Math.max(.006,s));}, musOn: v => { if(musG)musG.gain.value = v; } });
 }

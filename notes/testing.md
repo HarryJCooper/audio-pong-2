@@ -8,7 +8,7 @@ Start the game first with `npm start`, which serves http://127.0.0.1:8787/. Brow
 | `node tests/same.js` | Single-player rules match the version before online play was added (`court.old.js`) |
 | `node tests/voicetest.js` | A tone survives the microphone, network and speaker code at 48 and 44.1 kHz |
 | `node tests/play/court-prediction.cjs` | 4,000 serves: does the guide point at the right place? Plus stages and counters |
-| `python3 rights/check_release.py` | All 809 sounds decode, match their checksum, and have a known source |
+| `python3 rights/check_release.py` | All 920 sounds decode, match their checksum, and have a known source |
 | `node tests/rules.js` | The ball lands in the same place at both ends, for every silly rule and two delays |
 | `node tests/sim.js` | How hard each opponent is |
 | `python3 tests/pair.py URL URL 60 [case]` | Two browsers play online. Cases: `drop`, `reload`, `pause`, `quit`, `third` |
@@ -18,7 +18,7 @@ Start the game first with `npm start`, which serves http://127.0.0.1:8787/. Brow
 | `python3 tests/run.py jobs.json` | A bot plays any mode. A job is `["wall", "AP.startMode('wall')", 60]` |
 | `node tests/play/full-roster.cjs` | All eleven opponents, with the mix checked near every landing |
 | `node tests/play/modes-*.cjs`, `play-*.cjs` | The opening, advanced school, two-player check, cues, rallies |
-| `tests/app/` | The app's version: interruptions, unplugging, quitting, an online match |
+| `tests/app/` | The app's version: interruptions, quitting, an online match |
 
 For the app's version in a browser:
 
@@ -32,6 +32,17 @@ node tests/app/interruption.cjs http://127.0.0.1:54202/
 Without a match server (`npm run solo`), the browser console shows one 404 for `/court/ping`. That is the game finding out that online play is not available.
 
 ## Results so far
+
+For 2.1.0, in Chrome:
+
+- `npm run check` and `rules.js` pass, so the ball behaves exactly as in 2.0.0, and online players land it in the same place.
+- Whole online matches, with the app's copy hosting: voice both ways, a pause, a dropped line and a quit.
+- A bot played Quick match, the Open, Endless, The Wall, the vent, the ending, the shop, the cabinet and Silly rules with no page errors. The opening, the advanced drills and both headphone checks pass.
+- Progress saved in 2.0.0 loads, and opens Dusklight FM.
+- `full-roster.cjs` beat all eleven opponents through every stage, with no speech over a close ball.
+- Not repeated for 2.1.0: Firefox and Safari's engine.
+
+For 2.0.0:
 
 - All eleven opponents completed by a bot using the real controls, every stage reached, no page errors. Receipts are in `tests/evidence/`.
 - Every sound decodes in Chrome, Safari's engine and Firefox (Firefox needed the built-in decoder for one).

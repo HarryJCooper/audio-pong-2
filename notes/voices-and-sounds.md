@@ -38,6 +38,8 @@ The 48 guide and stage lines added later are only in `site/data.js`, with their 
 
 It is here as a record, not as a one-command rebuild. Its arenas used the Moodist library and its crowd used stock voices, and both were later **replaced** because their sources could not be proved one by one. The replacements came from `rights/clearance-environment-build.py` and `rights/clearance-crowd-build.py`. `sounds/pack.py` packs into `work/game`, not into `site/`, so it cannot overwrite the newer version. Use `tools/clips.py` for changes.
 
+The 2.1.0 effects are edits of recordings and generated sounds. `site/rights/release-asset-register.json` gives the exact cut, speed and filter for each, and `court-sources.json` and `places-sources.json` beside it list the sources with checksums. The scripts that made them were not kept. Nine short lines, such as "Press up.", are cuts from longer ones and are marked that way.
+
 ## Traps
 
 - Encode with an mp3 length header (`-write_xing 1`), as the tools do, or loops click.

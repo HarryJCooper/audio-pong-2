@@ -5,8 +5,19 @@ const DEC = Float32Array.from({ length: 256 }, (_, b) => { const y = (b & 127) /
 
 /* microphone in, packets out. Sends only while somebody is actually talking */
 class Mic extends AudioWorkletProcessor {
-  constructor() { super(); this.f = new Uint8Array(FRAME); this.n = 0; this.pos = 0; this.acc = 0; this.cnt = 0; this.sum = 0; this.floor = .004; this.hold = 0; this.prev = null; this.seq = 0; }
+  constructor() { super(); this.f = new Uint8Array(FRAME); this.n = 0; this.pos = 0; this.acc = 0; this.cnt = 0; this.sum = 0; this.floor = .004; this.hold = 0; this.prev = null; this.seq = 0;
+    this.enabled = true;
+    this.port.onmessage=({data})=>{
+      if(!data?.reset) return;
+      this.enabled=!!data.enabled;
+      this.n=this.pos=this.acc=this.cnt=this.sum=this.hold=0;
+      this.f.fill(0);
+      this.prev=null;
+      this.port.postMessage({ready:data.reset});
+    };
+  }
   process(inputs) {
+    if(!this.enabled) return true;
     const x = inputs[0][0]; if (!x) return true; const step = RATE / sampleRate;
     for (let i = 0; i < x.length; i++) {
       this.acc += x[i]; this.cnt++; this.pos += step;
@@ -26,7 +37,14 @@ class Mic extends AudioWorkletProcessor {
 }
 /* packets in, a steady voice out. Waits a moment before starting, so a late packet is not a hole */
 class Ear extends AudioWorkletProcessor {
-  constructor() { super(); this.q = new Float32Array(RATE * 2); this.w = 0; this.r = 0; this.on = false; this.g = 0; this.idle = 0; this.last = 0; this.port.onmessage = e => this.take(new Uint8Array(e.data)); }
+  constructor() { super(); this.q = new Float32Array(RATE * 2); this.w = 0; this.r = 0; this.on = false; this.g = 0; this.idle = 0; this.last = 0; this.port.onmessage = e => {
+      if(e.data?.reset) {
+        this.w=this.r=this.g=this.idle=this.last=0;
+        this.on=false;
+        this.q.fill(0);
+      } else this.take(new Uint8Array(e.data));
+    };
+  }
   take(p) { const N = this.q.length; if (this.w - this.r + p.length > RATE * .7) this.r = Math.max(this.r, this.w - RATE * .15); for (let i = 1; i < p.length; i++) this.q[this.w++ % N] = DEC[p[i]]; this.idle = 0; }
   process(_, outputs) {
     const y = outputs[0][0], N = this.q.length, step = RATE / sampleRate, have = this.w - this.r; this.idle += y.length / sampleRate;

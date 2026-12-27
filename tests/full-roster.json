@@ -1,0 +1,943 @@
+{
+  "results": [
+    {
+      "foe": 0,
+      "active": true,
+      "states": 871,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 90,
+      "priorityHigh": 90,
+      "realBeep": 161,
+      "guide": 10,
+      "urgent": 10,
+      "smashCue": 10,
+      "actualPan": 869,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 11,
+      "pointBreaks": [
+        6.92,
+        6.24
+      ],
+      "sources": [
+        "a_far",
+        "room_latch",
+        "u_far",
+        "stamp",
+        "phase_far_0",
+        "thud2",
+        "roll",
+        "b_far",
+        "wood",
+        "baa3",
+        "twack",
+        "baa1",
+        "spark",
+        "shuffle",
+        "squeak",
+        "baa2",
+        "sock",
+        "heart",
+        "swoosh2",
+        "smash",
+        "up",
+        "c_cheer",
+        "sc10",
+        "far_l3",
+        "phase_far_1",
+        "swoosh",
+        "o5",
+        "move",
+        "ok",
+        "fury",
+        "sc20",
+        "k_fury",
+        "phase_far_2",
+        "flap",
+        "honk0",
+        "wallk",
+        "a_gs",
+        "honk1",
+        "o1",
+        "honk2",
+        "crate",
+        "jingle",
+        "o3",
+        "chick",
+        "o7"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 1,
+      "active": true,
+      "states": 666,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 72,
+      "priorityHigh": 72,
+      "realBeep": 121,
+      "guide": 10,
+      "urgent": 8,
+      "smashCue": 8,
+      "actualPan": 664,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 13,
+      "pointBreaks": [
+        5.65,
+        5.7
+      ],
+      "sources": [
+        "a_mau",
+        "room_spoon",
+        "u_mau",
+        "mau_h",
+        "stamp",
+        "thud0",
+        "roll",
+        "b_mau",
+        "step",
+        "up",
+        "c_cheer",
+        "sc10",
+        "phase_mau_1",
+        "twack",
+        "move",
+        "shuffle",
+        "spark",
+        "bump",
+        "squeak",
+        "heart",
+        "swoosh2",
+        "smash",
+        "wallk",
+        "swoosh",
+        "o3",
+        "ok",
+        "crate",
+        "jingle",
+        "fury",
+        "o1",
+        "flap",
+        "honk0",
+        "honk1",
+        "twacks",
+        "o7",
+        "honk2",
+        "c_ooh",
+        "o5",
+        "sc20",
+        "mau_l2",
+        "phase_mau_2"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 2,
+      "active": true,
+      "states": 678,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 81,
+      "priorityHigh": 81,
+      "realBeep": 121,
+      "guide": 9,
+      "urgent": 9,
+      "smashCue": 9,
+      "actualPan": 676,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 13,
+      "pointBreaks": [
+        5.24,
+        6.42
+      ],
+      "sources": [
+        "a_sla",
+        "room_button",
+        "u_sla",
+        "sla_h",
+        "stamp",
+        "thud1",
+        "roll",
+        "b_sla",
+        "up",
+        "c_cheer",
+        "sc10",
+        "phase_sla_1",
+        "twack",
+        "spark",
+        "shuffle",
+        "heart",
+        "swoosh2",
+        "smash",
+        "step",
+        "move",
+        "squeak",
+        "wallk",
+        "swoosh",
+        "crate",
+        "jingle",
+        "crunch",
+        "sc20",
+        "sla_l1",
+        "phase_sla_2",
+        "coin",
+        "sla_g1",
+        "twacks",
+        "fury",
+        "o3",
+        "flap",
+        "honk0",
+        "a_gs",
+        "honk1",
+        "honk2",
+        "c_ooh"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 3,
+      "active": true,
+      "states": 368,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 35,
+      "priorityHigh": 35,
+      "realBeep": 71,
+      "guide": 4,
+      "urgent": 4,
+      "smashCue": 4,
+      "actualPan": 378,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 3,
+      "pointBreaks": [
+        7.23,
+        4.56
+      ],
+      "sources": [
+        "a_don",
+        "room_loose",
+        "u_don",
+        "stamp",
+        "phase_don_0",
+        "thud2",
+        "roll",
+        "b_don",
+        "steel",
+        "geardn",
+        "don_g2",
+        "twacks",
+        "move",
+        "shuffle",
+        "spark",
+        "squeak",
+        "heart",
+        "swoosh",
+        "smash",
+        "gearup",
+        "up",
+        "c_cheer",
+        "sc10",
+        "don_l3",
+        "phase_don_1",
+        "twack",
+        "swoosh2",
+        "ok",
+        "crate",
+        "jingle",
+        "sc20",
+        "phase_don_2",
+        "fury"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 4,
+      "active": true,
+      "states": 512,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 54,
+      "priorityHigh": 54,
+      "realBeep": 93,
+      "guide": 4,
+      "urgent": 6,
+      "smashCue": 6,
+      "actualPan": 510,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 5,
+      "pointBreaks": [
+        7.36,
+        3.8
+      ],
+      "sources": [
+        "a_meg",
+        "room_seep",
+        "u_meg",
+        "meg_h",
+        "stamp",
+        "thud0",
+        "roll",
+        "b_meg",
+        "rattle",
+        "stepm",
+        "up",
+        "c_cheer",
+        "sc10",
+        "meg_l3",
+        "phase_meg_1",
+        "twack",
+        "shuffle",
+        "spark",
+        "squeak",
+        "heart",
+        "swoosh",
+        "smash",
+        "o7",
+        "swoosh2",
+        "move",
+        "ok",
+        "o1",
+        "room_wet3",
+        "sc20",
+        "phase_meg_2",
+        "fury",
+        "o3",
+        "flap",
+        "honk0",
+        "a_gs",
+        "wallk",
+        "crate",
+        "jingle",
+        "honk1",
+        "o5",
+        "honk2"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 5,
+      "active": true,
+      "states": 422,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 43,
+      "priorityHigh": 43,
+      "realBeep": 73,
+      "guide": 9,
+      "urgent": 5,
+      "smashCue": 5,
+      "actualPan": 422,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 7,
+      "pointBreaks": [
+        5.02,
+        4.84
+      ],
+      "sources": [
+        "a_sis",
+        "room_hymnal",
+        "u_sis",
+        "stamp",
+        "phase_sis_0",
+        "thud1",
+        "roll",
+        "b_sis",
+        "wood",
+        "up",
+        "c_cheer",
+        "sc10",
+        "phase_sis_1",
+        "twack",
+        "move",
+        "shuffle",
+        "spark",
+        "squeak",
+        "heart",
+        "swoosh",
+        "smash",
+        "o1",
+        "sc20",
+        "phase_sis_2",
+        "swoosh2",
+        "o7",
+        "wallk",
+        "ok",
+        "crate",
+        "jingle",
+        "bell",
+        "fury",
+        "flap",
+        "honk0",
+        "honk1",
+        "honk2"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 6,
+      "active": true,
+      "states": 476,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 53,
+      "priorityHigh": 53,
+      "realBeep": 147,
+      "guide": 5,
+      "urgent": 6,
+      "smashCue": 6,
+      "actualPan": 896,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 6,
+      "pointBreaks": [
+        8.04,
+        4.29
+      ],
+      "sources": [
+        "a_off",
+        "room_pass",
+        "u_off",
+        "stamp",
+        "phase_off_0",
+        "thud0",
+        "roll",
+        "b_off",
+        "steel",
+        "spark",
+        "shuffle",
+        "squeak",
+        "twack",
+        "heart",
+        "swoosh2",
+        "smash",
+        "move",
+        "o5",
+        "swoosh",
+        "ok",
+        "crate",
+        "jingle",
+        "o3",
+        "up",
+        "c_cheer",
+        "sc10",
+        "off_l3",
+        "phase_off_1",
+        "wallk",
+        "fury",
+        "o7",
+        "rustle",
+        "flap",
+        "honk0",
+        "a_gs",
+        "sc20",
+        "phase_off_2",
+        "honk1",
+        "whistle",
+        "off_g2"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 7,
+      "active": true,
+      "states": 672,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 79,
+      "priorityHigh": 79,
+      "realBeep": 122,
+      "guide": 11,
+      "urgent": 9,
+      "smashCue": 9,
+      "actualPan": 672,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 9,
+      "pointBreaks": [
+        5.06,
+        6.96
+      ],
+      "sources": [
+        "a_dir",
+        "room_type",
+        "u_dir",
+        "stamp",
+        "phase_dir_0",
+        "thud2",
+        "roll",
+        "b_dir",
+        "step",
+        "up",
+        "c_cheer",
+        "sc10",
+        "phase_dir_1",
+        "twack",
+        "move",
+        "shuffle",
+        "spark",
+        "squeak",
+        "heart",
+        "swoosh2",
+        "smash",
+        "suits",
+        "b_fake",
+        "wallk",
+        "poof",
+        "swoosh",
+        "ok",
+        "crate",
+        "jingle",
+        "o3",
+        "fury",
+        "room_pass",
+        "sc20",
+        "dir_g2",
+        "phase_dir_2",
+        "flap",
+        "honk0",
+        "honk1",
+        "o1",
+        "honk2"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 8,
+      "active": true,
+      "states": 360,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "critical": 36,
+      "priorityHigh": 36,
+      "realBeep": 57,
+      "guide": 3,
+      "urgent": 4,
+      "smashCue": 4,
+      "actualPan": 317,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 5,
+      "pointBreaks": [
+        4.7,
+        6.78
+      ],
+      "sources": [
+        "a_mum",
+        "room_fabric",
+        "u_mum",
+        "stamp",
+        "phase_mum_0",
+        "thud1",
+        "roll",
+        "b_mum",
+        "rug",
+        "up",
+        "c_cheer",
+        "sc10",
+        "phase_mum_1",
+        "twack",
+        "spark",
+        "shuffle",
+        "squeak",
+        "heart",
+        "swoosh",
+        "smash",
+        "rustle",
+        "mum_g2",
+        "move",
+        "swoosh2",
+        "o5",
+        "ok",
+        "sc20",
+        "mum_l3",
+        "phase_mum_2",
+        "fury"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 9,
+      "active": true,
+      "states": 638,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "critical": 80,
+      "priorityHigh": 80,
+      "realBeep": 116,
+      "guide": 10,
+      "urgent": 9,
+      "smashCue": 9,
+      "actualPan": 637,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 5,
+      "pointBreaks": [
+        3.75,
+        5.52,
+        5.84,
+        5.02
+      ],
+      "sources": [
+        "a_emp",
+        "room_links",
+        "u_emp",
+        "stamp",
+        "phase_emp_0",
+        "thud2",
+        "roll",
+        "b_emp",
+        "wood",
+        "twack",
+        "shuffle",
+        "spark",
+        "squeak",
+        "heart",
+        "swoosh",
+        "smash",
+        "up",
+        "c_cheer",
+        "sc10",
+        "emp_l2",
+        "move",
+        "swoosh2",
+        "ok",
+        "o7",
+        "wallk",
+        "fury",
+        "sc20",
+        "emp_g2",
+        "flap",
+        "honk0",
+        "honk1",
+        "o3",
+        "honk2",
+        "sc30",
+        "emp_g4",
+        "o5",
+        "sc40",
+        "emp_g3",
+        "neigh",
+        "hooves",
+        "twacks"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "foe": 10,
+      "active": true,
+      "states": 709,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "critical": 90,
+      "priorityHigh": 90,
+      "realBeep": 130,
+      "guide": 11,
+      "urgent": 10,
+      "smashCue": 10,
+      "actualPan": 706,
+      "decoyGuide": false,
+      "speechOverlap": 0,
+      "maxRally": 6,
+      "pointBreaks": [
+        5.56,
+        4.57,
+        4.07,
+        4.39
+      ],
+      "sources": [
+        "a_cln",
+        "room_tight",
+        "u_cln",
+        "cln_h",
+        "stamp",
+        "thud0",
+        "scream2",
+        "b_cln",
+        "twack",
+        "move",
+        "shuffle",
+        "spark",
+        "squeak",
+        "heart",
+        "swoosh2",
+        "smash",
+        "step",
+        "wallk",
+        "swoosh",
+        "ok",
+        "e2",
+        "up",
+        "c_cheer",
+        "sc10",
+        "cln_l3",
+        "cln_g1",
+        "baa2",
+        "fury",
+        "e5",
+        "baa3",
+        "sock",
+        "flap",
+        "honk0",
+        "honk1",
+        "sc20",
+        "cln_g2",
+        "coin",
+        "honk2",
+        "crate",
+        "jingle",
+        "sc30",
+        "cln_g3",
+        "sc40",
+        "cln_g4",
+        "gearup",
+        "geardn"
+      ],
+      "phases": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}
