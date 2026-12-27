@@ -1,0 +1,46 @@
+# Testing
+
+Start the game first with `npm start`, which serves http://127.0.0.1:8787/. Browser tests use Google Chrome. The Python ones need `pip install playwright numpy`.
+
+| Test | What it covers |
+|---|---|
+| `npm run check` | The next four |
+| `node tests/same.js` | Single-player rules match the version before online play was added (`court.old.js`) |
+| `node tests/voicetest.js` | A tone survives the microphone, network and speaker code at 48 and 44.1 kHz |
+| `node tests/play/court-prediction.cjs` | 4,000 serves: does the guide point at the right place? Plus stages and counters |
+| `python3 rights/check_release.py` | All 809 sounds decode, match their checksum, and have a known source |
+| `node tests/rules.js` | The ball lands in the same place at both ends, for every silly rule and two delays |
+| `node tests/sim.js` | How hard each opponent is |
+| `python3 tests/pair.py URL URL 60 [case]` | Two browsers play online. Cases: `drop`, `reload`, `pause`, `quit`, `third` |
+| `python3 tests/extra.py` | Copying a link, practising while waiting, refusing the microphone, microphone between points only |
+| `python3 tests/slow.py 8788 8787 80 60` | A bad connection on port 8788. Give `pair.py` that address |
+| `python3 tests/cut.py` | Sound cut off mid-game, and quitting while loading |
+| `python3 tests/run.py jobs.json` | A bot plays any mode. A job is `["wall", "AP.startMode('wall')", 60]` |
+| `node tests/play/full-roster.cjs` | All eleven opponents, with the mix checked near every landing |
+| `node tests/play/modes-*.cjs`, `play-*.cjs` | The opening, advanced school, two-player check, cues, rallies |
+| `tests/app/` | The app's version: interruptions, unplugging, quitting, an online match |
+
+For the app's version in a browser:
+
+```sh
+PONG_SERVER=http://localhost:8787 ios/copy-web.sh work/app
+python3 -m http.server 54202 --directory work/app
+node tests/app/online-pair.cjs
+node tests/app/interruption.cjs http://127.0.0.1:54202/
+```
+
+Without a match server (`npm run solo`), the browser console shows one 404 for `/court/ping`. That is the game finding out that online play is not available.
+
+## Results so far
+
+- All eleven opponents completed by a bot using the real controls, every stage reached, no page errors. Receipts are in `tests/evidence/`.
+- Every sound decodes in Chrome, Safari's engine and Firefox (Firefox needed the built-in decoder for one).
+- Online: whole matches between two Chrome windows, on a fast line and with about 330 ms of delay, with drops, reloads, pauses and refused microphones.
+- The live server answered in about 31 ms, and accepted the app's address.
+
+## Not checked by anyone yet
+
+- **By ear.** The tests measure levels and positions. They cannot say whether it is fun, funny or comfortable.
+- A real online match on two phones, with real microphones.
+- Safari for online matches.
+- How the difficulty feels to someone who has never played. The bots know where the ball is.

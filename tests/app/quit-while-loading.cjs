@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const [url,tag]=process.argv.slice(2);
+setTimeout(()=>{console.log(tag,'gave up');process.exit(2)},58000);
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required']});
+await Promise.all(['tour','endless','wall','vent','duo'].map(async m=>{const p=await b.newPage();
+ await p.goto(url);await p.evaluate(()=>{localStorage.clear();localStorage.setItem('pitch-black-audio-pong-2-improved',JSON.stringify({seen:1,intro:1,met:{openIntro:1,far:1,wallIntro:1,ventIntro:1,endlessIntro:1},duoCalibrated:1}))});await p.reload();await p.evaluate(()=>{window.__slow=0;const C=window.AudioContext||window.webkitAudioContext,d=C.prototype.decodeAudioData;C.prototype.decodeAudioData=async function(...a){if(window.__slow)await new Promise(r=>setTimeout(r,2500));return d.apply(this,a);};});await p.evaluate(()=>AP.startMode('mainMenu'));await p.waitForFunction(()=>document.querySelector('#pad').dataset.m==='menu',{},{timeout:30000});await p.evaluate(()=>{window.__slow=1});
+ await p.evaluate(m=>{AP.go(AP.modes[m])},m);await p.waitForTimeout(400);await p.click('#pause');await p.waitForTimeout(100);await p.click('#quit');
+ const log=[];for(let i=0;i<16;i++){await p.waitForTimeout(1000);const s=await p.evaluate(()=>document.querySelector('#pad').dataset.m+'|'+(AP.C?.label||'-')+'|'+document.getElementById('cap').textContent.slice(0,50));if(s!==log.at(-1))log.push(s);}
+ console.log(tag,m,JSON.stringify(log));}));await b.close();process.exit(0)})().catch(e=>{console.error(tag,e.message);process.exit(1)});

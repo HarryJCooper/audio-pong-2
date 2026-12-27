@@ -1,0 +1,22 @@
+{
+  "assets": 809,
+  "dialogue": 676,
+  "packs": 18,
+  "classifications": {
+    "RETAIN_BESPOKE_QWEN": 594,
+    "PROCEDURAL_BEEP_COLLISION_FIXED": 1,
+    "CC0 exact-source ambience and original synthesis": 17,
+    "RETAIN_ORIGINAL_SYNTHESIS": 28,
+    "RETAIN_CC0_RECIPE": 80,
+    "original bespoke Qwen/verified CC0 or authenticated Qwen derived effect": 7,
+    "original Qwen VoiceDesign dialogue": 82
+  },
+  "unindexedBytes": 0,
+  "replacementCount": 24,
+  "newDialogue": 81,
+  "restoredDialogue": 1,
+  "allDecoded": true,
+  "fontAndHRTFAndDecoderHashes": true,
+  "priorBeepFixed": true,
+  "noUnresolvedAssetsInReleaseRegister": true
+}

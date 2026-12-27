@@ -1,0 +1,9 @@
+Local fallback MP3 decoder: minimp3-wasm 0.1.0 (Kenichi Ishibashi), Apache-2.0.
+https://github.com/bashi/minimp3-wasm/tree/12cf7fcd80300ce4dc29075d9e3684c2d8989d47
+Package https://registry.npmjs.org/minimp3-wasm/-/minimp3-wasm-0.1.0.tgz
+npm integrity sha512-eWQFfEZ2OyygrJe4iHpNkBw2keuEhUM/h8/rYssUs84+Ht31Vhb8KjBl3VwJXxC69d2cCGHs+/14pcjifh+KHw==
+Compiled minimp3 submodule lieff/minimp3 9eea8134f8214f970ce761b97c4f4fc534f87301, CC0-1.0.
+https://github.com/lieff/minimp3/tree/9eea8134f8214f970ce761b97c4f4fc534f87301
+Vendor JS and WASM copied unmodified from npm distribution. Wrapper in engine.js validates the result, preserves LAME/Lavc gapless trim, and feeds native AudioBuffer. Used only for trusted packaged game clips when native browser decoding times out/fails, not arbitrary uploads. No LGPL/GPL libraries used.
+3fea18c86778b24306c9f184cba41df3c7dd0ab8e49e70416ba21ae6e696e55c  mp3-decoder/decoder.opt.wasm
+54e5c1a065e40a5b240a989829a5c3f07dd479ec1fc458c9f325cfc91d384cb7  mp3-decoder/minimp3-wasm.js

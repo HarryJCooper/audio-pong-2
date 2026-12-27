@@ -1,0 +1,686 @@
+{
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
+  "model_license": "Apache-2.0",
+  "model_card": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "conversion_card": "https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "pack": "phasecoach",
+  "count": 33,
+  "new": 33,
+  "restored": 0,
+  "total_duration_s": 87.28,
+  "pack_bytes": 451896,
+  "pack_sha256": "478ebfef7564a77bad489375bad81f99234bfa68b0934a487678d37bf82f520d",
+  "median_rms_dbfs": -19.58,
+  "max_peak_dbfs": -1.72,
+  "clipped_samples": 0,
+  "lines": {
+    "phase_far_0": [
+      "coa",
+      "Hear the sheep. Return away from it."
+    ],
+    "phase_far_1": [
+      "coa",
+      "Follow the sheep\u2019s deflected landing sound."
+    ],
+    "phase_far_2": [
+      "coa",
+      "Place a controlled return beyond the sheep."
+    ],
+    "phase_mau_0": [
+      "coa",
+      "Release early to stop the buttery drift."
+    ],
+    "phase_mau_1": [
+      "coa",
+      "Maureen aims opposite. Shift early to intercept."
+    ],
+    "phase_mau_2": [
+      "coa",
+      "Stop early, then place your return."
+    ],
+    "phase_sla_0": [
+      "coa",
+      "Every third return earns a turbo coin."
+    ],
+    "phase_sla_1": [
+      "coa",
+      "Hear the coin? Prepare for a faster return."
+    ],
+    "phase_sla_2": [
+      "coa",
+      "Smash into an open corner."
+    ],
+    "phase_don_0": [
+      "coa",
+      "Listen for the halfway gear change."
+    ],
+    "phase_don_1": [
+      "coa",
+      "The clunk changes speed. Adjust your timing."
+    ],
+    "phase_don_2": [
+      "coa",
+      "Find the landing. Wait for the timing cue."
+    ],
+    "phase_meg_0": [
+      "coa",
+      "Aim through the rattling gap."
+    ],
+    "phase_meg_1": [
+      "coa",
+      "The gap moves. Listen again."
+    ],
+    "phase_meg_2": [
+      "coa",
+      "Place a clean smash through the gap."
+    ],
+    "phase_sis_0": [
+      "coa",
+      "Bell means quiet return. Trust the landing cue."
+    ],
+    "phase_sis_1": [
+      "coa",
+      "Quiet returns now. Locate the real ball."
+    ],
+    "phase_sis_2": [
+      "coa",
+      "Settle on the landing, then time your smash."
+    ],
+    "phase_off_0": [
+      "coa",
+      "Two pitches. Attend to the nearer landing."
+    ],
+    "phase_off_1": [
+      "coa",
+      "Whistle means search. Resume when the sound returns."
+    ],
+    "phase_off_2": [
+      "coa",
+      "Hold position through the search, then listen again."
+    ],
+    "phase_dir_0": [
+      "coa",
+      "Ignore hollow fakes. Follow the real ball."
+    ],
+    "phase_dir_1": [
+      "coa",
+      "Two hollow decoys now. Ignore both."
+    ],
+    "phase_dir_2": [
+      "coa",
+      "Trust the real landing, never the consultant."
+    ],
+    "phase_mum_0": [
+      "coa",
+      "Mother may lie. Trust the ball."
+    ],
+    "phase_mum_1": [
+      "coa",
+      "Ignore Mother. Follow the real landing."
+    ],
+    "phase_mum_2": [
+      "coa",
+      "Choose your own return. Ignore her voice."
+    ],
+    "phase_emp_0": [
+      "coa",
+      "Learn his placement before the rules change."
+    ],
+    "phase_emp_1": [
+      "coa",
+      "Hear each decree. Controls may reverse."
+    ],
+    "phase_emp_2": [
+      "coa",
+      "The horse is quicker. Open the opposite corner."
+    ],
+    "phase_cln_0": [
+      "coa",
+      "Listen for each rule change."
+    ],
+    "phase_cln_1": [
+      "coa",
+      "Adapt to the rule, then place your return."
+    ],
+    "phase_cln_2": [
+      "coa",
+      "Smash on the cue once lined up."
+    ]
+  },
+  "index": {
+    "phasecoach": {
+      "phase_far_0": [
+        0,
+        12432
+      ],
+      "phase_far_1": [
+        12432,
+        15672
+      ],
+      "phase_far_2": [
+        28104,
+        10512
+      ],
+      "phase_mau_0": [
+        38616,
+        11232
+      ],
+      "phase_mau_1": [
+        49848,
+        18432
+      ],
+      "phase_mau_2": [
+        68280,
+        12072
+      ],
+      "phase_sla_0": [
+        80352,
+        16032
+      ],
+      "phase_sla_1": [
+        96384,
+        16512
+      ],
+      "phase_sla_2": [
+        112896,
+        11712
+      ],
+      "phase_don_0": [
+        124608,
+        10872
+      ],
+      "phase_don_1": [
+        135480,
+        18072
+      ],
+      "phase_don_2": [
+        153552,
+        13272
+      ],
+      "phase_meg_0": [
+        166824,
+        9672
+      ],
+      "phase_meg_1": [
+        176496,
+        13632
+      ],
+      "phase_meg_2": [
+        190128,
+        9312
+      ],
+      "phase_sis_0": [
+        199440,
+        18072
+      ],
+      "phase_sis_1": [
+        217512,
+        15312
+      ],
+      "phase_sis_2": [
+        232824,
+        14472
+      ],
+      "phase_off_0": [
+        247296,
+        16032
+      ],
+      "phase_off_1": [
+        263328,
+        15672
+      ],
+      "phase_off_2": [
+        279000,
+        12072
+      ],
+      "phase_dir_0": [
+        291072,
+        16512
+      ],
+      "phase_dir_1": [
+        307584,
+        15312
+      ],
+      "phase_dir_2": [
+        322896,
+        12912
+      ],
+      "phase_mum_0": [
+        335808,
+        13632
+      ],
+      "phase_mum_1": [
+        349440,
+        13632
+      ],
+      "phase_mum_2": [
+        363072,
+        14112
+      ],
+      "phase_emp_0": [
+        377184,
+        11232
+      ],
+      "phase_emp_1": [
+        388416,
+        16032
+      ],
+      "phase_emp_2": [
+        404448,
+        14832
+      ],
+      "phase_cln_0": [
+        419280,
+        8112
+      ],
+      "phase_cln_1": [
+        427392,
+        13272
+      ],
+      "phase_cln_2": [
+        440664,
+        11232
+      ]
+    }
+  },
+  "clip_quality": {
+    "phase_far_0": {
+      "duration_s": 2.4,
+      "rms_dbfs": -20.47,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 57647,
+      "encoded_sha256": "5bee6ab395abe9f018031b20f97f9b5f32b5ced03a7718dd0e96ea2e92c71f09",
+      "source_wav_sha256": "1fa8581fe02607ff5cee75070756d2c198e0d9dae4c69d65955e49d73ad4f369",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_far_1": {
+      "duration_s": 3.04,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.86,
+      "clipped_samples": 0,
+      "decoded_samples": 73199,
+      "encoded_sha256": "81c3d7e428f4009dcf77e52efc9d429d732d44df52af69297c1c871f1ead2f56",
+      "source_wav_sha256": "e37263aa78481697a8893786c67fce21f0a0c3863f26f3f972724876664d0bed",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_far_2": {
+      "duration_s": 2.0,
+      "rms_dbfs": -19.93,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 48431,
+      "encoded_sha256": "2e9744138aae49c92120a1aac59aac21edddd9df69304eed6397816f8c7fefb1",
+      "source_wav_sha256": "5e919f0663499bce190e7a61be1ac45d91fafb7557e09b3bc615b8ffff6914db",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_mau_0": {
+      "duration_s": 2.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.8,
+      "clipped_samples": 0,
+      "decoded_samples": 51887,
+      "encoded_sha256": "bfbbc2193101bc4f5c678a125982704dcda165f7eba02120d58017a9b375abc5",
+      "source_wav_sha256": "7da41674d49d29d9893875460b355ff33bfdf8bfd1f1c8326f97694df9e6ba67",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_mau_1": {
+      "duration_s": 3.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.91,
+      "clipped_samples": 0,
+      "decoded_samples": 86447,
+      "encoded_sha256": "5bbf3296a25d5f427e0889a8113237fc5fa19794a336b3cd47d46b2d25193824",
+      "source_wav_sha256": "1142a72c1a5f1fde540de6103b9e749f39557d4d071580a2c38a680a953c9d07",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_mau_2": {
+      "duration_s": 2.32,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.05,
+      "clipped_samples": 0,
+      "decoded_samples": 55919,
+      "encoded_sha256": "1b40496dcd1ed161813c9c5d4474b6b87377f4c0a842432b0ad1bc3af601e8a3",
+      "source_wav_sha256": "25a983d863d8e9b208ccb51de766ee2334fa7585bc8bd6b09548810e02ed99f3",
+      "source_take": 3,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_sla_0": {
+      "duration_s": 3.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.22,
+      "clipped_samples": 0,
+      "decoded_samples": 74927,
+      "encoded_sha256": "641931ee60b0ce73b2989966912946053979f87256eb85086b4796e7d86c3fd8",
+      "source_wav_sha256": "abff1cbbc6d61146a1de14b590bc2f79777904244df153fe28fc9f96216cb5ce",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_sla_1": {
+      "duration_s": 3.2,
+      "rms_dbfs": -19.96,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 77231,
+      "encoded_sha256": "078b0f38309fcd5fa24c556b88787884cc108f949a8caa924ab1bb1d8e497eb9",
+      "source_wav_sha256": "715a32cecf98fad6f13cfd0af3bb4009e9c625510c863124e341e338d3040834",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_sla_2": {
+      "duration_s": 2.24,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.55,
+      "clipped_samples": 0,
+      "decoded_samples": 54191,
+      "encoded_sha256": "98a59d540efcf38011261ecd39db70fad78935c9dbfa3fcadc68b5e289b071ee",
+      "source_wav_sha256": "f5b642aad5ce989b05fec04fb2ae652cde96f3fe008166f07bea757076f9226b",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_don_0": {
+      "duration_s": 2.08,
+      "rms_dbfs": -19.85,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 50159,
+      "encoded_sha256": "c1921549c4dac62a55c570cadf47142493c5a156ffdac5ebee01d8e4fe988d7a",
+      "source_wav_sha256": "4ba73ad0296cdd45f57274a8c7783dbe5362f2edb5edad5f277b4ccfff1e3c39",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_don_1": {
+      "duration_s": 3.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.24,
+      "clipped_samples": 0,
+      "decoded_samples": 84719,
+      "encoded_sha256": "e4aa6f004c76f3254a8a53580754de4bc061c1df69464884d40116cdf57fb6d8",
+      "source_wav_sha256": "a6766a66307112886e3ee5a1ea36ef2bddfb0eb97e2fe3cddf175dfb49887e93",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_don_2": {
+      "duration_s": 2.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.34,
+      "clipped_samples": 0,
+      "decoded_samples": 61679,
+      "encoded_sha256": "93c0823be37f1f779377bda4bdeb70425f440a752ced67bc3ae368a669f39206",
+      "source_wav_sha256": "f5898e9c075e209b9c180a213989e6c7e771943def688cdfd73ac0667030c6c4",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_meg_0": {
+      "duration_s": 1.84,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.3,
+      "clipped_samples": 0,
+      "decoded_samples": 44399,
+      "encoded_sha256": "96ceb1a256a2addca4634e294a0548e02ab7daa72db0258f89723292811a3684",
+      "source_wav_sha256": "8621ccbf5cad561bb787f5cad8ae1ac63c538e4d2ae84547862eb167665fce92",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_meg_1": {
+      "duration_s": 2.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.11,
+      "clipped_samples": 0,
+      "decoded_samples": 63407,
+      "encoded_sha256": "bd168ef63587c059286926a1bd8c06fef15302388ea2e320a65848152236ac37",
+      "source_wav_sha256": "b00bfae7f971b2f7543a9155cce03ad643cc2eada4ed902f7bb6404591689d73",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_meg_2": {
+      "duration_s": 1.76,
+      "rms_dbfs": -20.46,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 42671,
+      "encoded_sha256": "fb9fbd7de37b51a5f41560e087e6a1b628033cafc6dcd914bafbc76d7cbdda21",
+      "source_wav_sha256": "237f764899149572f11bd863f89a568e7e8b6d12bb7a0c4fd2ac16608f35bd73",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_sis_0": {
+      "duration_s": 3.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.28,
+      "clipped_samples": 0,
+      "decoded_samples": 84719,
+      "encoded_sha256": "588b854cec63d93d119e25d95f1f2b7c99cc043c86892eea6af28a66244d2514",
+      "source_wav_sha256": "df6054bb41865fd8603f384ff051b280969ec39fec2526969ff65804a58ee67f",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_sis_1": {
+      "duration_s": 2.96,
+      "rms_dbfs": -19.7,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 71471,
+      "encoded_sha256": "3516a34cd0e2ade09a379739dcaa3d79b40ee08a1ee70aa8b392c80f94502348",
+      "source_wav_sha256": "eb569977f831eef9efd0de6c0cbddd35c3989aeabbe9a4f6977c265fdf4f39b4",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_sis_2": {
+      "duration_s": 2.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.49,
+      "clipped_samples": 0,
+      "decoded_samples": 67439,
+      "encoded_sha256": "68e33cc2424dbaf5c05d309e16d9339fe1054460903c72527a93ce59331075a7",
+      "source_wav_sha256": "b32c484657014467b7c7f04b7398acbf2142ab254025f257ef615a723d90bfe9",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_off_0": {
+      "duration_s": 3.12,
+      "rms_dbfs": -19.75,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 74927,
+      "encoded_sha256": "18f391e16cd2d4758da7c2e99ea889fbf5b26587ff4e2d94340ddc85396f141b",
+      "source_wav_sha256": "cebf691504b74a3cf3ee3124792654eb931accd088df94fe507f0bbc4526feb9",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_off_1": {
+      "duration_s": 3.04,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.56,
+      "clipped_samples": 0,
+      "decoded_samples": 73199,
+      "encoded_sha256": "f8cd82f8f2547b2bcb4cf4dc32fc209fb02569478090767160c9603384ae76e7",
+      "source_wav_sha256": "5d72ad22c13e283a385e58708d75e02396932628d4e0c36180e03e808bd6392f",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_off_2": {
+      "duration_s": 2.32,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.05,
+      "clipped_samples": 0,
+      "decoded_samples": 55919,
+      "encoded_sha256": "c303ec3494294e8ec6262a8d0be6ebffb4e8883b87bb7f9b9533e675954fbb86",
+      "source_wav_sha256": "13ee8cc4d4eb0014a51172b3dad6468b8f166c4b9685663ca3a85da428431a84",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_dir_0": {
+      "duration_s": 3.2,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.71,
+      "clipped_samples": 0,
+      "decoded_samples": 77231,
+      "encoded_sha256": "f212a1e1a77fbb4a4e327d4c6b7ffe2db0bd52c20e72222eba955664566aded4",
+      "source_wav_sha256": "3128de43e341a929cf3363c78794eebb20eadfa7d94b5c5e4f73c5473492d0e5",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_dir_1": {
+      "duration_s": 2.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.19,
+      "clipped_samples": 0,
+      "decoded_samples": 71471,
+      "encoded_sha256": "ada7764fad9f88d235be1cbaf1c1cb2c7ce3ea540952ecedac42cbf423a92032",
+      "source_wav_sha256": "410479ada0868a411fa86717e51dfadf88bd730ada05812b3acab54f1acf56f0",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_dir_2": {
+      "duration_s": 2.48,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.99,
+      "clipped_samples": 0,
+      "decoded_samples": 59951,
+      "encoded_sha256": "f964bcfb24a0963692967da91028e873c40fe273a9501192b1d60e849e0c5a45",
+      "source_wav_sha256": "cdfe85d3fb78c83cf5c280df5e70590a197e16997ac7525df36240c4bf1b5b05",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_mum_0": {
+      "duration_s": 2.64,
+      "rms_dbfs": -20.02,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 63407,
+      "encoded_sha256": "b764ff4456f8ecd52cd831967d9cfb5a541842195947264aba0240a229deacf5",
+      "source_wav_sha256": "46e56e6c1f1e39dfeb06133b9e85ed2a178b780b344a8d8f705af28b70d14e07",
+      "source_take": 3,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_mum_1": {
+      "duration_s": 2.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.35,
+      "clipped_samples": 0,
+      "decoded_samples": 63407,
+      "encoded_sha256": "d9f7a2a525fde5b4850b3cdc3ce62bbdd9039885db3f8c4a50823203f835bd9d",
+      "source_wav_sha256": "857e5740272d084701e434d9dcec0057b624e6db1c966783bf97400044916623",
+      "source_take": 3,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_mum_2": {
+      "duration_s": 2.72,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.33,
+      "clipped_samples": 0,
+      "decoded_samples": 65711,
+      "encoded_sha256": "b936646179e187be96fabd40fbd3d78b90fe7c8c664d77495b7bfd7ed28fead8",
+      "source_wav_sha256": "0103dfa0e9dc94474f3687aa2d7eff023d7902d2581151ab41cd19cbf2a9aee2",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_emp_0": {
+      "duration_s": 2.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.71,
+      "clipped_samples": 0,
+      "decoded_samples": 51887,
+      "encoded_sha256": "41d68aae967939b7f2e4fa94895b2b67b6c4104c12a38563a556387acb0a98b8",
+      "source_wav_sha256": "583388b09145be889d67a5d92cb719eec7eed37b54456d39d6119b67aaa774ef",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_emp_1": {
+      "duration_s": 3.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.3,
+      "clipped_samples": 0,
+      "decoded_samples": 74927,
+      "encoded_sha256": "fb2855bce0f5387bae86f2a37637b106166f01d7b82a183cc84cae5fa6f52ab2",
+      "source_wav_sha256": "ca62980c155115e7f2d61a8be0ae980c758a0173e42c2b8206e212e73ebbb3b6",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_emp_2": {
+      "duration_s": 2.88,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.12,
+      "clipped_samples": 0,
+      "decoded_samples": 69167,
+      "encoded_sha256": "7fd332d243c255eb663737c645c9b71e3a8f652149a7cff2fb94dff0ded4f923",
+      "source_wav_sha256": "88a0f0b344f79e864a3c107eb1c53f80528e102ae02f9143039a77a0a9d9f5a4",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_cln_0": {
+      "duration_s": 1.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.14,
+      "clipped_samples": 0,
+      "decoded_samples": 36911,
+      "encoded_sha256": "bc3fd976740d14839adfadce8e977df2dfb0219c4d62c4c15f4029cea546becd",
+      "source_wav_sha256": "767d0873a55286aacc909fc5b110f4ad55aa5725ebce7b0c2d3fed3208432417",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_cln_1": {
+      "duration_s": 2.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.78,
+      "clipped_samples": 0,
+      "decoded_samples": 61679,
+      "encoded_sha256": "25d44e6730b039dd6853a960017aeeee6bca6169ca5eb87636936b8dfc22555a",
+      "source_wav_sha256": "15107c60e1f4dd697b7743b0c315aa03f909769445dcfc9a374c4f5375172e15",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "phase_cln_2": {
+      "duration_s": 2.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.98,
+      "clipped_samples": 0,
+      "decoded_samples": 51887,
+      "encoded_sha256": "d9066433d6d9e26508cc77664f9e7b17bdb85b653366243c69a58d103287694d",
+      "source_wav_sha256": "48deb533b14845763c33dbbcc56381971583a06e3668fea1b39d79d222db1b5f",
+      "source_take": 3,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    }
+  },
+  "source_note": "33 original short scripted phase tactical coaching cues from current foe rules using exact original coach design. No reference speaker audio or voice cloning. No new music or effects."
+}

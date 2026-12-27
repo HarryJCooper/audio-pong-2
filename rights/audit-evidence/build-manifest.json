@@ -1,0 +1,228 @@
+{
+  "zip_name": "pitch-black-audio-pong-2.zip",
+  "zip_sha256": "276717ff62e9c45a4ca72649d43fa2215358250bd8de3bfd85ae81e674d090cc",
+  "files": {
+    "play.js": {
+      "bytes": 21215,
+      "sha256": "c709e5b5fe097d1513676b6c7b55fe72407a65b5a8f77557313bbee0a2b15802"
+    },
+    "modes.js": {
+      "bytes": 28913,
+      "sha256": "bc1c0461d575fd352a2d99186dde44e438926868c9af7d3b93f11ed868c650f4"
+    },
+    "audio/mau.mp3": {
+      "bytes": 572713,
+      "sha256": "c00f24cea1174693eb0aae7ae270bd48c41c3955855bd21d5d39cdaf1bd3a26e"
+    },
+    "audio/sis.mp3": {
+      "bytes": 644737,
+      "sha256": "c3fde55002f03cbbb02852c3b96acf030381e9b286733e666c1dc836186e872c"
+    },
+    "audio/vent.mp3": {
+      "bytes": 91690,
+      "sha256": "63b4eaf79dd0c9f28e516ed56a22c0d6829653cb10a2b9868100bd9b6a67ab3c"
+    },
+    "audio/cln.mp3": {
+      "bytes": 681909,
+      "sha256": "300d8155e192ba6135bd79ac4d62299b03ce92a4f305c42247abb41dcc5363de"
+    },
+    "audio/end.mp3": {
+      "bytes": 125649,
+      "sha256": "bd9c56359f6b88f9e71425f6e9a6bee90f1d61b0013bec5d2cb093416d760260"
+    },
+    "audio/don.mp3": {
+      "bytes": 600727,
+      "sha256": "7cffbf05bef70b38dfb89ba711451565a5aa5a6108ca587fa108d927253e32c9"
+    },
+    "audio/dir.mp3": {
+      "bytes": 648705,
+      "sha256": "f6b5bfab5bd1c6037234e8efe09729b7766fb11d3dfea2214cc128fb3a72646e"
+    },
+    "audio/mum.mp3": {
+      "bytes": 683737,
+      "sha256": "780042b5aa8714e590e7dd01744468db41d2dd04edba57dcff29bd41ac6fa11b"
+    },
+    "audio/wal.mp3": {
+      "bytes": 127110,
+      "sha256": "d4ced5d26d2df4116bd358b31a9dcd68215b8f3067a7044e225ffa90fba3e5e6"
+    },
+    "audio/silent.mp3": {
+      "bytes": 4461,
+      "sha256": "a2d2d4846c8ff2c28dc299bebbea2fc41859dda3eba05ba73a05acebe7b38445"
+    },
+    "audio/meg.mp3": {
+      "bytes": 699630,
+      "sha256": "e32817af89317baddebc0df77166628903c51fe0a2e201b1ab63fbe22254bb66"
+    },
+    "audio/main.mp3": {
+      "bytes": 7104291,
+      "sha256": "57ff38173749bc14bacae635f9c94fc8ede0a9b8a6509b8e265160ec25a054e7"
+    },
+    "audio/far.mp3": {
+      "bytes": 538873,
+      "sha256": "1edaeeaa6cf4c3ebeff00672633a7283006311a952cd17188b8fa5d20d7537b6"
+    },
+    "audio/sla.mp3": {
+      "bytes": 549495,
+      "sha256": "d422eb1f55277423da42d4d4b5a05afe5c67b0ccd2c5f60b80e5b6684d9c85ae"
+    },
+    "audio/emp.mp3": {
+      "bytes": 858194,
+      "sha256": "8b57e85bb0987847d252ec34f3a2b5d0267c6af5e1526af4a671b94cae318d33"
+    },
+    "audio/off.mp3": {
+      "bytes": 628690,
+      "sha256": "51b5a886708cc4d4ef86b0324ab00289e15d197576fd0d39291a93d3e94ef5c9"
+    },
+    "foes.js": {
+      "bytes": 2087,
+      "sha256": "ca2661acd63fabad8c4db2a0cf24a1abbc681b72947ebbd6755c75254ab9512f"
+    },
+    "index.html": {
+      "bytes": 13720,
+      "sha256": "e8a00324e67c1116bea5d5a838c993dd6639688975a31fdfd2b7be3172df46b7"
+    },
+    "court.js": {
+      "bytes": 10435,
+      "sha256": "cf9c8e1b8fecd8a6520c573816261518e17b5e98e7ee9c1e6ec4654b083fa144"
+    },
+    "engine.js": {
+      "bytes": 9327,
+      "sha256": "cd0a1e99a564ccadd9b3055c3a6c7ca4d3293d7a81f09731e527a04264c2e923"
+    },
+    "fonts/bowlby-one.woff2": {
+      "bytes": 21268,
+      "sha256": "5d32ec56b3b4827359a8056e6867e7e2d5e720a0fb77b71e1ae586f392595864"
+    },
+    "fonts/atkinson-700.woff2": {
+      "bytes": 16968,
+      "sha256": "beefa9e2827a001e5fb3d913e23a067c15b04d99dc088f1459bc376764c3cab4"
+    },
+    "fonts/atkinson-400.woff2": {
+      "bytes": 16580,
+      "sha256": "47874c3b91047e45116d78c7d66400a058c00911157a41c500534a190753f53e"
+    },
+    "data.js": {
+      "bytes": 55829,
+      "sha256": "3bcd62a100667f34b0652a2e71c11cc2d5db5c2a88dfb0ebc94d318aca389df1"
+    }
+  },
+  "index_packs": {
+    "audio/main.mp3": {
+      "indexed_count": 476,
+      "pack_bytes": 7104291,
+      "covered_bytes": 7103139,
+      "gaps": [
+        [
+          4666032,
+          4667184
+        ]
+      ],
+      "overlaps": []
+    },
+    "audio/far.mp3": {
+      "indexed_count": 21,
+      "pack_bytes": 538873,
+      "covered_bytes": 538873,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/mau.mp3": {
+      "indexed_count": 21,
+      "pack_bytes": 572713,
+      "covered_bytes": 572713,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/sla.mp3": {
+      "indexed_count": 21,
+      "pack_bytes": 549495,
+      "covered_bytes": 549495,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/don.mp3": {
+      "indexed_count": 21,
+      "pack_bytes": 600727,
+      "covered_bytes": 600727,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/meg.mp3": {
+      "indexed_count": 21,
+      "pack_bytes": 699630,
+      "covered_bytes": 699630,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/sis.mp3": {
+      "indexed_count": 21,
+      "pack_bytes": 644737,
+      "covered_bytes": 644737,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/off.mp3": {
+      "indexed_count": 24,
+      "pack_bytes": 628690,
+      "covered_bytes": 628690,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/dir.mp3": {
+      "indexed_count": 21,
+      "pack_bytes": 648705,
+      "covered_bytes": 648705,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/mum.mp3": {
+      "indexed_count": 24,
+      "pack_bytes": 683737,
+      "covered_bytes": 683737,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/emp.mp3": {
+      "indexed_count": 25,
+      "pack_bytes": 858194,
+      "covered_bytes": 858194,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/cln.mp3": {
+      "indexed_count": 27,
+      "pack_bytes": 681909,
+      "covered_bytes": 681909,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/wal.mp3": {
+      "indexed_count": 2,
+      "pack_bytes": 127110,
+      "covered_bytes": 127110,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/vent.mp3": {
+      "indexed_count": 1,
+      "pack_bytes": 91690,
+      "covered_bytes": 91690,
+      "gaps": [],
+      "overlaps": []
+    },
+    "audio/end.mp3": {
+      "indexed_count": 1,
+      "pack_bytes": 125649,
+      "covered_bytes": 125649,
+      "gaps": [],
+      "overlaps": []
+    }
+  },
+  "index_count": 727,
+  "voices": 595,
+  "nonvoices": 132,
+  "unindexed_files": [
+    "audio/silent.mp3"
+  ]
+}

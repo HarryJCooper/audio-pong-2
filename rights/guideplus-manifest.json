@@ -1,0 +1,346 @@
+{
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
+  "model_license": "Apache-2.0",
+  "model_card": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "conversion_card": "https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "pack": "guideplus",
+  "count": 16,
+  "new": 15,
+  "restored": 1,
+  "total_duration_s": 79.76,
+  "pack_bytes": 406392,
+  "pack_sha256": "95b4a69b7239bd8bf6a77f733d0746033f31ef3766e06c161bc6a5b442bf963b",
+  "median_rms_dbfs": -19.58,
+  "max_peak_dbfs": -1.72,
+  "clipped_samples": 0,
+  "lines": {
+    "t_guide": [
+      "coa",
+      "The little sliding click marks where the ball will land. Follow it, then stop when you hear the sparkle. The actual ball still beeps."
+    ],
+    "t_urgent": [
+      "coa",
+      "A quick heartbeat means the ball's about to reach you. Swing on the sharp last pulse."
+    ],
+    "t_bank": [
+      "coa",
+      "Listen for the ball striking the side wall. Let the bounce finish, then follow the beeps and return it."
+    ],
+    "t_spin": [
+      "coa",
+      "Hold left or right as the ball reaches you to put spin on it. Aim into the empty half of the court."
+    ],
+    "t_quick": [
+      "coa",
+      "Slide towards the ball until it sparkles. It returns automatically. Swing just as it reaches you."
+    ],
+    "cal_pick": [
+      "men",
+      "Which side did that sound come from? Left or right."
+    ],
+    "cal_good": [
+      "men",
+      "Correct. Both sides are working."
+    ],
+    "cal_bad": [
+      "men",
+      "That was the other side. Check your headphones and try again."
+    ],
+    "cal_two": [
+      "men",
+      "Each player will hear low, high, and lined-up sounds in their own ear. Player one first, then player two. Press your swing button when you hear the sparkle."
+    ],
+    "cal_try": [
+      "men",
+      "Try that ear again."
+    ],
+    "cal_done": [
+      "men",
+      "Both players confirmed their own ear. Ready to serve."
+    ],
+    "m_quick": [
+      "men",
+      "Quick play. Straight into a match."
+    ],
+    "m_practice": [
+      "men",
+      "Practice. Learn and improve without a tournament."
+    ],
+    "m_advanced": [
+      "men",
+      "Advanced paddle school."
+    ],
+    "m_cal": [
+      "men",
+      "Headphone and two player calibration."
+    ],
+    "b_end_dialogue": [
+      "col",
+      "We're out! I can smell chips! We did it! I'd hug you, but I've no arms. Yet."
+    ]
+  },
+  "index": {
+    "guideplus": {
+      "t_guide": [
+        0,
+        50832
+      ],
+      "t_urgent": [
+        50832,
+        32112
+      ],
+      "t_bank": [
+        82944,
+        34512
+      ],
+      "t_spin": [
+        117456,
+        29712
+      ],
+      "t_quick": [
+        147168,
+        36432
+      ],
+      "cal_pick": [
+        183600,
+        21312
+      ],
+      "cal_good": [
+        204912,
+        14472
+      ],
+      "cal_bad": [
+        219384,
+        20472
+      ],
+      "cal_two": [
+        239856,
+        52032
+      ],
+      "cal_try": [
+        291888,
+        6912
+      ],
+      "cal_done": [
+        298800,
+        19632
+      ],
+      "m_quick": [
+        318432,
+        11712
+      ],
+      "m_practice": [
+        330144,
+        17232
+      ],
+      "m_advanced": [
+        347376,
+        8472
+      ],
+      "m_cal": [
+        355848,
+        13272
+      ],
+      "b_end_dialogue": [
+        369120,
+        37272
+      ]
+    }
+  },
+  "clip_quality": {
+    "t_guide": {
+      "duration_s": 10.08,
+      "rms_dbfs": -21.04,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 241967,
+      "encoded_sha256": "da10a43d7baf688122550f4fb44c4516658c4e7e35b70190896abd4e4d5e318c",
+      "source_wav_sha256": "2db5d58b1290b6fc1d382260a51c6a98b631a5dfebf32ce6f6a237cf26adcfb1",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "t_urgent": {
+      "duration_s": 6.32,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.76,
+      "clipped_samples": 0,
+      "decoded_samples": 152111,
+      "encoded_sha256": "da7a1054c6f8d20122d9f04c793d9cafe907de8fe0fc80a5193672652f10f18c",
+      "source_wav_sha256": "6b7b013f75e563b66cebe8881d47645afb16028451c993b9214c86492ece2aee",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "t_bank": {
+      "duration_s": 6.8,
+      "rms_dbfs": -21.23,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 163631,
+      "encoded_sha256": "fab0e4d5a63545acb34cfff1f1ce8f4661e82be722a4f08ac480767d28bed787",
+      "source_wav_sha256": "7ba00b31386f59eb11a95872b279a0c5e2385412ccf495fa73b886c2044e3309",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "t_spin": {
+      "duration_s": 5.84,
+      "rms_dbfs": -21.23,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_samples": 140591,
+      "encoded_sha256": "adc086b0d49d6f169aff1ee9ec0d729d80927e9f74d16e1c2016e8b285739aa1",
+      "source_wav_sha256": "802545962e3fbf21f1ec75e950e29e28cb3e19f502e065b322d96bf867b2db63",
+      "source_take": 1,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "t_quick": {
+      "duration_s": 7.2,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.15,
+      "clipped_samples": 0,
+      "decoded_samples": 172847,
+      "encoded_sha256": "3dfd5e2427cd7ec4572f06932c82aa9c3c9bc39b6b0e0c25b0e4277e39584c0c",
+      "source_wav_sha256": "f941b6a92fec44a9fc138c58a7a8a592c368913a04628ed8838449c30fd9ca96",
+      "source_take": 2,
+      "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "cal_pick": {
+      "duration_s": 4.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.7,
+      "clipped_samples": 0,
+      "decoded_samples": 100271,
+      "encoded_sha256": "baae2a562c3d3167a93946be687072bace197ef998b0603faefd9f738915b817",
+      "source_wav_sha256": "be19b02af6d80c7f588d5ba9814cac9f96fe3f131cc2025460549a5602aee046",
+      "source_take": 1,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "cal_good": {
+      "duration_s": 2.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.63,
+      "clipped_samples": 0,
+      "decoded_samples": 67439,
+      "encoded_sha256": "103f8efed6cf6cfaf86b211270e5bd70fba91292098d54ad0b0a34786a995b66",
+      "source_wav_sha256": "717bc0e705ce92b7241ee65e34d4919d8cbcf093a2bf449a848324bf1bf4dec1",
+      "source_take": 1,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "cal_bad": {
+      "duration_s": 4.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.09,
+      "clipped_samples": 0,
+      "decoded_samples": 96239,
+      "encoded_sha256": "6cf78e152183c5994c9d2d7cedf30e4806d4147a0ef80b63d033f414fd6ffcd5",
+      "source_wav_sha256": "3ce221ebd8dea0141a752ccd5ace18919da296402852d16e18d45ad639ddb28d",
+      "source_take": 2,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "cal_two": {
+      "duration_s": 10.32,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.55,
+      "clipped_samples": 0,
+      "decoded_samples": 247727,
+      "encoded_sha256": "4ab58532ad056b6320046a433c1adaf18aae2c97a33e1aba39d49b8b8107dece",
+      "source_wav_sha256": "6397e1a3ea5aba3edc9d3a6546db73728da0f3a810d3021066cb4a8bf9307d98",
+      "source_take": 2,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "cal_try": {
+      "duration_s": 1.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.93,
+      "clipped_samples": 0,
+      "decoded_samples": 31151,
+      "encoded_sha256": "784351cd7d9158404b81d126267a5c5da747a6133b1d5bd5e8c27e82ff099edc",
+      "source_wav_sha256": "33388d5f424691658e361a9815dadbae42c7b6ee2c73910f2cd9eb18283ea9c4",
+      "source_take": 1,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "cal_done": {
+      "duration_s": 3.84,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.36,
+      "clipped_samples": 0,
+      "decoded_samples": 92207,
+      "encoded_sha256": "0cb73c844d304ac93e026e027b7becfdd3d1a8046f6106dfb28f561b2d878083",
+      "source_wav_sha256": "71bcf72af6d9a8c228feb4ef7dbdea9fdf9ec4ed82183f095a6eb36628766b21",
+      "source_take": 2,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "m_quick": {
+      "duration_s": 2.24,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.42,
+      "clipped_samples": 0,
+      "decoded_samples": 54191,
+      "encoded_sha256": "961edc8738769c7176d426416ce22fac0c65819694d3561e9e7f5416c0580fee",
+      "source_wav_sha256": "9226a7455fba288c2425d9a4eb7d896ba9d9cbe0510f8ffc7fc04a81f0780a77",
+      "source_take": 1,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "m_practice": {
+      "duration_s": 3.36,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.29,
+      "clipped_samples": 0,
+      "decoded_samples": 80687,
+      "encoded_sha256": "28041b1fb49774c3cbe614af2a78f3d903814300821643738052c32935faff7c",
+      "source_wav_sha256": "7290ed5c4f680f2c875285ae47a82edbf89e22ea8cbbe5c2963f1bb2be80312e",
+      "source_take": 2,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "m_advanced": {
+      "duration_s": 1.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -7.6,
+      "clipped_samples": 0,
+      "decoded_samples": 38639,
+      "encoded_sha256": "ddbf03e0a52af4ca25af1344944d678372d5b74962bf05285b6cbc92da46a15a",
+      "source_wav_sha256": "a2201b50a26c9dd41d13942ea18b67ff1bbe4aa3baa3e0fe3142e60bd7dcc599",
+      "source_take": 1,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "m_cal": {
+      "duration_s": 2.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.19,
+      "clipped_samples": 0,
+      "decoded_samples": 61679,
+      "encoded_sha256": "731eecef6d2ce5f9ee4b594712c33ae6bda6d26caf47cf4b92947a157f356fd7",
+      "source_wav_sha256": "d7bf1f0bf256cef0e4d97b1cd5171d92f6cc788f451a78ecf0dd637cb07354fd",
+      "source_take": 2,
+      "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "locally_generated_original_dialogue"
+    },
+    "b_end_dialogue": {
+      "duration_s": 7.36,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.28,
+      "clipped_samples": 0,
+      "decoded_samples": 176879,
+      "encoded_sha256": "55f590ff6c38613cfd9e23f63436be6a9857642466c2ed8e05ca794d8bcabc34",
+      "source_wav_sha256": "3725550c1ca1ece9c55c26aaf84ec6a5273b986a8c9a0f5e1520daf671a375ce",
+      "source_take": 2,
+      "instruct": "A tiny, panicky, very high-pitched squeaky British cartoon man, nervous and excitable, fast talking, comic and lovable. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs.",
+      "origin": "original_colin_restored"
+    }
+  },
+  "source_note": "15 new wholly scripted synthetic designs from exact original character prompts; b_end_dialogue restored from original Colin Qwen take2. Original b_end cue unchanged. No reference speaker audio or voice cloning. No new music or effects."
+}

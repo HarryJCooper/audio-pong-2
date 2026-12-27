@@ -1,0 +1,370 @@
+{
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
+  "model_license": "Apache-2.0",
+  "model_card": "https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "applause": {
+    "local_source": "/tmp/pb2-commercial-audit/package/public/sounds/opengameart/applause-1.mp3",
+    "sha256": "2c2d431f6d94cc78f0514756bdbc09715df4ad302fa573221575ffd8031686c8",
+    "license": "CC0-1.0",
+    "package": "game-sound-effects 0.2.6",
+    "source_register": "zuujis-cc0/opengameart-sound-effect-10/applause-in-a-large-hall-or-church/applause-clapping-church-crowd-immersive.wav"
+  },
+  "effects": {
+    "c_cheer": {
+      "source": [
+        {
+          "id": "cheer_0",
+          "text": "Wahey!",
+          "role": 0,
+          "instruct": "A bright British woman in her twenties, lively clear high-mid voice with a Bristol-area accent, a spontaneous enthusiastic sports spectator; no resemblance to a specific person. Genuine joyful burst of cheering at a sporting win, quick energetic reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "20e844eb044ebb92aaec0467f50e0ac6ebc5a0080bda6df50231cfff5cb623ee"
+        },
+        {
+          "id": "cheer_1",
+          "text": "Get in!",
+          "role": 1,
+          "instruct": "A deep British male voice in his fifties, gravelly and warm, broad northern accent, a spectator in a small sports crowd; no resemblance to a specific person. Genuine joyful burst of cheering at a sporting win, quick energetic reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "6ee1e0f17f3ea9b0dfbe68a7a91676ebfcca5f30914309791f69911376ad1185"
+        },
+        {
+          "id": "cheer_2",
+          "text": "Hooray!",
+          "role": 2,
+          "instruct": "A British woman in her forties, husky alto register, expressive and dry, a spectator caught up in the match; no resemblance to a specific person. Genuine joyful burst of cheering at a sporting win, quick energetic reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "709c21417e88a80723ecb65befe66c3b40f6dfccf7383482c27f38af06b1ab55"
+        },
+        {
+          "id": "cheer_3",
+          "text": "Come on!",
+          "role": 3,
+          "instruct": "A younger British adult man, energetic light tenor, animated and slightly breathless, an excited spectator; no resemblance to a specific person. Genuine joyful burst of cheering at a sporting win, quick energetic reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "723f93235ec05fd866ad36f4da1d6da158375257a3dbfb142391420fa1ea7bfe"
+        },
+        {
+          "id": "cheer_4",
+          "text": "Yes!",
+          "role": 4,
+          "instruct": "A mellow older British woman with a low mid-register and rounded vowels, naturally expressive, reacting to a game; no resemblance to a specific person. Genuine joyful burst of cheering at a sporting win, quick energetic reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "79914e46923dac98b358818752ebf7bf3dee5a1555c394365c991a974bddcae7"
+        }
+      ],
+      "old_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -18.6,
+        "peak_dbfs": -1.18,
+        "clipped_samples": 0
+      },
+      "new_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -19.02,
+        "peak_dbfs": -4.1,
+        "clipped_samples": 0
+      },
+      "mp3_bytes": 26645,
+      "mp3_sha256": "a6e7a968f8c89f6b1b8d0e5be6d3a4164c55bbc956e54b3c026b4bf8f53202d4",
+      "wav_sha256": "26d7b1d2f187887c9c4dd79988cd77c64023e39b8927999c45ec8aad9afb6a79",
+      "cc0_applause": true,
+      "recipe": "five generated roles x four offset and pitch-varied spatial layers; original random room IR and tail fade"
+    },
+    "c_aww": {
+      "source": [
+        {
+          "id": "aww_0",
+          "text": "Aww!",
+          "role": 0,
+          "instruct": "A bright British woman in her twenties, lively clear high-mid voice with a Bristol-area accent, a spontaneous enthusiastic sports spectator; no resemblance to a specific person. A disappointed sympathetic crowd groan, a natural drawn out falling vowel. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "198fcf3fc79f61858dd6a9885c03deb45b547618a5db576fc76a02cecaf52640"
+        },
+        {
+          "id": "aww_1",
+          "text": "Oh, no!",
+          "role": 1,
+          "instruct": "A deep British male voice in his fifties, gravelly and warm, broad northern accent, a spectator in a small sports crowd; no resemblance to a specific person. A disappointed sympathetic crowd groan, a natural drawn out falling vowel. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "5ee300a445d154a516f0b3e703e8a56ff0c315def886815223c0b24ec2bb2f4c"
+        },
+        {
+          "id": "aww_2",
+          "text": "Ohhh!",
+          "role": 2,
+          "instruct": "A British woman in her forties, husky alto register, expressive and dry, a spectator caught up in the match; no resemblance to a specific person. A disappointed sympathetic crowd groan, a natural drawn out falling vowel. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "b8401ba1912d7be09b206d3272e23faea1abde4b1575ef8f36bf6e69280e6c1c"
+        },
+        {
+          "id": "aww_3",
+          "text": "Nooo!",
+          "role": 3,
+          "instruct": "A younger British adult man, energetic light tenor, animated and slightly breathless, an excited spectator; no resemblance to a specific person. A disappointed sympathetic crowd groan, a natural drawn out falling vowel. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "21d723d82e87f232f3a3a1cce74002a417786f26fbc49fb57b38e680a8798657"
+        },
+        {
+          "id": "aww_4",
+          "text": "Awww!",
+          "role": 4,
+          "instruct": "A mellow older British woman with a low mid-register and rounded vowels, naturally expressive, reacting to a game; no resemblance to a specific person. A disappointed sympathetic crowd groan, a natural drawn out falling vowel. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "49f9960c5beea2b762e2275332221ab6d8f5448bcdf485335d5b211130d2a3d4"
+        }
+      ],
+      "old_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -21.19,
+        "peak_dbfs": -1.4,
+        "clipped_samples": 0
+      },
+      "new_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -21.62,
+        "peak_dbfs": -4.61,
+        "clipped_samples": 0
+      },
+      "mp3_bytes": 26645,
+      "mp3_sha256": "d9d8919d7acb14327d0f323c872673c0c7140c33b16f65a11da1a146fba7f4e1",
+      "wav_sha256": "014715f8f36f7b8f539788cadc9d36813614e433d27da23e4983b4d99b82d068",
+      "cc0_applause": false,
+      "recipe": "five generated roles x four offset and pitch-varied spatial layers; original random room IR and tail fade"
+    },
+    "c_boo": {
+      "source": [
+        {
+          "id": "boo_0",
+          "text": "Boo!",
+          "role": 0,
+          "instruct": "A bright British woman in her twenties, lively clear high-mid voice with a Bristol-area accent, a spontaneous enthusiastic sports spectator; no resemblance to a specific person. A brief disapproving boo from a sports spectator, no threat. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "7a88aab0d7f21c61679a2647c5d34a0c24f2d8030064ee4c5a374988a340c2b1"
+        },
+        {
+          "id": "boo_1",
+          "text": "Boooo!",
+          "role": 1,
+          "instruct": "A deep British male voice in his fifties, gravelly and warm, broad northern accent, a spectator in a small sports crowd; no resemblance to a specific person. A brief disapproving boo from a sports spectator, no threat. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "5ef9aad379328405c3fd706d6f3c0d9befd2a9550c0b9724cec7f17dea876087"
+        },
+        {
+          "id": "boo_2",
+          "text": "Rubbish!",
+          "role": 2,
+          "instruct": "A British woman in her forties, husky alto register, expressive and dry, a spectator caught up in the match; no resemblance to a specific person. A brief disapproving boo from a sports spectator, no threat. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "500df419a6c6eef44e22bb6cfc680a3d1c4d2fb28706dd002cd39b337b23efd2"
+        },
+        {
+          "id": "boo_3",
+          "text": "Boo!",
+          "role": 3,
+          "instruct": "A younger British adult man, energetic light tenor, animated and slightly breathless, an excited spectator; no resemblance to a specific person. A brief disapproving boo from a sports spectator, no threat. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "4914e30d4e46e53b6b100d909ac1b9dfda13e809890c7d9ae1eb2513c3076841"
+        },
+        {
+          "id": "boo_4",
+          "text": "Boooo!",
+          "role": 4,
+          "instruct": "A mellow older British woman with a low mid-register and rounded vowels, naturally expressive, reacting to a game; no resemblance to a specific person. A brief disapproving boo from a sports spectator, no threat. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "d8c7d3fb713990b520d775bf155227dc6b9c981e4cb0107c70294e20b18e92b0"
+        }
+      ],
+      "old_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -19.07,
+        "peak_dbfs": -0.89,
+        "clipped_samples": 0
+      },
+      "new_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -19.46,
+        "peak_dbfs": -3.98,
+        "clipped_samples": 0
+      },
+      "mp3_bytes": 26645,
+      "mp3_sha256": "0b926238f58d57ff807986a6c8b565124993d4917262475e55f2f693c4f8750b",
+      "wav_sha256": "d1e4fd74874eb1c845ebc29dabdcd90139fd574cf4bc4d57afba97a3f28670e7",
+      "cc0_applause": false,
+      "recipe": "five generated roles x four offset and pitch-varied spatial layers; original random room IR and tail fade"
+    },
+    "c_ooh": {
+      "source": [
+        {
+          "id": "ooh_0",
+          "text": "Ooh!",
+          "role": 0,
+          "instruct": "A bright British woman in her twenties, lively clear high-mid voice with a Bristol-area accent, a spontaneous enthusiastic sports spectator; no resemblance to a specific person. A surprised gasp rising in anticipation, one short expressive reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "110bae03e289898407cc666fbc85c7f2fc1c235bd08d958e50d27a618ce57fef"
+        },
+        {
+          "id": "ooh_1",
+          "text": "Oooh!",
+          "role": 1,
+          "instruct": "A deep British male voice in his fifties, gravelly and warm, broad northern accent, a spectator in a small sports crowd; no resemblance to a specific person. A surprised gasp rising in anticipation, one short expressive reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "1c9078577e5dab35d92f3a78357bf6725fb15e00d0e55d555754a47bcd903305"
+        },
+        {
+          "id": "ooh_2",
+          "text": "Ooooooh!",
+          "role": 2,
+          "instruct": "A British woman in her forties, husky alto register, expressive and dry, a spectator caught up in the match; no resemblance to a specific person. A surprised gasp rising in anticipation, one short expressive reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "e0b7f4f8201e9e3e6b80e7a8903f2848a5768a7d7349d580d518c628e52b6fc4"
+        },
+        {
+          "id": "ooh_3",
+          "text": "Whoa!",
+          "role": 3,
+          "instruct": "A younger British adult man, energetic light tenor, animated and slightly breathless, an excited spectator; no resemblance to a specific person. A surprised gasp rising in anticipation, one short expressive reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "bdd50bbb1c339d8752714381df82d7361462d9b7e6fba79ac657e07b6ca797b7"
+        },
+        {
+          "id": "ooh_4",
+          "text": "Ooh!",
+          "role": 4,
+          "instruct": "A mellow older British woman with a low mid-register and rounded vowels, naturally expressive, reacting to a game; no resemblance to a specific person. A surprised gasp rising in anticipation, one short expressive reaction. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "7815f863d08232d998e1695283f13d904f9b4ecfb39cb88fde2c1b0d90461840"
+        }
+      ],
+      "old_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -19.1,
+        "peak_dbfs": -0.85,
+        "clipped_samples": 0
+      },
+      "new_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -19.54,
+        "peak_dbfs": -3.88,
+        "clipped_samples": 0
+      },
+      "mp3_bytes": 26645,
+      "mp3_sha256": "35d8d13b67e5d22322995d6121bf7b9eb4d399c61c34a7dfb04d13156be8d9e6",
+      "wav_sha256": "ca4dda17bc122144dbca011cf96fd307e6317c01fb46b74bca35c6b347e0def0",
+      "cc0_applause": false,
+      "recipe": "five generated roles x four offset and pitch-varied spatial layers; original random room IR and tail fade"
+    },
+    "c_laugh": {
+      "source": [
+        {
+          "id": "laugh_0",
+          "text": "Ha ha ha!",
+          "role": 0,
+          "instruct": "A bright British woman in her twenties, lively clear high-mid voice with a Bristol-area accent, a spontaneous enthusiastic sports spectator; no resemblance to a specific person. A genuine spontaneous short laugh, not a spoken or robotic recitation. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "d9886ee7b4e421c42c98db8f2cdc6ed92b32811bcccde6463b36b16de206c7df"
+        },
+        {
+          "id": "laugh_1",
+          "text": "Heh heh heh!",
+          "role": 1,
+          "instruct": "A deep British male voice in his fifties, gravelly and warm, broad northern accent, a spectator in a small sports crowd; no resemblance to a specific person. A genuine spontaneous short laugh, not a spoken or robotic recitation. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "91f621ac8f7e41d7aa2f947e94b065bdd9c9b83428be71a31d8a9f476d43bddf"
+        },
+        {
+          "id": "laugh_2",
+          "text": "Ha ha ha ha!",
+          "role": 2,
+          "instruct": "A British woman in her forties, husky alto register, expressive and dry, a spectator caught up in the match; no resemblance to a specific person. A genuine spontaneous short laugh, not a spoken or robotic recitation. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "1c3950401a36aa1471b5f60d2349f684a26cefa7f6bbb48849292514be57f847"
+        },
+        {
+          "id": "laugh_3",
+          "text": "Aha ha ha!",
+          "role": 3,
+          "instruct": "A younger British adult man, energetic light tenor, animated and slightly breathless, an excited spectator; no resemblance to a specific person. A genuine spontaneous short laugh, not a spoken or robotic recitation. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "b3350d94461626b72b682fb065f209ad514e7b6a4435a355f7d1b5879121f5b5"
+        },
+        {
+          "id": "laugh_4",
+          "text": "Oh ho ho!",
+          "role": 4,
+          "instruct": "A mellow older British woman with a low mid-register and rounded vowels, naturally expressive, reacting to a game; no resemblance to a specific person. A genuine spontaneous short laugh, not a spoken or robotic recitation. Keep it short, natural, expressive, under two seconds. Perform only the written reaction, without added words.",
+          "source_wav_sha256": "94d789924cf02ce1bba8159fad0d521316a345ebdce1fd62e400d3c61177466d"
+        }
+      ],
+      "old_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -23.16,
+        "peak_dbfs": -1.66,
+        "clipped_samples": 0
+      },
+      "new_measurement": {
+        "duration_s": 2.6,
+        "channels": 2,
+        "rms_dbfs": -23.56,
+        "peak_dbfs": -4.49,
+        "clipped_samples": 0
+      },
+      "mp3_bytes": 26645,
+      "mp3_sha256": "e73f5d13263f4816746c5e4f580e36c2a4f8616687678bc240114cf435b8be80",
+      "wav_sha256": "fb166d706f03922ff2663168149fe232f9b3cfc5c773ac0313aed75fc3c88559",
+      "cc0_applause": false,
+      "recipe": "five generated roles x four offset and pitch-varied spatial layers; original random room IR and tail fade"
+    },
+    "b_cln": {
+      "source": {
+        "source_id": "e1",
+        "source_take": 3,
+        "source_wav_sha256": "6314e34825c4b844dffbc76ba255d9ffdf9179b2259041df1a321150538685d7",
+        "text": "Aargh!",
+        "license": "Qwen VoiceDesign Apache-2.0 model; original scripted speech",
+        "script_reference": "evidence/original-sfx.py lines 98\u2013102"
+      },
+      "old_measurement": {
+        "duration_s": 0.1360544217687075,
+        "channels": 1,
+        "rms_dbfs": -14.26,
+        "peak_dbfs": -1.18,
+        "clipped_samples": 0
+      },
+      "new_measurement": {
+        "duration_s": 0.1360544217687075,
+        "channels": 1,
+        "rms_dbfs": -14.73,
+        "peak_dbfs": -4.09,
+        "clipped_samples": 0
+      },
+      "mp3_bytes": 1670,
+      "mp3_sha256": "6ceb1e6305e87971f4826132bcb24c6f06ed095f9effe9112a2e7d879cf60289",
+      "wav_sha256": "4dfddab81903ed70f34e35603bf83d78eb93938d9d6eba2cb9ac7e16a8f8db80",
+      "historical_transform": "6000 samples around strongest envelope, Hann window, highpass 250Hz, peak .9, end fade 300",
+      "legacy_correlation": [
+        0.6808419365095161,
+        -281
+      ]
+    },
+    "scream2": {
+      "source": {
+        "source_id": "e1",
+        "source_take": 3,
+        "source_wav_sha256": "6314e34825c4b844dffbc76ba255d9ffdf9179b2259041df1a321150538685d7",
+        "text": "Aargh!",
+        "license": "Qwen VoiceDesign Apache-2.0 model; original scripted speech",
+        "script_reference": "evidence/original-sfx.py lines 98\u2013102"
+      },
+      "old_measurement": {
+        "duration_s": 1.7,
+        "channels": 1,
+        "rms_dbfs": -19.06,
+        "peak_dbfs": -8.14,
+        "clipped_samples": 0
+      },
+      "new_measurement": {
+        "duration_s": 1.7,
+        "channels": 1,
+        "rms_dbfs": -19.16,
+        "peak_dbfs": -8.95,
+        "clipped_samples": 0
+      },
+      "mp3_bytes": 14209,
+      "mp3_sha256": "cad7f43e51e9dd5b276606deaaee1762776e29546fa5066ab468eac7e95252c7",
+      "wav_sha256": "039d72b647a57f9b880a0c0251fcb85ac30586b96a8f96f9fd0b739f3ada3bfb",
+      "historical_transform": "0.18s Hann grain, pitch sweeps and wraps every 45ms over period 1.2s, tanh RMS .12, append .5s loop padding",
+      "loop_seconds": 1.2,
+      "legacy_correlation": [
+        0.444496405838932,
+        6
+      ]
+    }
+  }
+}

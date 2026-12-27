@@ -1,0 +1,6 @@
+// a tone and silence through mic -> packets -> ear, at real device rates
+const fs=require('fs');for(const sr of [48000,44100]){global.sampleRate=sr;const reg={};global.registerProcessor=(n,c)=>reg[n]=c;global.AudioWorkletProcessor=class{constructor(){this.port={postMessage:m=>this.port.sent&&this.port.sent(m)}}};
+(0,eval)('{'+fs.readFileSync(__dirname+'/../site/voice-worklet.js','utf8')+'}');const m=new reg.mic(),e=new reg.ear();let pk=0,late=[];m.port.sent=d=>{if(d instanceof ArrayBuffer){pk++;late.push([now+.08+Math.random()*.1,d])}};let now=0;const out=[],N=128;
+for(let k=0;k<sr*6/N;k++){const x=new Float32Array(N);for(let i=0;i<N;i++){const t=(k*N+i)/sr;x[i]=(t>1&&t<4?.2*Math.sin(2*Math.PI*440*t):0)+.0008*(Math.random()-.5);}m.process([[x]]);now+=N/sr;late.sort((a,b)=>a[0]-b[0]);while(late.length&&late[0][0]<now)e.port.onmessage({data:late.shift()[1]});const y=new Float32Array(N);e.process(0,[[y]]);out.push(...y);}
+const rms=(a,b)=>Math.sqrt(out.slice(a*sr,b*sr).reduce((s,v)=>s+v*v,0)/((b-a)*sr));let z=0;for(let i=Math.floor(2*sr);i<3.5*sr;i++)if(out[i-1]<0&&out[i]>=0)z++;
+console.log(sr,'packets',pk,'of 60  quiet before',rms(0,.9).toFixed(4),'tone',rms(2,3.5).toFixed(3),'(sent .141) pitch',(z/1.5).toFixed(0),'Hz, quiet after',rms(5.2,5.9).toFixed(4),'starts at',(out.findIndex(v=>Math.abs(v)>.05)/sr-1).toFixed(2),'s late');}

@@ -1,0 +1,6 @@
+// A friend in a browser joins the invite in LINK and plays badly, reporting every few seconds.
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERROR',e));
+await p.goto(process.env.LINK);await p.waitForSelector('#online:not([hidden])');await p.waitForTimeout(1500);console.log('sees',await p.textContent('#ohead'));await p.fill('#oname','Friend');await p.click('#omake');
+await p.evaluate(()=>setInterval(()=>{if(document.getElementById('game').hidden||AP.C?.live)return;AP.press('A');setTimeout(()=>AP.release('A'),60)},1200));
+let last='';const end=Date.now()+(+process.env.SECS||150)*1000;while(Date.now()<end){const s=await p.evaluate(()=>[document.getElementById('ostat').textContent,'game '+!document.getElementById('game').hidden,'both '+net?.both,'away '+net?.away,'score '+(net?.s?.score),'wins '+(net?.s?.wins)].join(' | '));if(s!==last)console.log(new Date().toTimeString().slice(0,8),last=s);await p.waitForTimeout(500)}process.exit(0)})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

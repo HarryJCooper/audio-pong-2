@@ -1,0 +1,1540 @@
+{
+  "scope": "17 specific loop replacements only",
+  "sourcePackage": "game-sound-effects@0.2.6",
+  "sourcePackageArchiveSha256": "92ac6b3f6a5920d030edf433f6a0f6b46afc01260b56679ff591ac66a5e46020",
+  "sourceIndexSha256": "61c0b2c0f8e87edc02bbb282e5ef93343fb3a5d5f9981a9a2d4c0ebc8b5143ae",
+  "sourceReadmeSha256": "32a33cacb8d9528bab6d5275790f067952634cf09064d5085ab3ca13adf9b3ec",
+  "sourceLicense": "Audio CC0 1.0 explicitly stated in package README; code MIT; individual upstream metadata retained for OGA/Freesound samples. No old Moodist samples used.",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourcePackageUrl": "https://www.npmjs.com/package/game-sound-effects/v/0.2.6",
+  "oldOriginalScriptSha256": "307d116ed01d146f5e304adb362a450dde0a78c7b7167480ebba3adebc28fc20",
+  "generatorSha256": "525410228e12d0ebd24dd6077181176cd2db7e1875b1ba0f57fbb9434e44b3cd",
+  "outputs": [
+    {
+      "id": "a_far",
+      "description": "Farm: cattle call, scattered chickens, wind and trees.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "7a5c8f7d7377916e98dd3c2a5099093595e896fbe00cf4945e4be1861882053d",
+      "sha256": "a7bfe71a0abf9604f7e61f01adf1b5871b69e4fa40227944321138e763914209",
+      "bytes": 125693,
+      "originalRmsDbfs": -26.46481973075045,
+      "newRmsDbfs": -26.97390287813926,
+      "newPeakDbfs": -8.82912458705426,
+      "originalPeakDbfs": -6.582220931742855,
+      "newLoopOverlapErrorDbRelative": -20.782528366886538,
+      "originalLoopOverlapErrorDbRelative": -14.853607703440277,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/wind-2.mp3",
+          "sha256": "a43092dce480cbe4fd4fa5c336ee3ddbbd3c38f224fab72ffad26e80f9e439ad",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/wind/wind/wind/Wind.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/forest-3.mp3",
+          "sha256": "0937b65657f4985bc529187cfd1f29fa3e8de12b6c77fb322d5bc1c319d4ebdc",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/forest-bird-sounds/forest_birds/Forest Birds/Raw/Forest 5.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/cow-1.mp3",
+          "sha256": "967c4924dca4c8eac2cce1d7a2662812a0b1a3820e3e8dee985c51c74483a2f9",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-8/baby-animals-sounds-pack/baby-animals_0/Moo.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/chicken-1.mp3",
+          "sha256": "7f6c719efc77d6839955ef0cbc0719913dcc860e7f4a1d2955d6bb2ba1b0e466",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/233093.wav",
+            "page": "https://freesound.org/s/233093/",
+            "by": "JarredGibb",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/chicken-2.mp3",
+          "sha256": "e0e3ff968c8bc37124d81ddd72b0d42eb2a0b9ba16985218da85c2cd6d3df52e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/233092.wav",
+            "page": "https://freesound.org/s/233092/",
+            "by": "JarredGibb",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/chicken-3.mp3",
+          "sha256": "79c558fc6cd9fac7d4b50107e991a464204a12be5c693beec52b88a0a38a528d",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/233097.wav",
+            "page": "https://freesound.org/s/233097/",
+            "by": "JarredGibb",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/chicken-4.mp3",
+          "sha256": "006fc24bd28bd1bd891ae2306d5b3b073d49495e1b8edfb36f47cda051c7e7d9",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/200330.wav",
+            "cut": [
+              1.5,
+              6.5
+            ],
+            "page": "https://freesound.org/s/200330/",
+            "by": "jsbarrett",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_mau",
+      "description": "Cosy caf\u00e9: soft diners, simmering kettle, dishes and footfalls.",
+      "loopSeconds": 11.49844,
+      "loopFrames": 507081,
+      "originalFrames": 529131,
+      "encodedDecodedFrames": 529131,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "bb097a484b7b9da5a9bd71862db7191081414d9fe4ee653bff3b74924e81089b",
+      "sha256": "2d542d86dfa1a3e1711a7cd46b6431e9c0aa83d1b93c83ff1ab3e2a9cee92ff8",
+      "bytes": 120730,
+      "originalRmsDbfs": -26.5264320232542,
+      "newRmsDbfs": -26.91080635138868,
+      "newPeakDbfs": -10.652644916966828,
+      "originalPeakDbfs": -9.329215357071837,
+      "newLoopOverlapErrorDbRelative": -16.348706050179572,
+      "originalLoopOverlapErrorDbRelative": -18.526449416293698,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/crowd-1.mp3",
+          "sha256": "97a37c56384acb0bb1e8234d1ccb254da5596006457056a8462c6ef2af23ad9e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/crowd-shoutingspeaking-ambience/crowd_shouting_0.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/cooking-1.mp3",
+          "sha256": "66203229a3a066e55e2a371bac2271e484763ee60894a86c687a58d0c6f754bf",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/boiling-water-loops/cooking_with_cover_01.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/cooking-2.mp3",
+          "sha256": "f26f4107914ad9276f01e124f7d9028e35a82f850fb553daa05af1ed4b2e2a57",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/boiling-water-loops/cooking_without_cover_01_0.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/dishes-1.mp3",
+          "sha256": "081d2de61b1ed4701b85eb911066db6066d9077b118751eaceda8e40fe4b72ca",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/cutlery-sounds/drop_cutlery_01.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/dishes-2.mp3",
+          "sha256": "59784df5c8f34fdd7add4e6dbcfc1c848c3681743ebe0f1b0316b07ff4cc829d",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/dishes_04.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/dishes-3.mp3",
+          "sha256": "20958f4a6c0d6aab2957dc3d21bd875474cb18992a44a126d9a354312aeaabdf",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/dishes_01.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/dishes-4.mp3",
+          "sha256": "3d1e3a31a437d0a8f0a78bf94a7a57e9df67a89494e5ec18750d35162d8c31c8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/dishes_03.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_000.mp3",
+          "sha256": "30430c6ff8ef7cf77c21627cd0b3e870055c27372b1d2ce7e23a40907aa0c12b",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_001.mp3",
+          "sha256": "aa59f9d63b7bdaef818b9857d87d9280790f8e442da777764c25082fe8e2f3c8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_002.mp3",
+          "sha256": "aa59f9d63b7bdaef818b9857d87d9280790f8e442da777764c25082fe8e2f3c8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_003.mp3",
+          "sha256": "ce22f5eac6598df2341cf5ab30c9d667c9bc42368b0ebe85e216fcc1ad81ee8f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_sla",
+      "description": "Arcade: original authored layout of 22 scattered, muted arcade effects over crowd murmur.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "5b5f81575a71d14c2a9450f0e3fe049b2444fae5c46b2cbce7279579e38a661d",
+      "sha256": "4ac3ef1c01a8d15c36d2e4d4bdae1722d1155d0a3c21aa469adaef2c157fcdbd",
+      "bytes": 125693,
+      "originalRmsDbfs": -25.524705060153366,
+      "newRmsDbfs": -25.917915942450044,
+      "newPeakDbfs": -13.72522885302753,
+      "originalPeakDbfs": -9.169941884688951,
+      "newLoopOverlapErrorDbRelative": -26.839843259084333,
+      "originalLoopOverlapErrorDbRelative": -10.963166846287445,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/crowd-1.mp3",
+          "sha256": "97a37c56384acb0bb1e8234d1ccb254da5596006457056a8462c6ef2af23ad9e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/crowd-shoutingspeaking-ambience/crowd_shouting_0.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/digital-audio/laser3.mp3",
+          "sha256": "16d0eda147c9e41b5b588ba5978313d490bb68858c84ec7e0c54f37221b2d587",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney digital-audio pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/digital-audio/powerUp4.mp3",
+          "sha256": "c37b7de1bf214895195dabe2bd72ef1cbbb801ace98648e45d9c09b09bb5fe2b",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney digital-audio pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/digital-audio/zap1.mp3",
+          "sha256": "6ba9d47dacb24e4555ed246c4ddaea43e88544770212298a23e4935e33b92177",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney digital-audio pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/digital-audio/pepSound3.mp3",
+          "sha256": "6c64364f4cdeb2dc54264ff786b66117a25c031d5c11bd469cda9aaf8097577b",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney digital-audio pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/digital-audio/twoTone1.mp3",
+          "sha256": "edf35e58311529353876732ea842825e0e33fa05df3e72d10b31bbcea0f24dd0",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney digital-audio pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/digital-audio/phaserUp4.mp3",
+          "sha256": "0b7bdf7d045e58deb3f6befbcfa31c50bb24fa6a179d94fde9227250ddf4dd2d",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney digital-audio pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/digital-audio/highUp.mp3",
+          "sha256": "f0adba9bf33c6fac0f0f42a53c0f1524f7290e29d5c4b5128d0607438976c1cc",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney digital-audio pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_don",
+      "description": "Garage: construction, drill, hammers, radio static and equipment.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "8cb81bdb3790e33c9772c273a35d3334569ec88e9b4213dd957b97f3febadf43",
+      "sha256": "18c2ac704a363b5d45378e133bf2a0a7d7681169ca367db8c6b0a36ef3c75b6c",
+      "bytes": 125693,
+      "originalRmsDbfs": -27.340860584809242,
+      "newRmsDbfs": -27.7666641697509,
+      "newPeakDbfs": -14.342835025614363,
+      "originalPeakDbfs": -9.723198970006807,
+      "newLoopOverlapErrorDbRelative": -14.336765060479683,
+      "originalLoopOverlapErrorDbRelative": -16.120830027303267,
+      "sources": [
+        {
+          "path": "public/sounds/freesound/generator-2.mp3",
+          "sha256": "0930d83e265d166d45dc07a4bf2517648800f80878144fbf7b73e617000f335f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/367175.wav",
+            "page": "https://freesound.org/s/367175/",
+            "by": "DiscoveryME",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-1.mp3",
+          "sha256": "d67cc850278f6ca32fdca6f750fb95274fd72fe76ee634be9235484a055571a4",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/wood_hammer_01.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-2.mp3",
+          "sha256": "47bca66e094aec592cbb219857782d20fd500366a082975c181eda5f1298c740",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/wood_hammer_02.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-3.mp3",
+          "sha256": "68b303ed36672f5359a0d1ebd9cc2b68e1be324bce19a677c40d885aa481b7e5",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/hammer_03.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-4.mp3",
+          "sha256": "646747b41df13a9ff3521041f9df63a5eda7707ed4d361fa4d551d3540b5d5ec",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/hammer_04.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-5.mp3",
+          "sha256": "c189041fff2d14ddb4aebbce7614b4bfd77486abb3f0bde8dd899463048ecc42",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/hammer_01.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/drill-1.mp3",
+          "sha256": "cd5249527cd66fe11c576aeb86e7104a2c20eded51fe1f03f8bdd974be87d8b7",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - drill short 1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/drill-2.mp3",
+          "sha256": "85d12489ba623de8b7f32a326aad05a41229469051e69cbe30a7dc9c931ec8c0",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - drill short 2.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_meg",
+      "description": "Sewer: resonant dripping water, distant submerged pipe hum and bubbles.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "bf3bc3478a2717040a36b3ddc13b9abb162442e1c318d51444398d4b7b96ac35",
+      "sha256": "0d46d0b5082ed410ee93196a616ee469d06684b02be64fb2a3a195bf723364bf",
+      "bytes": 125693,
+      "originalRmsDbfs": -26.52005291447591,
+      "newRmsDbfs": -26.902175775597833,
+      "newPeakDbfs": -4.7907633762251765,
+      "originalPeakDbfs": -4.758197655204563,
+      "newLoopOverlapErrorDbRelative": -20.48973374353228,
+      "originalLoopOverlapErrorDbRelative": -19.41463734787264,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/water_flow-1.mp3",
+          "sha256": "1c4fda54c68a6576b06d91ec216cbdb9dbc883534d52b572f8c51c796984b6bb",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/loop_water_03.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/bubbles-2.mp3",
+          "sha256": "f8b91e9086e869e5a6c2b51575f06eca820c2b56372d4500698f8390398b8f73",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/bubble_01.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/drip-1.mp3",
+          "sha256": "40170fdbb2562bf978b086a3322dd1a039f67086aaec24b07d2681c3a8a7535d",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/371830.wav",
+            "page": "https://freesound.org/s/371830/",
+            "by": "Iamgiorgio",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/drip-2.mp3",
+          "sha256": "f267aa4d4fcf902177ce847bfceae1534c766187c0e39c6c5485adaea369d77f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/259499.wav",
+            "page": "https://freesound.org/s/259499/",
+            "by": "Spring_Tide",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/drip-3.mp3",
+          "sha256": "d4659a747c355fc633df649348e0e700426e49f20bdd3ec830809e706b1d335a",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/433887.wav",
+            "cut": [
+              1.5,
+              6.5
+            ],
+            "page": "https://freesound.org/s/433887/",
+            "by": "jodybruchon",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/drip-4.mp3",
+          "sha256": "e4347aa62a75744c20d0b20e84a3cc18fc9474b9bbe307118997e71d06fe33ed",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/269343.wav",
+            "cut": [
+              7,
+              12
+            ],
+            "page": "https://freesound.org/s/269343/",
+            "by": "wshintani",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_sis",
+      "description": "Lantern House: airy church hush, distant congregation and reverberant footfalls; no added bell cue.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "838ffe9243a8aff7aa84a16c0ed2c592d72d4930bc8bfcfc509f06b6ab5d62e0",
+      "sha256": "180ab9751987127de116aed1190ff475ed3fcf2f95bdbfda6c67dae94de39755",
+      "bytes": 125693,
+      "originalRmsDbfs": -26.519753368615344,
+      "newRmsDbfs": -26.956565057256135,
+      "newPeakDbfs": -12.791306218219852,
+      "originalPeakDbfs": -11.841608410149494,
+      "newLoopOverlapErrorDbRelative": -22.44597883493004,
+      "originalLoopOverlapErrorDbRelative": -28.42226119527559,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/wind-4.mp3",
+          "sha256": "01b5185f2ae1d9fd252483ac927b224ac0e8ab28f77db9a66495289077f5374e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-12/wind1/wind2.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/wind-3.mp3",
+          "sha256": "1f7a7f33bea8dc3447a86ad0677ec3b36ae29b31f04282c28bc32d411e29c5c6",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/wind/wind/wind/Wind3.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/crowd-1.mp3",
+          "sha256": "97a37c56384acb0bb1e8234d1ccb254da5596006457056a8462c6ef2af23ad9e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/crowd-shoutingspeaking-ambience/crowd_shouting_0.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_000.mp3",
+          "sha256": "30430c6ff8ef7cf77c21627cd0b3e870055c27372b1d2ce7e23a40907aa0c12b",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_001.mp3",
+          "sha256": "aa59f9d63b7bdaef818b9857d87d9280790f8e442da777764c25082fe8e2f3c8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_002.mp3",
+          "sha256": "aa59f9d63b7bdaef818b9857d87d9280790f8e442da777764c25082fe8e2f3c8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_003.mp3",
+          "sha256": "ce22f5eac6598df2341cf5ab30c9d667c9bc42368b0ebe85e216fcc1ad81ee8f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_004.mp3",
+          "sha256": "ce22f5eac6598df2341cf5ab30c9d667c9bc42368b0ebe85e216fcc1ad81ee8f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/paper-1.mp3",
+          "sha256": "6c30239e508cce437e771d6e13e9d053b7f2fb69e0bacce0d44df40da0272122",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Sound - 1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/paper-2.mp3",
+          "sha256": "0a31f45ca26419b9efad7d131b2b048bbe95a733366ced8de7ddda5f2297b812",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Ripped - 1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_off",
+      "description": "Checkpoint: rain striking shelter, traffic beyond, diffuse road rumble.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "62113f40ae1cc22d8720d2271864c58d6285caabe7615ca532f54552517a2d33",
+      "sha256": "6d779397f755ead0a108881b83dcc3320f3c2bdeccf5155c7a6769250ab9c1e0",
+      "bytes": 125693,
+      "originalRmsDbfs": -27.412187341480006,
+      "newRmsDbfs": -27.81931618175615,
+      "newPeakDbfs": -10.61707427549106,
+      "originalPeakDbfs": 0.007788183792114985,
+      "newLoopOverlapErrorDbRelative": -12.561106655148883,
+      "originalLoopOverlapErrorDbRelative": -11.608035429097443,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/rain-1.mp3",
+          "sha256": "3f5c6849319f174d65b766e9c265ff2cce1a71b59edf069ec929fe08391e4481",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-8/amb-rain-loop-1/amb_rain_loop_1.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/rain-2.mp3",
+          "sha256": "fa90dce43e1c3e4978f7ce5d86e8530eeed28bd47b99498682855543e74c92be",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-8/rain-on-window-loop/rain_on_window_loop.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/traffic-4.mp3",
+          "sha256": "1387cc3727fcaa8b16d836b403b83e4e5044975a8437d418c0b761e2c24463a3",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/251960.wav",
+            "page": "https://freesound.org/s/251960/",
+            "by": "cliftonmcarlson",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/traffic-2.mp3",
+          "sha256": "6f865192a3921993d586d80a2933021da4918590d13aa275f53dc5b0b59d08fa",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/325246.wav",
+            "page": "https://freesound.org/s/325246/",
+            "by": "Jeffreys2",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/traffic-5.mp3",
+          "sha256": "cd96a6de8da3220e12373f2c1c2328b1b6142e006c2d3dc8d71702805b179f34",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/160684.wav",
+            "page": "https://freesound.org/s/160684/",
+            "by": "antique98",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_dir",
+      "description": "Lambton Energy: office typing and paper, laboratory hiss, machinery and ventilation.",
+      "loopSeconds": 9.23426,
+      "loopFrames": 407231,
+      "originalFrames": 429281,
+      "encodedDecodedFrames": 429281,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "830c719b3b60a55982bf7604598759831990a52724550203cbea2945810fdb75",
+      "sha256": "660f62719836ac3eeb05c16f80a85bf896c8a9ca1d5a56a0914890c10bf0f6a3",
+      "bytes": 98003,
+      "originalRmsDbfs": -28.477526549466642,
+      "newRmsDbfs": -28.92262778807322,
+      "newPeakDbfs": -13.479373105383434,
+      "originalPeakDbfs": -8.942990816552111,
+      "newLoopOverlapErrorDbRelative": -21.337931719340716,
+      "originalLoopOverlapErrorDbRelative": -10.806743349548666,
+      "sources": [
+        {
+          "path": "public/sounds/freesound/generator-1.mp3",
+          "sha256": "274b275c1050a116d027366e2a7dea03a45df649c2360127e1ddbbf4287999c6",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/eval/406110.wav",
+            "page": "https://freesound.org/s/406110/",
+            "by": "Yin_Yang_Jake007",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/fridge-1.mp3",
+          "sha256": "2320f94a9f663ecbaf212b039526873f7996f04acfad6bca52ad31c6bbc49e00",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/413566.wav",
+            "page": "https://freesound.org/s/413566/",
+            "by": "p0lter",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/typewriter-1.mp3",
+          "sha256": "6da2a1dd89e4c7b9fd326b76c7d9ab994e928aa51e97380f16d46cdb248061ba",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/typewriter-2.mp3",
+          "sha256": "8ace7e8ed344f7be0b6b37c687426ef01dddd09fbdc42c3e6155d79e50d7adb8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter2.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/typewriter-3.mp3",
+          "sha256": "95698d39e737f8e37b9598c14ba56093884c8100351740e453e96b11dae2aa9b",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter3.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/paper-1.mp3",
+          "sha256": "6c30239e508cce437e771d6e13e9d053b7f2fb69e0bacce0d44df40da0272122",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Sound - 1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/paper-2.mp3",
+          "sha256": "0a31f45ca26419b9efad7d131b2b048bbe95a733366ced8de7ddda5f2297b812",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Ripped - 1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/paper-3.mp3",
+          "sha256": "4e3c3fdbf7de87deff68cfa19545638ab3ac6da2519447a265badfd468c11d91",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Sound - 3.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hiss-1.mp3",
+          "sha256": "a5df612bd8473af5a7516d0ce9702118c79823b76087a4acb178e8c31f7e9b4e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-12/steam-release-sounds/steam_hisses/steam hisses - Marker #1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_mum",
+      "description": "Bedroom: rain on the window and ticking clock in a small room.",
+      "loopSeconds": 8.93961,
+      "loopFrames": 394237,
+      "originalFrames": 416287,
+      "encodedDecodedFrames": 416287,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "819fc7c45b9c0d9ac1e1c880460db8aa73211392a3ac2e4eb5324e73207e22bc",
+      "sha256": "d6a6614ac0bb5dfac3509515b1ddc4874d71711a00931c72971b55b169ce7fc0",
+      "bytes": 95130,
+      "originalRmsDbfs": -27.46457305040776,
+      "newRmsDbfs": -27.85886271189628,
+      "newPeakDbfs": -9.506947154238043,
+      "originalPeakDbfs": -5.057347321783068,
+      "newLoopOverlapErrorDbRelative": -15.446057581906622,
+      "originalLoopOverlapErrorDbRelative": -12.992621635431764,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/rain-2.mp3",
+          "sha256": "fa90dce43e1c3e4978f7ce5d86e8530eeed28bd47b99498682855543e74c92be",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-8/rain-on-window-loop/rain_on_window_loop.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/clock_tick-2.mp3",
+          "sha256": "f0e505c1f57e9de10296c81defd7fcaef08f39770eb9d409666b6d8230473a4b",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/sound-effects-pack/Owlish Media Sound Effects/Ambience/loopable-ticking-clock.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_emp",
+      "description": "Throne room: fireplace crackle, distant crowd and reverberant footsteps.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "237403f938571774c11ae883c77f356e6729c2ded567f047dc845ea4bf92e6ef",
+      "sha256": "e5829ec8381303295fe4fabb51c2837a398e3521a5e598e6b6bb04e88b730e6f",
+      "bytes": 125693,
+      "originalRmsDbfs": -27.037593029910365,
+      "newRmsDbfs": -27.50802470412384,
+      "newPeakDbfs": -6.928221551621583,
+      "originalPeakDbfs": 2.163730028948185,
+      "newLoopOverlapErrorDbRelative": -22.72283425724124,
+      "originalLoopOverlapErrorDbRelative": -15.496459825173812,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/campfire-1.mp3",
+          "sha256": "6480193e95f865fbc08f1ea301cb8755e6e11d12e527bb59400f55bfe3d027da",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/fireplace-sound-loop/fire.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/campfire-2.mp3",
+          "sha256": "2464d31098e58912c55e6ed8480f2471ca797984be3f18e77de0636bf1ee021a",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/fire-crackling/fire-1_0.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/crowd-1.mp3",
+          "sha256": "97a37c56384acb0bb1e8234d1ccb254da5596006457056a8462c6ef2af23ad9e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/crowd-shoutingspeaking-ambience/crowd_shouting_0.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_000.mp3",
+          "sha256": "30430c6ff8ef7cf77c21627cd0b3e870055c27372b1d2ce7e23a40907aa0c12b",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_001.mp3",
+          "sha256": "aa59f9d63b7bdaef818b9857d87d9280790f8e442da777764c25082fe8e2f3c8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_carpet_002.mp3",
+          "sha256": "aa59f9d63b7bdaef818b9857d87d9280790f8e442da777764c25082fe8e2f3c8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_cln",
+      "description": "Final arena: lively distant crowd, muffled fireworks in different positions.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "d984c11aa07b5c1c44c790e2eb8444ffd76f9d696f4f53d9b38382e1cb6fedba",
+      "sha256": "70867524f67099024fd3449faf8c7f3ac2af0b577b715304c8d360d6ab13f12a",
+      "bytes": 125693,
+      "originalRmsDbfs": -24.922101238300804,
+      "newRmsDbfs": -25.37552934340324,
+      "newPeakDbfs": -8.099446349070561,
+      "originalPeakDbfs": -9.339454027272788,
+      "newLoopOverlapErrorDbRelative": -18.940677739718474,
+      "originalLoopOverlapErrorDbRelative": -18.450391873236313,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/crowd-1.mp3",
+          "sha256": "97a37c56384acb0bb1e8234d1ccb254da5596006457056a8462c6ef2af23ad9e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/crowd-shoutingspeaking-ambience/crowd_shouting_0.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/firework-1.mp3",
+          "sha256": "aba829e89648daf007895b95ca7ce80119aa9e910c1d1a4758725ba8a0276bfe",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/349797.wav",
+            "page": "https://freesound.org/s/349797/",
+            "by": "kingsrow",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/firework-2.mp3",
+          "sha256": "98f46e143f94f43906c9872c60aaeedc5a673e62aa8be3f29cce2b3286d3aa24",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/349804.wav",
+            "page": "https://freesound.org/s/349804/",
+            "by": "kingsrow",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/firework-3.mp3",
+          "sha256": "0cdb2d3c48f5e77fb9cfd08429e603c82149309727a6613d3f60fa606e1c3f4d",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/198337.wav",
+            "page": "https://freesound.org/s/198337/",
+            "by": "schafferdavid",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/firework-4.mp3",
+          "sha256": "89ed51c1cd22849cf7ac8c7b37ae567b5874c6bb9d8c0421ab84bcd3418bdaff",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/325663.wav",
+            "page": "https://freesound.org/s/325663/",
+            "by": "sloppyjoe24",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_wal",
+      "description": "Brick wall arena: distant construction, scattered hammer strikes, wind.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "69a9abd6283e4d472e73b75283f7a6845e9c15f84221192d36bd59e93d6105c1",
+      "sha256": "c5c1ea662cf2658d736810c23fd59ed0fd3a2bf4ffd755d2837be463900486ab",
+      "bytes": 125693,
+      "originalRmsDbfs": -28.3909216524644,
+      "newRmsDbfs": -28.806083154489926,
+      "newPeakDbfs": -15.039805602396548,
+      "originalPeakDbfs": -15.945998520633664,
+      "newLoopOverlapErrorDbRelative": -26.322892973775485,
+      "originalLoopOverlapErrorDbRelative": -16.63991592618306,
+      "sources": [
+        {
+          "path": "public/sounds/freesound/generator-1.mp3",
+          "sha256": "274b275c1050a116d027366e2a7dea03a45df649c2360127e1ddbbf4287999c6",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/eval/406110.wav",
+            "page": "https://freesound.org/s/406110/",
+            "by": "Yin_Yang_Jake007",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/generator-2.mp3",
+          "sha256": "0930d83e265d166d45dc07a4bf2517648800f80878144fbf7b73e617000f335f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/367175.wav",
+            "page": "https://freesound.org/s/367175/",
+            "by": "DiscoveryME",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-1.mp3",
+          "sha256": "d67cc850278f6ca32fdca6f750fb95274fd72fe76ee634be9235484a055571a4",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/wood_hammer_01.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-2.mp3",
+          "sha256": "47bca66e094aec592cbb219857782d20fd500366a082975c181eda5f1298c740",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/wood_hammer_02.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-3.mp3",
+          "sha256": "68b303ed36672f5359a0d1ebd9cc2b68e1be324bce19a677c40d885aa481b7e5",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/hammer_03.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-4.mp3",
+          "sha256": "646747b41df13a9ff3521041f9df63a5eda7707ed4d361fa4d551d3540b5d5ec",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/hammer_04.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/hammer-5.mp3",
+          "sha256": "c189041fff2d14ddb4aebbce7614b4bfd77486abb3f0bde8dd899463048ecc42",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/hammer_01.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/drill-1.mp3",
+          "sha256": "cd5249527cd66fe11c576aeb86e7104a2c20eded51fe1f03f8bdd974be87d8b7",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - drill short 1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/drill-2.mp3",
+          "sha256": "85d12489ba623de8b7f32a326aad05a41229469051e69cbe30a7dc9c931ec8c0",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - drill short 2.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/wind-3.mp3",
+          "sha256": "1f7a7f33bea8dc3447a86ad0677ec3b36ae29b31f04282c28bc32d411e29c5c6",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/wind/wind/wind/Wind3.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/wind-1.mp3",
+          "sha256": "ceefd37a6254a322f7971fa360c6731d7bd028665c9b9820658df9daf5065819",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/wind/wind/wind/Wind2.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_vent",
+      "description": "Vent: airliner-like turbine and fan blade movement with rushing air.",
+      "loopSeconds": 8.59281,
+      "loopFrames": 378943,
+      "originalFrames": 400993,
+      "encodedDecodedFrames": 400993,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "63b4eaf79dd0c9f28e516ed56a22c0d6829653cb10a2b9868100bd9b6a67ab3c",
+      "sha256": "e73fd28b4a6100de6ae90efc4bc900a420354f69a5fd0f98873cf794eb7ce6ba",
+      "bytes": 91734,
+      "originalRmsDbfs": -24.987603420344655,
+      "newRmsDbfs": -25.4177258949385,
+      "newPeakDbfs": -11.25419576966696,
+      "originalPeakDbfs": -12.003880068437006,
+      "newLoopOverlapErrorDbRelative": -19.124285180496436,
+      "originalLoopOverlapErrorDbRelative": -19.253964913915066,
+      "sources": [
+        {
+          "path": "public/sounds/freesound/generator-2.mp3",
+          "sha256": "0930d83e265d166d45dc07a4bf2517648800f80878144fbf7b73e617000f335f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/367175.wav",
+            "page": "https://freesound.org/s/367175/",
+            "by": "DiscoveryME",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/helicopter-2.mp3",
+          "sha256": "5ae29a062ec79038fb8222706320af515bdf73f4a02d0ca52bb83892bbb07b35",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-12/war-on-water-sndfx/sndfx/Airplanes/helicopter.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_end",
+      "description": "Subway station: rail-like motor rumble, platform footsteps, distant station crowd and air.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "bd9c56359f6b88f9e71425f6e9a6bee90f1d61b0013bec5d2cb093416d760260",
+      "sha256": "4e8f2791ecf3cd3000e10cb80687d3781df164bbe79fbf1892d20c01eaad4c27",
+      "bytes": 125693,
+      "originalRmsDbfs": -27.437263577120273,
+      "newRmsDbfs": -27.83063733592607,
+      "newPeakDbfs": -13.584635985695268,
+      "originalPeakDbfs": -8.053705952077513,
+      "newLoopOverlapErrorDbRelative": -25.46944244674982,
+      "originalLoopOverlapErrorDbRelative": -23.85600582644606,
+      "sources": [
+        {
+          "path": "public/sounds/freesound/traffic-5.mp3",
+          "sha256": "cd96a6de8da3220e12373f2c1c2328b1b6142e006c2d3dc8d71702805b179f34",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/160684.wav",
+            "page": "https://freesound.org/s/160684/",
+            "by": "antique98",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/freesound/traffic-2.mp3",
+          "sha256": "6f865192a3921993d586d80a2933021da4918590d13aa275f53dc5b0b59d08fa",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "fsd50k/dev/325246.wav",
+            "page": "https://freesound.org/s/325246/",
+            "by": "Jeffreys2",
+            "license": "CC0 1.0"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/crowd-1.mp3",
+          "sha256": "97a37c56384acb0bb1e8234d1ccb254da5596006457056a8462c6ef2af23ad9e",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/crowd-shoutingspeaking-ambience/crowd_shouting_0.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_concrete_000.mp3",
+          "sha256": "407e3a92b7844cd5dc8ce9e86b474c2d96cdfac03df03ce017092f2d4720038f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_concrete_001.mp3",
+          "sha256": "b2a0d34cade5289eca837083720baaf062e9109ad67d9393ff9c86241ae7efb8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_concrete_002.mp3",
+          "sha256": "763aadf79325a9cfbdbbfce826343d7125f466d4ef512ed097d23bf2d594b19f",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_concrete_003.mp3",
+          "sha256": "19311ff1d976f41e81e5b338069dd1da6a10a3bf83690be8d19db3e575047c25",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_concrete_004.mp3",
+          "sha256": "c34563afb9914710d16f0b9eb9ed245be42b655aa0907c27d32dff16a3a35a84",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/steam_whistle-1.mp3",
+          "sha256": "1695d646927febb50c72c49c68adf8e427abcd68c6b2d6b11296f615b796f0c7",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-12/steam-whistle/steamwhistle_0.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_shop",
+      "description": "Shop: ticking clock, soft cat purr and subdued room texture.",
+      "loopSeconds": 8.93961,
+      "loopFrames": 394237,
+      "originalFrames": 416287,
+      "encodedDecodedFrames": 416287,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "42abb724d0933dcdcd4a4e094455c10678eb0c7b34f8ce6d2e7d3a013e6319a8",
+      "sha256": "4ec7f6553730be124a7fb0a46624184fc9b9620b599897094ebfacadd19cc6f7",
+      "bytes": 95130,
+      "originalRmsDbfs": -27.6773780827687,
+      "newRmsDbfs": -28.21367047323015,
+      "newPeakDbfs": -5.174007864203228,
+      "originalPeakDbfs": -3.2298803316640234,
+      "newLoopOverlapErrorDbRelative": -28.96813903134855,
+      "originalLoopOverlapErrorDbRelative": -32.00756966533795,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/clock_tick-2.mp3",
+          "sha256": "f0e505c1f57e9de10296c81defd7fcaef08f39770eb9d409666b6d8230473a4b",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-10/sound-effects-pack/Owlish Media Sound Effects/Ambience/loopable-ticking-clock.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/cat-3.mp3",
+          "sha256": "06cabcfc64e0bd9f44b7fff4dc0c8dfbe97fa1b4efa2b47a6486876c3b3fc9c8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/cat-purr-meow/cat_mewpurr2.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/cat-2.mp3",
+          "sha256": "7651902749a2caa40622369461a46f3f56571680624380708897d806b6e24bc5",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-9/cat-purr-meow/cat_mewpurr.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "a_sch",
+      "description": "Paddle school: birds nearby and further away, wind in foliage.",
+      "loopSeconds": 12,
+      "loopFrames": 529200,
+      "originalFrames": 551250,
+      "encodedDecodedFrames": 551250,
+      "sampleRate": 44100,
+      "channels": 2,
+      "originalSha256": "1d24f39619ff2525681d4446c7cff91302c986312894aa3462edc8be47218830",
+      "sha256": "2e60b44bdea422453d76daf3a0df3cc58243b1c5db47fbd93ad23974efdd8605",
+      "bytes": 125693,
+      "originalRmsDbfs": -29.33313517885722,
+      "newRmsDbfs": -29.712757304676927,
+      "newPeakDbfs": -2.8517751392813837,
+      "originalPeakDbfs": -12.498506025573668,
+      "newLoopOverlapErrorDbRelative": -20.719738240944636,
+      "originalLoopOverlapErrorDbRelative": -4.903549020185105,
+      "sources": [
+        {
+          "path": "public/sounds/opengameart/forest-2.mp3",
+          "sha256": "2e5a33324e5f1ed5ba46abe20dcaf224176e8305292aa09e901e4af9768f7230",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/forest-bird-sounds/forest_birds/Forest Birds/Raw/Forest 1.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/forest-4.mp3",
+          "sha256": "2b8a3d95a99e8ee1ac0f73430a9acc6d26e2bd8023d5e6c6be9d5e96e67498a8",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/forest-bird-sounds/forest_birds/Forest Birds/Raw/Forest 2.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/wind-2.mp3",
+          "sha256": "a43092dce480cbe4fd4fa5c336ee3ddbbd3c38f224fab72ffad26e80f9e439ad",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/wind/wind/wind/Wind.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/wind-1.mp3",
+          "sha256": "ceefd37a6254a322f7971fa360c6731d7bd028665c9b9820658df9daf5065819",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/wind/wind/wind/Wind2.ogg"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/bird-1.mp3",
+          "sha256": "7aacb110c7c1b0ea7c21dd616cbf14237bfadb104ac079d8586dc045b045b27c",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 2.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/bird-2.mp3",
+          "sha256": "ce2269b4850f8e0bc855713218a38a2a7f8e39e8a1e163d0e433a1887c07c28c",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 4.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/opengameart/bird-3.mp3",
+          "sha256": "3cf972f2864f0a6c765b2bc8b93af9ce70114f86ae4853bfc551280daef7d19c",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "zuujis-cc0/opengameart-sound-effect-11/forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 5.wav"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    },
+    {
+      "id": "hooves",
+      "description": "Galloping horse: grouped four hoof beats, earth and wooden impact layers, synthesized hoof body.",
+      "loopSeconds": 4.14252,
+      "loopFrames": 182685,
+      "originalFrames": 204735,
+      "encodedDecodedFrames": 204735,
+      "sampleRate": 44100,
+      "channels": 1,
+      "originalSha256": "160701a1db09d3a96b55692284bebcae780db8e0a8edb89849361fc0b013bfe0",
+      "sha256": "234d340de463f028a7a51f1b0fe1648829604ed6ea04da87a50a63a9f5534a40",
+      "bytes": 37659,
+      "originalRmsDbfs": -20.708371354073762,
+      "newRmsDbfs": -20.97659526572138,
+      "newPeakDbfs": -5.053799527369072,
+      "originalPeakDbfs": -2.835558414154458,
+      "newLoopOverlapErrorDbRelative": -29.161137535207263,
+      "originalLoopOverlapErrorDbRelative": -16.702440941098388,
+      "sources": [
+        {
+          "path": "public/sounds/impact-sounds/footstep_grass_000.mp3",
+          "sha256": "af9b480c83f6040f22c72388a26614fa47037b08087a4ec37c4e30273e7ead3a",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/impactWood_light_000.mp3",
+          "sha256": "478ef09486bbe3011a67d84c969b24148cbd25b29fdb3d0fe0194b0e5a9471e0",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_grass_001.mp3",
+          "sha256": "14af277a668b192beafea5062d15ce6b84b174243e9f04ac1f1715497211aa85",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/impactWood_light_002.mp3",
+          "sha256": "7c04881ff810a09a4083a1295d9facff8a18104038c0d90f6d96276ce04f4cdc",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_grass_002.mp3",
+          "sha256": "886becb35202f6e255a94724de51bd0383fae366af9a6aa01c852d17f539c391",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/impactWood_light_004.mp3",
+          "sha256": "fc147c67740a61dabc3e77f6241d6808d8aeb17c13d32098c4e8b2ba3c4aa428",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_grass_003.mp3",
+          "sha256": "d8de3d861ac9115406d134cf4628bc29acfc068f2ed7bed497deee0f1e3ac886",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/impactWood_light_001.mp3",
+          "sha256": "1273557e878fe78efbe34bfc79fbc90008b05114c7ffa1288d3d12380a0cd024",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/impactWood_light_003.mp3",
+          "sha256": "ec9c39e08a70d1d1b6a1586eb2359eba733df32e9b74d350b4b5273439d3eff4",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        },
+        {
+          "path": "public/sounds/impact-sounds/footstep_grass_004.mp3",
+          "sha256": "d5d49b7905497c27749b4863c1ee570dc41195026992ba569beeee0a67503092",
+          "license": "CC0 1.0",
+          "lineage": {
+            "from": "Kenney impact-sounds pack, game-sound-effects package README (606 Kenney CC0 effects)"
+          },
+          "package": "game-sound-effects@0.2.6"
+        }
+      ],
+      "synthesis": "Original deterministic audio-only DSP: circular spatial placement, gentle filtering, overlapping field fragments, source variation, room echoes; environment-specific noise/periodic machinery where listed. No generative music or existing musical recordings."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "fonts/atkinson-700.woff2",
+    "sha256": "beefa9e2827a001e5fb3d913e23a067c15b04d99dc088f1459bc376764c3cab4",
+    "names": {
+      "0": "Copyright 2020 Braille Institute of America, Inc.",
+      "1": "Atkinson Hyperlegible",
+      "2": "Bold",
+      "3": "1.006;NONE;AtkinsonHyperlegible-Bold",
+      "5": "Version 1.006; ttfautohint (v1.8.3)",
+      "6": "AtkinsonHyperlegible-Bold"
+    }
+  },
+  {
+    "file": "fonts/bowlby-one.woff2",
+    "sha256": "5d32ec56b3b4827359a8056e6867e7e2d5e720a0fb77b71e1ae586f392595864",
+    "names": {
+      "0": "Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk), with Reserved Font Names \"Bowlby\" \"Bowlby One\" and \"Bowlby One SC\". This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+      "1": "Bowlby One",
+      "2": "Regular",
+      "3": "1.001;UKWN;BowlbyOne-Regular",
+      "5": "Version 1.001",
+      "6": "BowlbyOne-Regular"
+    }
+  },
+  {
+    "file": "fonts/atkinson-400.woff2",
+    "sha256": "47874c3b91047e45116d78c7d66400a058c00911157a41c500534a190753f53e",
+    "names": {
+      "0": "Copyright 2020 Braille Institute of America, Inc.",
+      "1": "Atkinson Hyperlegible",
+      "2": "Regular",
+      "3": "1.006;NONE;AtkinsonHyperlegible-Regular",
+      "5": "Version 1.006; ttfautohint (v1.8.3)",
+      "6": "AtkinsonHyperlegible-Regular"
+    }
+  }
+]

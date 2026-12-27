@@ -1,0 +1,25 @@
+# How this version came about
+
+**First version, 26 December 2026.** Written from scratch as a web game after researching the original: every mode except online play, 727 sounds, computer voices. The voices were then redone with the model used for Pitch Black episode 2, three takes of 595 lines.
+
+**Review and improvement, 26 December.** A second pass played it, measured it, and changed five things:
+
+1. A guide that predicts where the ball will really land, not a straight line.
+2. A protected channel for the ball, so speech, music and crowd get out of its way.
+3. A choice of 3D sound, separate volume controls, and a left and right check.
+4. A shorter opening where you hit a ball almost at once.
+5. Three learnable stages for every opponent.
+
+The same pass traced every sound to its source and replaced 24 whose source could not be proved. See [../rights/ORIGINAL_BUILD_AUDIT.md](../rights/ORIGINAL_BUILD_AUDIT.md) for what was found. What was done about it:
+
+- 17 arena and hoof sounds from the Moodist library were replaced with new mixes of documented CC0 recordings.
+- Five crowd sounds made with stock voices were replaced with designed voices and CC0 applause.
+- Two effects cut from the Emperor's voice were remade from his current voice.
+- Colin's lost line was restored, after a beep with the same name had hidden it.
+- Everything else was kept: the 13 tunes, the original effects and all the voices.
+
+**Online matches, 26 December.** Built on the improved version and put online the same day. Single-player rules were checked to be unchanged.
+
+**iPhone app, 26 December.** The same game in a native wrapper, with fixes for interruptions and unplugged headphones.
+
+The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are records of that work. The build scripts among them expect folders from the computer they ran on, and some names in them refer to files that were not kept. `rights/audit-evidence/lines.json` lists the exact words and voice description used for each original line.

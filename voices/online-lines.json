@@ -1,0 +1,200 @@
+[
+ {
+  "id": "m_online",
+  "speaker": "men",
+  "text": "Play a friend online. Send them a link. Ruin a friendship.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_wait",
+  "speaker": "men",
+  "text": "Your link's ready. Send it to a friend. I'll tell you when they turn up.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_wait2",
+  "speaker": "men",
+  "text": "Still waiting. They're probably looking for their headphones.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_here",
+  "speaker": "men",
+  "text": "Your friend is here. Say something horrible.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_here2",
+  "speaker": "men",
+  "text": "They're here. Look busy.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_join",
+  "speaker": "men",
+  "text": "You've been challenged. By somebody you know. How embarrassing.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_old",
+  "speaker": "men",
+  "text": "Welcome back, both of you. There is unfinished business.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_how",
+  "speaker": "coa",
+  "text": "First to five! That's a real person down there, and they can hear you. So be rude!",
+  "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_talk",
+  "speaker": "coa",
+  "text": "Between points, left's an insult, and right's a boast. Middle when you're ready.",
+  "instruct": "A gruff, fast-talking middle-aged Cockney British man, a boxing cornerman and sports coach, gravelly, warm, bossy and encouraging, close to the microphone. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_mic1",
+  "speaker": "men",
+  "text": "Microphone on.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_mic0",
+  "speaker": "men",
+  "text": "Microphone off.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_gone",
+  "speaker": "men",
+  "text": "Your friend has dropped out. They'll be back. They left their coat.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_back",
+  "speaker": "men",
+  "text": "They're back. Nobody mention it.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_left",
+  "speaker": "men",
+  "text": "Your friend has gone home. Take it as a win.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_drop",
+  "speaker": "men",
+  "text": "The connection has gone. Hold on.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_ok",
+  "speaker": "men",
+  "text": "And we're back.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_paus",
+  "speaker": "men",
+  "text": "Your friend has paused. Probably crying.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_pick",
+  "speaker": "men",
+  "text": "You lost, so you choose. Where shall we do this again?",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_pick2",
+  "speaker": "men",
+  "text": "Now pick a silly rule. Or be boring.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_none",
+  "speaker": "men",
+  "text": "No silly rules. Boring.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_same",
+  "speaker": "men",
+  "text": "Same place again.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_theirs",
+  "speaker": "men",
+  "text": "They lost, so they choose what happens next. Enjoy yourself.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_win",
+  "speaker": "cli",
+  "text": "You win! Tell them! Tell them now!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_lose",
+  "speaker": "cli",
+  "text": "Oh, you've lost! To somebody you actually know!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_s1",
+  "speaker": "cli",
+  "text": "And that puts you ahead overall!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_s2",
+  "speaker": "cli",
+  "text": "And that leaves you behind overall!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_s3",
+  "speaker": "cli",
+  "text": "And that makes it level overall!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_full",
+  "speaker": "men",
+  "text": "Sorry. There are already two people in there, and they are being awful to each other.",
+  "instruct": "A natural, warm, intimate British female radio narrator in her early thirties, calm, articulate, understated, no sing-song. Completely deadpan dry comedy. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_let",
+  "speaker": "cli",
+  "text": "We'll play that point again!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_you1",
+  "speaker": "cli",
+  "text": "Your point! Rub it in!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_you2",
+  "speaker": "cli",
+  "text": "Oh, lovely! Your point!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_them1",
+  "speaker": "cli",
+  "text": "Their point! Say nothing!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ },
+ {
+  "id": "on_them2",
+  "speaker": "cli",
+  "text": "Theirs! Oh, you'll never hear the end of it!",
+  "instruct": "An over-excited British male sports commentator in his sixties, plummy, breathless and very enthusiastic, old-fashioned television delivery. Say it with real force and energy, without distorting. Lively natural comic timing. Read the provided dialogue exactly, with clear words. No extra words, interjections, laughter or ad-libs."
+ }
+]

@@ -1,0 +1,4 @@
+intro { introTime: 33.962, feeds: 2, smashes: 32 }
+solo calibrated 2
+duo calibrated actual correct ear swings, rejected wrong ear
+PASS { errs: [] }

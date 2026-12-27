@@ -1,0 +1,41 @@
+[
+  {
+    "n": "t_guide",
+    "duration": 10.08,
+    "text": "The little sliding click marks where the ball will land. Follow it, then stop when you hear the sparkle. The actual ball still beeps."
+  },
+  {
+    "n": "t_urgent",
+    "duration": 6.32,
+    "text": "A quick heartbeat means the ball's about to reach you. Swing on the sharp last pulse."
+  },
+  {
+    "n": "m_quick",
+    "duration": 2.24,
+    "text": "Quick play. Straight into a match."
+  },
+  {
+    "n": "phase_far_0",
+    "duration": 2.4,
+    "text": "Hear the sheep. Return away from it."
+  },
+  {
+    "n": "phase_far_1",
+    "duration": 3.04,
+    "text": "Follow the sheep’s deflected landing sound."
+  },
+  {
+    "n": "phase_far_2",
+    "duration": 2,
+    "text": "Place a controlled return beyond the sheep."
+  },
+  {
+    "n": "b_end",
+    "duration": 0.13
+  },
+  {
+    "n": "b_end_dialogue",
+    "duration": 7.36,
+    "text": "We're out! I can smell chips! We did it! I'd hug you, but I've no arms. Yet."
+  }
+]
