@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,subprocess,concurrent.futures,collections
 root=Path(__file__).resolve().parent.parent/'site';rights=root/'rights';reg=json.load(open(rights/'release-asset-register.json'))
-state=json.loads(subprocess.check_output(['node','-e',"const vm=require('vm'),fs=require('fs'),x={};vm.createContext(x);vm.runInContext(fs.readFileSync('data.js','utf8'),x); console.log(JSON.stringify({index:x.PB.index,lines:x.PB.lines}));"],cwd=root));idx=state['index'];lines=state['lines'];assert len(reg)==920 and len(lines)==685
+state=json.loads(subprocess.check_output(['node','-e',"const vm=require('vm'),fs=require('fs'),x={};vm.createContext(x);vm.runInContext(fs.readFileSync('data.js','utf8'),x); console.log(JSON.stringify({index:x.PB.index,lines:x.PB.lines}));"],cwd=root));idx=state['index'];lines=state['lines'];more=len(idx.get('reader',{}));assert len(reg)==920+more and len(lines)==685+more
 counts=collections.Counter();decode=[];seen=set()
 for p,entries in idx.items():
  data=(root/'audio'/f'{p}.mp3').read_bytes();off=0
@@ -19,4 +19,4 @@ def d(pair):
  n,b=pair;pr=subprocess.run(['ffmpeg','-v','error','-i','pipe:0','-f','null','-'],input=b,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE);return n if pr.returncode else None
 with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex: failures=[n for n in ex.map(d,decode) if n]
 assert not failures,failures
-res={'assets':len(reg),'dialogue':len(lines),'packs':len(idx),'classifications':dict(counts),'unindexedBytes':0,'replacementCount':24,'newDialogue':81,'instructionAndReviewExcerpts':9,'restoredDialogue':1,'allDecoded':True,'fontAndHRTFAndDecoderHashes':True,'priorBeepFixed':True,'noUnresolvedAssetsInReleaseRegister':True};(rights/'release-validation.json').write_text(json.dumps(res,indent=2));print(json.dumps(res,indent=2))
+res={'assets':len(reg),'dialogue':len(lines),'packs':len(idx),'classifications':dict(counts),'unindexedBytes':0,'replacementCount':24,'newDialogue':81+more,'instructionAndReviewExcerpts':9,'restoredDialogue':1,'allDecoded':True,'fontAndHRTFAndDecoderHashes':True,'priorBeepFixed':True,'noUnresolvedAssetsInReleaseRegister':True};(rights/'release-validation.json').write_text(json.dumps(res,indent=2));print(json.dumps(res,indent=2))

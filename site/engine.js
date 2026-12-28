@@ -627,6 +627,7 @@ async function announcePause(id='q_paus'){
   });
 }
 PB.announcePause=announcePause;
+PB.voiceClip=get;   // a decoded line, even while the game is held still
 PB.stopPrompt=stopPrompt;
 
 function wavBlob(n){return bufferWav(buf.get(n));}

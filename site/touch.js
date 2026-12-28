@@ -25,6 +25,8 @@ const SAY={
   talk:'Flick left to insult them. Flick right to boast. Tap when you are ready.',
   duo:'Put the phone flat between you, with one short end pointing at each player. Each of you has the half nearest to you. Hold the left or right of it to slide.'
 };
+/* The announcer who reads the menus has recorded all of these, in voices/readerlines.py.
+   A changed sentence is spoken by the device until it is recorded. */
 const UP={Special:'Flick up to use your special.',Back:'Flick up to go back.','Who is left?':'Flick up to hear who is left.'};
 const upwards=()=>enabled('U')&&screen==='court'?UP[name('U')]||'Flick up for '+name('U').toLowerCase()+'.':'';
 function kind(){
@@ -121,6 +123,22 @@ const CONTROLS={
     // Two fingers only pause when one player used both.
     together:(a,b)=>(a.sy<middle())===(b.y<middle())}
 };
+
+// ------------------------------------------------------------------ the voice while you play
+// From Play until the title page, the menu announcer reads the controls and the pause page.
+// Any other line of the game can be read back whole, by whoever first said it.
+const loudness=()=>{const m=PB.getMix();return Math.min(1,.8*(m.master??1)*(m.speech??1));};
+EF.voices={
+  on:()=>!game.hidden&&loudness()>0,
+  lines(){
+    const packed=new Set(Object.values(PB.index).flatMap(p=>Object.keys(p)));
+    return Object.entries(PB.lines).filter(([id])=>packed.has(PB.cuts?.[id]?.from||id))
+      .map(([id,[who,text]])=>[id,text,who==='men'||/^sc\d\d$/.test(id)])
+      .sort((a,b)=>b[0].startsWith('rd_')-a[0].startsWith('rd_')||b[2]-a[2]);
+  },
+  load:id=>PB.voiceClip(id),level:loudness,
+  ctx:()=>PB.ctx,out:()=>PB.end,frozen:()=>PB.isFrozen()
+};
 let ticked=0;
 function centre(){
   // A soft low knock under your feet as you cross the middle of the court.
@@ -190,14 +208,42 @@ AP.assist=b=>{
 };
 
 // ------------------------------------------------------------------ title, online page and pause as spoken menus
-const details=el=>[...el.querySelectorAll('details')];
+function pausedTitle(){
+  const plain='Paused. '+$('pausedScore').textContent.replace(/·/g,',').replace(/–/g,'to')+'.';
+  if(!EF.voices.on())return plain;
+  const [who]=$('pausedScore').textContent.split('·'),name=who.trim()+'.';
+  const ids=[AP.scoreLine()].flat().filter(Boolean);
+  return ['Paused.',EF.recorded(name)?name:'',...ids.map(id=>PB.lines[id][1])].filter(Boolean).join(' ');
+}
 EF.pages({
   root:()=>game.hidden&&!home.hidden?(online.hidden?home:online):AP.paused&&!$('menu').hidden?$('menu'):null,
   title:r=>r===home?'Pitch Black. Audio Pong 2.':
     r===online?'Play a friend online. '+$('osay').textContent:
-    r.id==='menu'?'Paused. '+$('pausedScore').textContent.replace(/·/g,',').replace(/–/g,'to')+'.'+($('stall').hidden?'':' '+$('stall').textContent):
+    r.id==='menu'?pausedTitle()+($('stall').hidden?'':' '+$('stall').textContent):
     (r.querySelector('h2')?.textContent||'')+'. '+[...r.querySelectorAll('p')].map(p=>p.textContent).join(' '),
-  skip:(el,depth)=>depth?[]:el===home?[...online.querySelectorAll('button,input,select')]:[],
+  // Small print has no recording. It can be read from the title page.
+  skip:(el,depth)=>$('menu').contains(el)?[...el.querySelectorAll('p')]:depth?[]:el===home?[...online.querySelectorAll('button,input,select')]:[],
+  // What each stop on the pause page is called there.
+  spoken(el){
+    if(el.matches('details'))return 'Sound and accessibility settings';
+    const n=this.name(el);if(!n)return '';
+    if(el.matches('input[type=checkbox]'))return n+', '+(el.checked?'on':'off');
+    if(el.matches('select'))return n+', '+(this.option(el)||el.selectedOptions[0]?.textContent);
+    return el.matches('input[type=range]')?n+', '+EF.outOfTen(el):n;
+  },
+  name(el){
+    const d=el.dataset,has=k=>k in d;
+    return ({master:'Master volume',speech:'Voices',music:'Music',environment:'Crowd and surroundings',effects:'Game sounds',echo:'Echo'})[d.mix]
+      ||({spoken:'Speak menus and explain new controls',buttons:'On-screen buttons instead of gestures'})[d.eyes]
+      ||(has('streamer')?'Streamer mode. Light on the screen, for people watching.':has('assist')?'Aim assistance':has('profile')?'Headphone sound':has('timing')?'Headphone delay':
+        has('captions')?'Captions':has('cueText')?'Show the ball sounds as text':has('vibrate')?'Vibrate for hits and points':has('keepScreen')?'Keep the screen awake':'');
+  },
+  option(el){
+    const v=el.value;
+    if('timing' in el.dataset)return ({auto:'Automatic',0:'Off',60:'Sixty milliseconds',120:'One hundred and twenty milliseconds',180:'One hundred and eighty milliseconds',240:'Two hundred and forty milliseconds'})[v];
+    if('profile' in el.dataset)return ['The browser’s own','Measured, one','Measured, two'][el.selectedIndex];
+    return ({guide:'Normal',full:'Extra',off:'None'})[v];
+  },
   close(r){
     if(r.id==='menu'){AP.resume();return true;}
     if(r===online&&$('oroom').hidden){$('oback').click();return true;}
@@ -210,26 +256,29 @@ EF.pages({
   scroller:()=>AP.paused?$('menu'):document.scrollingElement,
   keys:()=>game.hidden
 });
+const NOTHING='Nothing to do here but listen. Tap to skip a line.';
 $('how').onclick=()=>{
-  const t=words()||'Nothing to do here but listen. Tap to skip a line.';
+  const t=words()||NOTHING;
   $('howSaid').textContent=t.replace(shared,'');EF.say(t);
 };
 
 // With touch, the paused page speaks for itself. The recorded line names keys.
-AP.speaksPause=()=>EF.touched&&EF.spoken&&gestures()&&!EF.voiceOver;
+AP.speaksPause=()=>EF.touched&&EF.spoken&&gestures()&&(!EF.voiceOver||EF.direct);
+// VoiceOver hands over for the whole game, unless this player wants its buttons.
+const handover=()=>EF.playing(!game.hidden&&!EF.buttons&&(EF.spoken||!AP.paused));
 let state='';
 function follow(){
   const now=!game.hidden?(AP.paused?'paused':'play'):online.hidden?'home':'online';
   if(now===state)return;
   const before=state;state=now;
-  EF.playing(now==='play');
+  handover();
   if(now==='play'){
     EF.page.leave();EF.hush();
     if(before==='paused')setTimeout(()=>teach(),80);
     return;
   }
   lesson=null;EF.dropFingers();unlatch();
-  if(!before||!EF.touched||!EF.spoken||EF.voiceOver)return;
+  if(!before||!EF.touched||!EF.spoken||EF.voiceOver&&!EF.direct)return;
   if(now==='paused'&&AP.pausedFor==='review'){
     // The score or the rule is being read. Take over once it has finished.
     EF.page.open(false);
@@ -248,7 +297,7 @@ for(const el of [game,home,online,$('menu')])see.observe(el,{attributes:true,att
 for(const b of document.querySelectorAll('[data-eyes]')){
   const k=b.dataset.eyes;b.checked=EF[k];
   b.onchange=()=>{
-    EF.set(k,b.checked);if(k==='buttons'&&!b.checked)assisted=false;
+    EF.set(k,b.checked);handover();if(k==='buttons'&&!b.checked)assisted=false;
     for(const o of document.querySelectorAll('[data-eyes='+k+']'))o.checked=b.checked;
     refresh();
   };
@@ -265,5 +314,6 @@ EF.onVoiceOver=on=>{if(!on&&EF.inApp&&!greeted&&state==='home'){greeted=true;EF.
 addEventListener('pointerup',()=>{greeted=true;},{once:true});
 addEventListener('pagehide',()=>EF.hush());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)EF.hush();});
-AP.touch={screen:()=>screen,taught,lesson:()=>lesson,words};
+AP.touch={screen:()=>screen,taught,lesson:()=>lesson,words,
+  fixed:[...Object.values(SAY),...Object.values(UP),SAY.talk+' In the match: '+SAY.court+' '+UP.Special,'Flick down for the score. Tap with two fingers to pause.',NOTHING,'This is the top.']};
 }

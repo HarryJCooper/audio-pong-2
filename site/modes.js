@@ -2217,7 +2217,7 @@ PB.onStall=async()=>{
     if (!document.hidden && !AP.paused && scene===life && !quitting && PB.now()===at) pause('interrupted');
   } finally { recovering=false; }
 };
-Object.assign(AP, { go, pause, resume, quit, press, release, repeat, tellScore, duoPress, modes: { match, tour, school, quick, practice, advancedSchool, calibrate, duoCalibration, endless, wall, vent, house, duo, shop, ending, mainMenu, cabinet, settings } });
+Object.assign(AP, { go, pause, resume, quit, press, release, repeat, tellScore, scoreLine, duoPress, modes: { match, tour, school, quick, practice, advancedSchool, calibrate, duoCalibration, endless, wall, vent, house, duo, shop, ending, mainMenu, cabinet, settings } });
 Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, talking: { get: () => talking } });
 
 { // the page
