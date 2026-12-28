@@ -103,5 +103,6 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Harry: "The ball should be part of the simulation." The ball, its bounces and hits, feet, voices and a friend's microphone are now sources in the engine our other games use (version 2.7), so each new version of it can improve this game too. The arenas keep their odd features.
 - A ball that is only true to life was hard to place, because echo comes back from every side. So inside the engine the far ear gets less of it, it grows a little more as it comes, and it keeps about a third of its own echo. Hits and bounces keep all of theirs.
 - You now walk from wall to wall as you cross the court, and the echo of the nearer wall comes sooner.
-- The Farmer's barn has wind in its boards and your mother's bedroom a clock by the bed, because a check found those two places the easiest to confuse.
+- The Farmer's barn has wind in its boards, because a check found it the easiest to confuse with your mother's bedroom, and the bedroom has a stronger echo of its own.
+- Each arena's background comes from places in the room, such as the kettle on the counter and the fire in the throne room, and stays put while you walk. Crowds are behind you, except at your mother's, where they are at the door.
 - The sound of 2.9.0 is still there underneath. It takes over by itself if the engine can't run, and `?oldsound` in the address asks for it.

@@ -39,7 +39,7 @@ const [,,url='http://127.0.0.1:8787/',out='spaces',...only]=process.argv;
       }
       ears.end?.();
       await PB.until(()=>PB.now()>t+.05);
-      place('a_'+id,1);t=PB.now()+.5;mark('background',4);await PB.until(()=>PB.now()>t);place(null);await PB.wait(1);
+      place('a_'+id,1);t=PB.now()+3.7;mark('background',4);await PB.until(()=>PB.now()>t);place(null);await PB.wait(1);
     }
     await new Promise(r=>setTimeout(r,1500));
     return log.map(r=>({...r,at:+(r.at-capAt).toFixed(4)}));

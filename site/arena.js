@@ -10,7 +10,8 @@
      LEAN   how much quieter a sound to one side gets in the other ear, in dB, on top of what the head itself does
      PASS   how much a moving sound's pitch bends
      CLEAR  how much of its own echo the ball keeps. Echo comes from every side, so with all of it the ball is hard to place.
-            Hits and bounces keep all of theirs, and those say where you are
+            Hits and bounces keep all of theirs, and those say where you are. A small bright place can ask for less
+   Backgrounds and crowds sit in the room too: BED and CROWD are how loud, and spaces.js says where.
    The odd things a place does (cups, springs, circling echoes) are worked out in spaces.js and put into the engine's room.
 
    To take a newer engine: node take.cjs GAME/site/pb3d VERSION, in the engine's own repository, then
@@ -19,7 +20,7 @@
 'use strict';
 {
 const PB = globalThis.PB || (globalThis.PB = {});
-const LOUD = .62, LEAN = 17, PASS = 2, CLEAR = .36, EAR = 1.6, APART = 400;
+const LOUD = .62, LEAN = 20, PASS = 2, CLEAR = .36, EAR = 1.6, APART = 400, BED = .75, CROWD = 1.2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* What the engine calls the surfaces in spaces.js. The numbers are the share soaked up at 250 Hz, 1 kHz and 4 kHz. */
 const MADE = {
@@ -35,18 +36,13 @@ function rooms() {
   [...ids, PLAIN].forEach((id, i) => {
     const s = PB.spaces.all[id] || { size: [6, 3, 8], you: 3, side: 'plaster', roof: 'plaster', floor: 'carpet', secs: [0, 0, 0, .45] }, [w, h, d] = s.size, z = i * APART;
     all[id] = { x: [-w / 2, w / 2], z: [z + s.you - d, z + s.you], high: h, wall: made(s.side), floor: made(s.floor), roof: made(s.roof), longest: 5, home: z,
-      ...(s.dead ? { dead: true } : {}), ...(s.side === 'open' ? { open: true } : { secs: ask(PB.spaces.all[id] ? PB.spaces.seconds(s)[3] : s.secs[3]) }) };
+      ...(s.dead ? { dead: true } : {}), ...(s.side === 'open' ? { open: true } : { secs: ask(PB.spaces.all[id] ? PB.spaces.seconds({ ...s, ...s.engine })[3] : s.secs[3]) }) };
   });
   return all;
 }
 
-/* Things that are always there, made here rather than recorded: a clock by the bed, and wind in the gaps between boards. */
+/* Things that are always there, made here rather than recorded: wind in the gaps between boards. */
 const make = {
-  clock(ctx) {
-    const sr = ctx.sampleRate, b = ctx.createBuffer(1, sr, sr), d = b.getChannelData(0);
-    for (const [at, notes] of [[0, [[2350, 1], [4100, .5], [880, .5]]], [.5, [[1900, .8], [3300, .4], [760, .5]]]]) for (const [hz, g] of notes) for (let i = 0, o = Math.round(at * sr); i < .05 * sr; i++) d[o + i] += g * .5 * Math.sin(2 * Math.PI * hz * i / sr) * Math.exp(-i / (.0045 * sr)) * Math.min(1, i / 20);
-    return b;
-  },
   wind(ctx, hz) {
     const b = PBWorld.wire(ctx, hz, 8.3, 14), d = b.getChannelData(0), n = d.length;
     for (let i = 0; i < n; i++) { const t = 2 * Math.PI * i / n; d[i] *= .45 + .3 * Math.sin(t + hz) + .25 * Math.sin(3 * t); }
@@ -58,7 +54,7 @@ class Arena extends PBWorld.World {
   constructor(ctx, { outs, out }) {
     super(ctx, { out, push: 1 });
     this.outs = outs; this.gates = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
-    this.home = 0; this.walk = 0; this.loading = true;
+    this.home = 0; this.walk = 0; this.seats = new Set(); this.loading = true;
     this.load({ rooms: rooms() });
     this.loading = false;
     this.listener(0, 0, 0);
@@ -75,6 +71,28 @@ class Arena extends PBWorld.World {
       n.connect(v); v.gain.value = g * loud; n.start();
       return { stop: f => { const t = this.ctx.currentTime; v.gain.setTargetAtTime(0, t, f / 3); n.stop(t + f * 1.6); n.onended = () => at.end(); }, g: q => v.gain.setTargetAtTime(q * loud, this.ctx.currentTime, .1) };
     });
+  }
+  /* a recording of the place, or a crowd in it, coming from somewhere in the room rather than from all round your head.
+     A background is played from two spots, the second one some seconds behind, so that they are two different things. */
+  seat(sound, crowd) {
+    const c = this.ctx, spots = crowd ? 1 : 2, one = { parts: [], on: true };
+    for (let i = 0; i < spots; i++) {
+      const v = c.createGain(), late = i ? c.createDelay(4) : null; v.gain.value = 0;
+      if (late) { late.delayTime.value = 3.1; sound.connect(late); late.connect(v); } else sound.connect(v);
+      one.parts.push({ v, late, at: this.add(v, 'fitting', { x: i ? 1 : -1, y: 0, z: 0, ref: 1, wet: 0, echo: 0, width: crowd ? .9 : .35 }) });
+    }
+    one.move = (snap) => { if (!one.on) return; one.parts.forEach((p, i) => {
+      const all = PB.spaces.all[this.spot] || {}, set = all.engine || {}, [w, , d] = all.size || [6, 3, 8], back = all.you || 3;
+      const [x, y, z] = crowd ? set.crowd || [0, .6, back * .6] : (set.bed || [[-w * .4, 0, -Math.min(6, (d - back) * .4)], [w * .4, 0, back * .5]])[i] || [0, 0, 0];
+      this.put(p.at, { x: x - (this.ear.x || 0), y, z, ref: 1 });
+      const len = Math.max(.45, Math.hypot(p.at.x, p.at.z - this.ear.z, y)), g = (crowd ? CROWD : set.bed?.length === 1 ? i ? 0 : BED * 1.4 : BED) * len;
+      if (snap) p.v.gain.value = g; else p.v.gain.setTargetAtTime(g, c.currentTime, .05);
+    }); };
+    one.stop = f => {
+      if (!one.on) return; one.on = false; this.seats.delete(one); const t = c.currentTime;
+      for (const p of one.parts) { p.v.gain.setTargetAtTime(0, t, f / 3); setTimeout(() => { p.late?.disconnect(); p.at.end(); }, f * 1600 + 60); }
+    };
+    one.g = () => {}; this.seats.add(one); one.move(true); return one;
   }
   // Rooms are only worked out when somebody is about to go in.
   room(r) {
@@ -100,7 +118,7 @@ class Arena extends PBWorld.World {
   }
   prepare(id) { const kind = this.kind; this.kind = null; const r = this.space.byId[id]; this.room(r); this.kind = kind; return r; }
   /* go into a place. What is playing comes along, and the last place's echo fades as this one's begins */
-  enter(id) { const r = this.prepare(id); this.home = r.home; this.box = null; this.stand(); return r; }
+  enter(id) { const r = this.prepare(id); this.home = r.home; this.box = null; this.stand(); this.clear = PB.spaces.all[id]?.engine?.clear ?? CLEAR; this.spot = id; for (const q of this.seats) q.move(); return r; }
   /* the player walks from wall to wall as they cross the court. x from -1 to 1 */
   stand(x = this.walk) {
     this.walk = x;
@@ -125,7 +143,7 @@ class Arena extends PBWorld.World {
     const was = this.kind, leaned = this.leaning;
     this.kind = kind;
     try {
-      const first = { ref: o.ref, wet: o.wet, echo: o.echo, travel: o.travel || 0, plain: o.speech, g: 1,
+      const first = { ref: o.ref, wet: o.wet, echo: o.echo, travel: o.travel || 0, plain: o.speech, g: 1, width: o.width || 0,
         ...(o.speech ? { facing: Math.atan2(-o.x, o.z || -.001) } : {}) };   // people talk to you, so the wall behind you gets most of it
       this.put(first, o); this.leaning = first.lean;
       const s = this.play(sound, first), update = s.update;

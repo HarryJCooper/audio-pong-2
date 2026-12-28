@@ -17,11 +17,11 @@ Position and rules only. `x` runs from -1 to 1 across the court; `y` is 1 at the
 
 ## The shared acoustic engine (`arena.js` and `pb3d/`)
 
-Everything with a place on the court is a source in the Purple Jam Audio Machine, the engine our other games use: the ball, its bounces and hits, feet, voices, a friend's microphone online, and the guide. The engine works out how loud and dull each one is, plays it through a measured head, sends first echoes back from the real walls, and rings the room. Music, menus and the voice inside your head stay outside it. An arena's recorded background plays round you and sets off the room.
+Everything with a place on the court is a source in the Purple Jam Audio Machine, the engine our other games use: the ball, its bounces and hits, feet, voices, a friend's microphone online, and the guide. The engine works out how loud and dull each one is, plays it through a measured head, sends first echoes back from the real walls, and rings the room. Music, menus and the voice inside your head stay outside it. An arena's recorded background comes from two places in the room and its crowd from another, and both set off the room too.
 
 - Each arena is a room in one world, 400 metres from the next. Going to another arena is standing in another room, so nothing playing is cut off.
 - You walk from wall to wall as you cross the court, so the wall you run towards comes closer in the echo.
-- `spaces.js` gives each room its size, materials and length. The engine makes its echo, and `PB.spaces.build` adds the place's oddity to that. `engine: {…}` on a place changes something for the engine alone: `up` is louder echo in dB, and `sounds` are things that are always there, such as the clock in the bedroom.
+- `spaces.js` gives each room its size, materials and length. The engine makes its echo, and `PB.spaces.build` adds the place's oddity to that. `engine: {…}` on a place changes something for the engine alone: `up` is louder echo in dB, `clear` how much of its echo the ball keeps, `bed` and `crowd` where the background and the people are, and `sounds` things that are always there, such as the wind in the barn.
 - What is pushed past real life so the ball is easy to follow is at the top of `arena.js`: `LOUD`, `LEAN`, `PASS` and `CLEAR`. Change those rather than taking the ball out of the engine.
 - Each kind of sound leaves the engine by its own way out, so the volume settings and the ducking work as before. pb3d keeps only four of those apart.
 - If the engine can't start, stops, or the phone can't keep up, the older sound described in the next section takes over by itself, in the middle of a rally if need be. `?oldsound` in the address asks for it, which is how to compare the two.

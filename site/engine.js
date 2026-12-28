@@ -261,7 +261,7 @@ function dropWorld(error){
   console.warn('Acoustic engine:',error);PB.arenaFailed=String(error?.message||error);
   const w=world;world=null;
   bedSend.disconnect();bedSend.connect(rooms.environment.far);
-  for(const s of srcs)if(s.at3d)s.stop(.02);
+  for(const s of srcs)if(s.at3d)s.stop(.02);else if(s.fittings){s.fittings=null;s.around();}
   for(const one of liveOnes)one.again();
   try{w.end();}catch{}
   const id=placed.id;placed.id=null;if(id!==null)goTo(id);
@@ -348,7 +348,7 @@ function stepInto(id,name,{swell=0,door=0,talk=0,wet=1}={}){
 }
 function setSpace(id){
   const s=PB.spaces.all[id];
-  if(world&&stepInto(id,id,s))return;
+  if(world&&stepInto(id,id,{...s,...s.engine}))return;
   moveTo(id,prepare(id),{hangs:Math.min(6,PB.spaces.seconds(s)[3]),swell:s.swell,door:s.door,talk:s.talk});
 }
 // Somebody opens the door, and shuts it again.
@@ -772,7 +772,12 @@ class Src {
     this.bus=busFor(n,this);const target=routes[this.bus], positioned=this.mode==='world'||this.mode==='bed';
     const to=positioned&&warped[this.bus]?warped[this.bus]:target;
     if (this.mode === 'self') { signal.connect(v); v.connect(target); }
-    else if (this.mode === 'bed') { s.connect(v); v.connect(this.bus!=='environment'?to:n.startsWith('c_')?doorway:scenery); if(world&&n.startsWith('a_'))try{this.fittings=world.fittings(n.slice(2),this.g);}catch(e){dropWorld(e);} }
+    else if (this.mode === 'bed') {
+      s.connect(v);const crowd=n.startsWith('c_'),bed=n.startsWith('a_');
+      this.around=()=>v.connect(this.bus!=='environment'?to:crowd?doorway:scenery);
+      if(world&&this.bus==='environment'&&(crowd||bed))try{this.fittings=[...(bed?world.fittings(n.slice(2),this.g):[]),world.seat(v,crowd)];}catch(e){this.fittings=null;dropWorld(e);}
+      if(!this.fittings)this.around();
+    }
     else if (this.mode === 'music') { s.connect(v); v.connect(music); }
     else if (this.mode === 'ear') { signal.connect(v); const m = ctx.createChannelMerger(2); v.channelCount = 1; v.channelCountMode = 'explicit'; v.connect(m, 0, this.pan < 0 ? 0 : 1); m.connect(target); this.earMerger=m; this.earSide = this.pan < 0 ? -1 : 1; this.pan = null; }
     else if(world&&this.join(signal,v)){}
