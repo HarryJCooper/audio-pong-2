@@ -124,8 +124,9 @@ EF.surface=(root,{handler,both,button,blip=()=>{}})=>{
     const f={...p,pid:e.pointerId,sx:p.x,sy:p.y,ox:p.x,oy:p.y,t:e.timeStamp,h,keys:new Set(),source:'finger:'+e.pointerId+':'+ ++serial,target:e.target};
     fingers.set(e.pointerId,f);
     try{root.setPointerCapture(e.pointerId);}catch{}
+    // Two thumbs playing two sides can land close together. Two fingers meant as one land closer.
     const first=others[0];
-    if(others.length===1&&(!h.together||h.together(first,p))&&f.t-first.t<170&&!first.steered&&Math.hypot(first.x-first.sx,first.y-first.sy)<MOVE){
+    if(others.length===1&&(!h.together||h.together(first,p))&&f.t-first.t<(h.zones?80:170)&&!first.steered&&Math.hypot(first.x-first.sx,first.y-first.sy)<MOVE){
       letGo(first);first.duo=f.duo=true;
       duo={a:first,b:f,t:first.t,timer:setTimeout(()=>{
         const still=q=>Math.hypot(q.x-q.sx,q.y-q.sy)<MOVE;
