@@ -257,6 +257,7 @@ function mode(m,labels) {
   $('kU').classList.remove('hot');
   if(m!=='menu'&&m!=='shop')$('menuPosition').textContent='';
   $('mid').scrollTop=0;
+  AP.onMode?.();
 }
 function canUsePower(c){
   return !!c&&c.fury>=100&&!(c.localRules&&(c.nan||c.trom));

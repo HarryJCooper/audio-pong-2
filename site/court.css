@@ -591,3 +591,29 @@ body.guest #fm { display:none; }
 #cueText[data-cue=Right]::after { content:" →"; }
 #cueText[data-cue=Swing] { color:var(--ink); }
 @media(max-height:520px){#cueText { font-size:17px; }}
+
+/* Playing by touch. The whole screen is the control, so what is drawn is a reminder, not a target. */
+#touchSay { display:none; }
+#howSaid { color:var(--dim); }
+#howSaid:empty { display:none; }
+.touch-options .cap-switch { display:flex;gap:10px;margin:10px 0; }
+.touch-options button { min-height:48px;padding:10px 18px;border:1px solid var(--line);border-radius:12px;background:#3f101b;color:var(--ink); }
+.ef-at { outline:4px solid var(--wood) !important;outline-offset:2px; }
+@media(pointer:coarse) {
+  #game { touch-action:none; }
+  .ef-on #home,.ef-on #menu,.ef-on dialog,.ef-on #home * { touch-action:none !important; }
+  #game[data-touch=court] { grid-template-rows:auto minmax(0,.5fr) minmax(0,1fr); }
+  #game[data-touch=court] #pad { grid-template-columns:1fr 1fr !important;grid-template-rows:auto 1fr !important;grid-template-areas:"U U" "L R" !important; }
+  #game[data-touch=court] #kU { min-height:34px;border-style:dashed; }
+  #game[data-touch=court] #kU:not(:disabled) span::before { content:"Flick up: "; }
+  #game[data-touch=court] #kA { display:none; }
+  #game:is([data-touch=menu],[data-touch=talk]) #pad { opacity:0;grid-area:3/1; }
+  #game:is([data-touch=menu],[data-touch=talk]) #touchSay { display:block;grid-area:3/1;align-self:center;justify-self:center;max-width:24em;margin:0;padding:0 22px;text-align:center;color:var(--dim);font-size:19px;line-height:1.5; }
+  /* Two players: each has everything on their side of the scoreboard. */
+  #game[data-touch=duo] { grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr); }
+  #game[data-touch=duo] #duo { display:contents; }
+  #game[data-touch=duo] #duo div { width:var(--wide);margin-inline:auto;padding:10px; }
+  #game[data-touch=duo] #duo div:first-child { grid-row:2; }
+  #game[data-touch=duo] #board { grid-row:3; }
+  #game[data-touch=duo] #duo div:last-child { grid-row:4; }
+}

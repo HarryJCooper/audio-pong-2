@@ -65,7 +65,7 @@ async function menu(items,o={}){
 }
 async function mainMenu() {
   await calm(); await warm(FX('menu').concat(V_OF('m_').filter(k=>k!=='m_drill'&&(k!=='m_online'||AP.hasOnline)),V_OF('s_'),'u_menu'), true);
-  if (!save.seen) { save.seen=1;store();mode('skip');await say('m_how',{gap:0}); }
+  if (!save.seen) { save.seen=1;store();mode('skip');if(!AP.teachesMenus?.())await say('m_how',{gap:0}); }
   let at = 0;
   for (;;) {
     await calm(); const p = save.prog;
@@ -2000,6 +2000,7 @@ async function pauseRead(id,button){
     if(promptReads.get(button)===ticket){
       promptReads.delete(button);
       button.removeAttribute('aria-busy');
+      AP.onReviewed?.();
     }
   }
 }
@@ -2103,6 +2104,7 @@ function pause(reason='manual') {
   if (AP.paused || $('game').hidden || !PB.ctx) return;
   pauseFocus=document.activeElement===$('pause')?$('game'):document.activeElement;
   AP.paused=true;
+  AP.pausedFor=reason;
   PB.freezeGame();
   $('unmute').pause();
   AP.onPause?.(true);
@@ -2110,7 +2112,7 @@ function pause(reason='manual') {
   $('stall').hidden=reason!=='interrupted';
   $('stall').textContent='Sound stopped. Choose Carry on when audio is available.';
   showPause(true);
-  if (reason==='manual') PB.announcePause();
+  if (reason==='manual'&&!AP.speaksPause?.()) PB.announcePause();
 }
 function cancelAttempt(){
   resuming=0;
@@ -2195,7 +2197,7 @@ PB.onStall=async()=>{
     if (!document.hidden && !AP.paused && scene===life && !quitting && PB.now()===at) pause('interrupted');
   } finally { recovering=false; }
 };
-Object.assign(AP, { go, pause, resume, quit, press, release, duoPress, modes: { match, tour, school, quick, practice, advancedSchool, calibrate, duoCalibration, endless, wall, vent, house, duo, shop, ending, mainMenu, cabinet, settings } });
+Object.assign(AP, { go, pause, resume, quit, press, release, repeat, tellScore, duoPress, modes: { match, tour, school, quick, practice, advancedSchool, calibrate, duoCalibration, endless, wall, vent, house, duo, shop, ending, mainMenu, cabinet, settings } });
 Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, talking: { get: () => talking } });
 
 { // the page
@@ -2229,7 +2231,9 @@ Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, 
     }
   };
   const clear=()=>resetHands();
-  AP.clearInput=()=>actions.clear();
+  AP.clearInput=()=>{actions.clear();AP.unlatch?.();};
+  // touch.js turns fingers anywhere on the screen into the same actions.
+  AP.hand=action;
   function padButton(b,k,player=-1){
     buttons.set(player+'-'+k,b);
     b.addEventListener('pointerdown',e=>{
@@ -2243,7 +2247,7 @@ Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, 
     // VoiceOver, TalkBack, switches and native keyboard activation issue a
     // click with no pointing device. A short step still needs a key release.
     b.addEventListener('click',e=>{
-      if(e.detail!==0||AP.paused)return;
+      if(e.detail!==0||AP.paused||AP.assist?.(b))return;
       const id=Symbol();
       action(id,k,true,player);
       setTimeout(()=>action(id,null,false),k==='L'||k==='R'||typeof k==='number'?195:60);

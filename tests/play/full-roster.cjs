@@ -7,6 +7,7 @@ const url=process.env.URL||'http://127.0.0.1:8787/';
  const p=await b.newPage(),errors=[],warnings=[],results=[];
  p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());if(m.type()==='warning')warnings.push(m.text());});
  try{
+ if(process.env.HANDS==='touch')await p.addInitScript({path:require('node:path').join(__dirname,'../touch-hands.js')});
  await p.goto(url);await p.evaluate(()=>{localStorage.removeItem('pitch-black-audio-pong-2-improved');localStorage.setItem('pitch-black-audio-pong-2',JSON.stringify({seen:1,school:1,bis:33,met:{far:1,don:1,sis:1,off:1,dir:1,mum:1,emp:1}}))});await p.reload();
  const saves=await p.evaluate(()=>({old:JSON.parse(localStorage.getItem('pitch-black-audio-pong-2')),fresh:JSON.parse(localStorage.getItem('pitch-black-audio-pong-2-improved'))}));assert.equal(saves.fresh.assist,'guide');assert.equal(saves.fresh.bis,33);assert.equal(saves.old.assist,undefined);
  await p.click('#begin');await p.waitForFunction(()=>window.AP&&PB.ctx?.state==='running'&&AP.onTap&&document.querySelector('#pad').dataset.m==='menu',{}, {timeout:180000});

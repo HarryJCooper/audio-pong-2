@@ -31,7 +31,15 @@ node tests/app/interruption.cjs http://127.0.0.1:54202/
 
 Without a match server (`npm run solo`), the browser console shows one 404 for `/court/ping`. That is the game finding out that online play is not available.
 
+To play with the touch controls and nothing else, put `HANDS=touch` in front of `full-roster.cjs` or `run.py`. `tests/touch-hands.js` turns the bot's presses into fingers on glass.
+
 ## Results so far
+
+For 2.3.0, in Chrome:
+
+- With touch only: `full-roster.cjs` beat all eleven opponents, and a bot played the Open, Endless, The Wall, the vent, the advanced drills and the ending. The title, settings, pause, spoken menu, shop, quitting and a two-player match were driven with real browser touches at iPhone size, upright and sideways.
+- With keys, a mouse and assistive clicks: sliding, stopping, changing side and pausing. `npm run check`, `modes-browser.cjs` and `modes-advanced.cjs` pass, and two browsers played online.
+- Not tried: a real iPhone, VoiceOver itself, TalkBack, or anyone who is blind. Ask three to five blind players before relying on it.
 
 For 2.2.0, in Chrome:
 

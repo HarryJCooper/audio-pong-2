@@ -42,3 +42,13 @@ The same pass traced every sound to its source and replaced 24 whose source coul
 - Keyboard focus stays on the game itself during play, so it is not lost when the middle button goes.
 
 The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are records of that work. The build scripts among them expect folders from the computer they ran on, and some names in them refer to files that were not kept. `rights/audit-evidence/lines.json` lists the exact words and voice description used for each original line.
+
+**Version 2.3.0, 28 December.** Playable by touch without looking. Before this, about half the phone screen did nothing during play, a thumb could not slide from Left to Right, the title was silent, and a screen reader press could not hold a button.
+
+- **In a match**, hold anywhere on the left half of the screen to slide left, or anywhere on the right half to slide right. A thumb that crosses the middle changes direction at once, and one that stays down keeps working from serve to serve. Flick up for the special, flick down for the score. Two fingers tapped together pause, and again to carry on.
+- **In every menu**, flick left or right to browse, double tap to choose, flick up to go back, flick down to hear it again. Recorded lines that mention the middle button still make sense: it is the double tap.
+- **The title, settings, pause and online pages speak**, from the first touch on the web and from opening in the app. Arrow keys read them too.
+- **Each gesture is explained aloud once**, with the game held still. Pause has "What do I do here?", and the settings can explain everything again, turn the speech off, or go back to on-screen buttons.
+- **Two players**: each has the half of the phone nearest to them. Two fingers pause only if one player used both.
+- **A soft knock** marks the middle of the court as you cross it. It is made in code, not a recording.
+- **VoiceOver and switches**: in play, pressing Left or Right starts the slide and pressing it again stops it. In the iPhone app, touches go straight to the game during play even with VoiceOver on. Safari does not allow that, and the page says so.
