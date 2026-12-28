@@ -198,6 +198,8 @@ function build(id, where, sr, room) {
   });
   if (s.stairs) odd(s.stairs[0], () => {                  // four hundred steps, each a little further off: a chirp
     for (let k = 0, t = s.stairs[1]; k < 110; k++) { t += .00126 + .00086 * k / 90; put(A, t, 1 - k / 130); put(B, t + .0004, .8 * (1 - k / 130)); }
+    // The steps are a long way off, and that much air takes the top away.
+    if (room !== undefined) for (const x of [A, B]) for (let i = 0, y = 0, u = 0, a = 1 - Math.exp(-TAU * 3500 / sr); i < N; i++) { u += a * (x[i] - u); y += a * (u - y); x[i] = y; }
   });
   if (s.whirl) odd(s.whirl[0], () => {                    // sound creeps round the inside of a curve, past one ear and then the other
     const [, radius, keep] = s.whirl, lap = TAU * radius / AIR;
