@@ -1,6 +1,6 @@
 # How it works
 
-The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `no-swing.js`, `hrtf-renderer.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`, `eyes-free.js`, `touch.js`, `streamer.js`, `stage.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
+The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `no-swing.js`, `hrtf-renderer.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`, `eyes-free.js`, `touch.js`, `streamer.js`, `light.js`, `stage.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
 
 ## The court (`court.js`)
 
@@ -29,16 +29,17 @@ Position and rules only. `x` runs from -1 to 1 across the court; `y` is 1 at the
 
 In the browser, under `pitch-black-audio-pong-2-improved`. Past online courts are saved too. `progress.js` downloads it as a file and reads one back, after checking it. Nothing about progress is sent anywhere.
 
-## Streamer mode (`streamer.js`, `stage.js`)
+## Streamer mode (`streamer.js`, `light.js`, `stage.js`)
 
-A picture for people watching a stream. The game is still played by ear, so nothing in it depends on the picture.
+The sound as light, for people watching a stream. The game is still played by ear, so nothing in it depends on the picture.
 
-- It only reads. Each frame `stage.js` looks at the court, `C`, and at the sounds now playing, `PB.srcs`, and draws them. A beep becomes a ring round the ball, a thud becomes a word, and a mouth moves while its voice plays. It also listens to court events through `Ears.on`, after the game has dealt with them.
-- Everything is drawn in code. There are no image files.
-- While it is off, no frame is drawn. If drawing ever fails it stops, and the game carries on.
-- On a slow device the picture gets softer rather than the frames slower, so the sound keeps its time.
+- `streamer.js` is the switch, the canvas and the line about closing your eyes. `light.js` holds a map of the ground that light spreads over, stops at walls and fades from, and paints it through mist with WebGL. Both files are the same in Pitch Black 2.
+- `stage.js` only reads. Each frame it goes through the sounds now playing, `PB.srcs`, asks `LIGHT.hear` how loud and how high each is, and puts light where it belongs on the court. `LIGHT.hear` looks at the samples in the recording at the point it has reached, so nothing is added to the sound's path.
+- The ball keeps a small light between its beeps, so that a rally can be followed. It loses it when it is silent.
+- While it is off, no frame is drawn. If drawing ever fails it stops, and the game carries on. Without WebGL it falls back to plain soft glows.
+- On a slow device the picture gets softer rather than the frames slower.
 - Captions are always shown, and "Close your eyes for the best experience" stays on screen on every page.
 - By touch, the whole screen is still the control. The buttons are hidden from view but keep their places.
 - The canvas is hidden from screen readers. The switch is an ordinary checkbox, so the spoken pages read it out.
 
-To draw a new opponent, add them to `WHO` and their place to `PLACE` and `furniture`. A new trick needs a line in `explain` and its drawing in `court`.
+A new sound lights up by itself. A new opponent can have a colour in `PLACE`, and a new trick needs a line in `explain`.

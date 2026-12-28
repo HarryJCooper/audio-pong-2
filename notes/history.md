@@ -61,9 +61,10 @@ The same pass traced every sound to its source and replaced 24 whose source coul
 
 The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are records of that work. The build scripts among them expect folders from the computer they ran on, and some names in them refer to files that were not kept. `rights/audit-evidence/lines.json` lists the exact words and voice description used for each original line.
 
-**Version 2.5.0, 28 December.** Streamer mode, so that people watching can see what the player is hearing. It is off until you switch it on, on the title page or the pause menu.
+**Version 2.6.0, 28 December.** Streamer mode, so that people watching can see what the player is hearing. It is off until you switch it on, on the title page or the pause menu. A first version of it, 2.5.0, drew the game as a cartoon. It was replaced before it was released.
 
-- The poster on the title page comes to life: all eleven opponents in their own arenas, and every trick, from the sheep to Mother's lies. The insults, the shop, The Wall, the vent, two players, the school and the menus are drawn too.
-- Every beep, hit and baa appears where it is heard, and one line of text says what the current trick does.
+- Nothing is drawn. Every sound puts light where it happens, as strong as it is loud at that instant. The ball is a moving light, both paddles are low glows, the crowd comes in from the sides, and the walls are where the light stops.
+- When the ball goes silent, it goes dark.
+- Every opponent has their own colour of air, and one quiet line of text says what the current trick does.
 - "Close your eyes for the best experience" stays on screen the whole time.
 - Nothing about play, sound or the controls changed.

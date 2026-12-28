@@ -35,12 +35,12 @@ To play with the touch controls and nothing else, put `HANDS=touch` in front of 
 
 ## Results so far
 
-For 2.5.0, in Chrome:
+For 2.6.0, in Chrome:
 
 - `npm run check` passes. No rule or sound changed.
-- `full-roster.cjs` beat all eleven opponents with Streamer mode on, two of them by touch.
-- Drawing a frame took 0.3 ms typically and 5 ms at worst on a desktop. Sounds started when they should with it on or off.
-- Every arena and mode was looked at on a wide screen, and some on a phone-sized one.
+- `full-roster.cjs` beat all eleven opponents with Streamer mode on.
+- Without a graphics chip, the light switches to plain soft glows after a few seconds. The game then runs at 60 frames a second, never more than 4 ms late, with 0.2 ms of drawing a frame.
+- Matches were looked at on a wide screen and on a phone-sized one, upright and sideways.
 - Not tried on a real phone, or in a real stream.
 
 For 2.4.0, in Chrome:

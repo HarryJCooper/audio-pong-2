@@ -618,55 +618,58 @@ body.guest #fm { display:none; }
   #game[data-touch=duo] #duo div:last-child { grid-row:4; }
 }
 
-/* Streamer mode. The picture sits behind everything; the controls keep their places in the page. */
-#stage,#eyesClosed,#stageNote { display:none; }
+/* Streamer mode. The light sits behind everything. Words are few and quiet, and nothing has a box round it. */
+#stage,#light,#eyesClosed,#stageNote { display:none; }
 .streamer-switch { display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700; }
 .streamer-switch small { display:block;font-weight:400;color:var(--dim);font-size:15px;line-height:1.25; }
 .break .streamer-switch { margin:0;flex:none; }
 .streaming #eyesClosed {
-  display:flex;align-items:center;justify-content:center;gap:9px;position:fixed;z-index:30;pointer-events:none;margin:0;
-  left:50%;transform:translateX(-50%);bottom:max(12px,var(--safe-b));width:max-content;max-width:calc(100vw - 20px);
-  padding:7px 16px;border-radius:99px;background:#16060b;color:var(--wood);border:1px solid #f0b35f66;font-weight:700;font-size:16px;line-height:1.2;text-align:center;
+  display:block;position:fixed;z-index:30;pointer-events:none;margin:0;left:0;right:0;bottom:max(14px,var(--safe-b));
+  text-align:center;color:#f3e4d4;opacity:.62;font-size:15px;letter-spacing:.045em;line-height:1.3;text-shadow:0 0 14px #000,0 0 5px #000;
 }
-#eyesClosed svg { width:26px;flex:none; }
-.streaming #home .in { padding-bottom:90px; }
-.streaming body:has(#game:not([hidden])) #eyesClosed { bottom:auto;top:calc(var(--safe-t) + 9px); }
-.streaming #game { grid-template-rows:auto minmax(0,1fr) auto auto !important;background:#12050a; }
-.streaming #stage { display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
-.streaming #game > :not(#stage):not(#menu) { position:relative;z-index:1; }
+.streaming #home .in { padding-bottom:64px; }
+.streaming body:has(#game:not([hidden])) #eyesClosed { bottom:auto;top:calc(var(--safe-t) + 58px); }
+.streaming #game { grid-template-rows:auto minmax(0,1fr) auto auto !important;background:#060406; }
+.streaming :is(#stage,#light) { display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
+.streaming #game > :not(#stage):not(#light):not(#menu) { position:relative;z-index:1; }
 .streaming #top { width:100%;grid-row:1; }
-.streaming #top button { text-shadow:0 1px 4px #000,0 0 10px #000;color:var(--ink); }
-.streaming #game #board { grid-row:2;width:100%;align-content:stretch;grid-template-rows:auto minmax(0,1fr) auto !important;grid-template-areas:"a who b" "text text text" "cue cue cue" !important;padding-block:4px 6px; }
-.streaming #who { color:var(--ink);font:400 clamp(16px,2.4vw,26px)/1.15 var(--title);text-shadow:0 2px 0 #2a0b14,0 0 12px #2a0b14; }
-.streaming :is(#sa,#sb) { font-size:clamp(38px,8vw,84px);text-shadow:0 4px 0 #2a0b14,0 0 14px #2a0b14; }
+.streaming #top button { background:none;border-color:transparent;color:#f3e4d4;opacity:.42;font-size:15px;font-weight:400; }
+.streaming #top button:is(:hover,:focus-visible) { opacity:1; }
+.streaming #game #board { grid-row:2;width:100%;align-content:stretch;grid-template-rows:auto minmax(0,1fr) auto !important;grid-template-areas:"a who b" "text text text" "cue cue cue" !important;padding-block:22px 6px;background:none;border:0; }
+.streaming #who { color:#f3e4d4;opacity:.5;font:400 15px/1.2 inherit;letter-spacing:.1em;text-shadow:0 0 12px #000; }
+.streaming :is(#sa,#sb) { color:#f3e4d4;opacity:.6;font:400 clamp(26px,3.6vw,44px)/1 "Atkinson Hyperlegible",sans-serif;text-shadow:0 0 18px #000; }
 .streaming #mid { align-self:end;overflow:hidden auto; }
-.streaming #menuPosition:not(:empty) { text-shadow:0 0 6px #000,0 0 6px #000; }
-.streaming #cap:not(:empty) { width:fit-content;max-width:min(76ch,100%);padding:7px 16px;border-radius:14px;background:#16060bd9;color:var(--ink);font-size:clamp(17px,2.1vw,25px);line-height:1.28; }
-.streaming #stageNote:not([hidden]) { display:block;grid-row:3;justify-self:center;margin:0;padding:3px 14px 7px;max-width:min(96ch,96%);text-align:center;color:var(--wood);font-size:clamp(15px,1.5vw,19px);line-height:1.25;text-shadow:0 1px 3px #000,0 0 8px #000,0 0 8px #000; }
+.streaming #menuPosition:not(:empty) { opacity:.6;text-shadow:0 0 6px #000,0 0 6px #000; }
+.streaming #cap:not(:empty) { width:fit-content;max-width:min(54ch,94%);padding:4px 10px;background:none;color:#f6ebde;font-size:clamp(17px,1.9vw,23px);font-weight:400;line-height:1.34;text-shadow:0 0 18px #000,0 0 8px #000,0 0 3px #000; }
+.streaming #cap b { color:inherit;font-weight:400;opacity:.62; }
+.streaming #stageNote:not([hidden]) { display:block;grid-row:3;justify-self:center;margin:0;padding:2px 16px 8px;max-width:min(80ch,94%);text-align:center;color:#f3e4d4;opacity:.3;font-size:15px;line-height:1.3;text-shadow:0 0 12px #000,0 0 4px #000;transition:opacity 2.4s; }
+.streaming #stageNote.new { opacity:.68 !important;transition-duration:.6s; }
 .streaming #stageNote[hidden] { display:none; }
-.streaming #game #pad { grid-row:4;width:min(760px,100%);height:58px;grid-template-columns:1fr 1.15fr 1.15fr 1fr !important;grid-template-rows:1fr !important;grid-template-areas:"L U A R" !important;padding:4px 10px 8px;gap:8px; }
+.streaming #game #pad { grid-row:4;width:min(760px,100%);height:44px;grid-template-columns:1fr 1.15fr 1.15fr 1fr !important;grid-template-rows:1fr !important;grid-template-areas:"L U A R" !important;padding:0 10px 8px;gap:4px; }
 .streaming #game #pad[data-m=skip] { grid-template-areas:"A A A A" !important;width:min(260px,100%); }
 .streaming #game #pad[data-m=skip] button { grid-area:A; }
 .streaming #game #pad:not([data-m=skip]):has(#kA:disabled) { grid-template-areas:"L U U R" !important; }
-.streaming #game #pad button { background:#16060bb8;font-size:17px;min-height:0;border-color:#c36a5399;border-radius:12px; }
-.streaming #game #pad button.on { background:#ae301f; }
-.streaming #game #pad #kU.hot { background:var(--wood); }
-.streaming #game #duo { grid-row:4;height:112px;width:min(760px,100%);padding:4px 10px 8px;gap:6px; }
+.streaming #game #pad button { background:none !important;border:0;box-shadow:none;color:#f3e4d4;opacity:.3;font-size:14px;font-weight:400;min-height:0;transition:opacity .5s; }
+.streaming #game #pad button:is(.on,:hover,:focus-visible) { opacity:.95;transition-duration:.08s; }
+.streaming #game #pad #kU.hot { opacity:.8;color:#ffb070; }
+.streaming #meter { opacity:.35; }
+.streaming #game #duo { grid-row:4;height:104px;width:min(760px,100%);padding:4px 10px 8px;gap:6px; }
 .streaming #game #duo div:first-child { transform:none; }
-.streaming #game #duo button { background:#16060bb8;font-size:16px; }
-.streaming #game #duo button.on { background:#ae301f; }
+.streaming #game #duo button { background:none;border:0;opacity:.35;font-size:14px;font-weight:400; }
+.streaming #game #duo button.on { opacity:.95; }
 @media(max-width:760px) {
-  .streaming #eyesClosed { font-size:14px;padding:5px 12px; }
-  .streaming body:has(#game:not([hidden])) #eyesClosed { top:calc(var(--safe-t) + 52px);font-size:14px;padding:5px 12px; }
+  .streaming #eyesClosed { font-size:14px; }
   .streaming #game #board { padding-top:34px; }
 }
-/* By touch the whole screen is the control. Nothing to find, so nothing is drawn over the picture. */
+/* By touch the whole screen is the control. Nothing to find, so nothing is drawn over the light. */
 @media(pointer:coarse) {
-  .streaming #game:not([data-touch=buttons]) #pad { opacity:0;height:44px;grid-row:4; }
+  .streaming #game:not([data-touch=buttons]) #pad { opacity:0;height:32px;grid-row:4; }
   .streaming #game:is([data-touch=menu],[data-touch=talk]) #touchSay { display:none; }
   .streaming #game[data-touch=buttons] #pad { height:104px; }
-  .streaming #game[data-touch=duo] #duo { display:grid;opacity:0;height:44px; }
+  .streaming #game[data-touch=buttons] #pad button { opacity:.6; }
+  .streaming #game[data-touch=duo] #duo { display:grid;opacity:0;height:32px; }
   .streaming #game[data-touch=duo] #duo div { padding:0; }
   .streaming #game[data-touch=duo] #duo div:first-child { grid-row:auto; }
   .streaming #game[data-touch=duo] #duo div:last-child { grid-row:auto; }
 }
+@media(max-height:480px) { .streaming #game #board { padding-top:32px; } }

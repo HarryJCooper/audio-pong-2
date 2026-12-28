@@ -251,7 +251,9 @@ function start() {
   return connectAudio();
 }
 let roomKey;
-function setRoom(secs, wet, dark = 4000, size = .02) {    // early echoes that reach one ear first, then a tail that differs in each ear
+function setRoom(secs, wet, dark = 4000, size = .02) {
+  PB.hangs=secs;                                     // how long this place holds a sound, for Streamer mode
+  // early echoes that reach one ear first, then a tail that differs in each ear
   const sr = ctx.sampleRate;
   const key=[sr,secs,dark,size].join('|');
   if (key===roomKey) {
@@ -666,7 +668,7 @@ class Src {
     if (this.mode === 'self') { signal.connect(v); v.connect(target); }
     else if (this.mode === 'bed') { s.connect(v); v.connect(this.bus==='environment'?scenery:to); }
     else if (this.mode === 'music') { s.connect(v); v.connect(music); }
-    else if (this.mode === 'ear') { signal.connect(v); const m = ctx.createChannelMerger(2); v.channelCount = 1; v.channelCountMode = 'explicit'; v.connect(m, 0, this.pan < 0 ? 0 : 1); m.connect(target); this.earMerger=m; this.pan = null; }
+    else if (this.mode === 'ear') { signal.connect(v); const m = ctx.createChannelMerger(2); v.channelCount = 1; v.channelCountMode = 'explicit'; v.connect(m, 0, this.pan < 0 ? 0 : 1); m.connect(target); this.earMerger=m; this.earSide = this.pan < 0 ? -1 : 1; this.pan = null; }
     else {
       this.lp = ctx.createBiquadFilter(); this.lp.Q.value = .3;
       const measured=typeof PBHRTF!=='undefined'?PBHRTF.create(ctx):null;
