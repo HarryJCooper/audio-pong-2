@@ -21,7 +21,7 @@ Every arena is a described room: its size, what it is made of, where the two of 
 
 - The sum: up to 900 first echoes from the walls, then a ringing whose length in seven bands comes from size and materials. `secs` pushes that length past real life. Each arena also has its own oddity, such as `springs` or `zing`.
 - A sound further away sends more of itself by way of the walls. `wet: 0` keeps a sound out of the place: use it only for things that are not there, such as the guide. Music and the voices inside your head never go in.
-- The direct sound is never touched. As the ball lands the echo falls back by about 7 dB, and voices and crowd fall further.
+- The direct sound is never touched. As the ball lands the echo falls back by about 7 dB, and voices and crowd fall further. While somebody speaks, the arena's background, the crowd's echo and the echo of the last hit all drop under the words (`speechSpace` in `engine.js`).
 - `ring` levels are what a steady hum at that pitch gets. Keep them under about 5, or the rolling ball sets the room booming.
 - `door` puts the crowd and the announcer behind a door. It opens when you win a point. `swell` makes a place ring louder as a rally goes on. Colin's arena turns into the place he learned each trick.
 - The Room echo volume in settings turns it all down, for anyone who finds it hard to hear through.

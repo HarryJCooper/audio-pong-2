@@ -76,3 +76,10 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The ball itself stays dry and in the same place, and the echo falls back as it lands. Settings have a Room echo volume.
 - Play starts sooner. The first serve of the Open comes after about 23 seconds instead of a minute: insults wait for the first point, and the story for the second. Colin's deal and the wall's introduction are split up too.
 - An opponent's voice stays nearer the middle between points.
+
+**Version 2.7.1, 28 December.** The voices are clearer over the arenas, and the arenas are further apart in size.
+
+- In 2.7.0 a tenth of the talk was hard to make out, most often the first line on arrival, because the arena and the crowd started just before it. Now the arena starts, the crowd cheers and settles, and then the opponent speaks. While anybody talks, the background, the crowd's echo and the echo of the last point all drop under the words, and the cathedral, throne room and road answer voices less than they answer the ball.
+- In recorded first meetings with all eleven opponents, stretches of talk that were hard to hear went from 13 of 128 to 7 of 140. Two of those seven are rally sounds that the measurement took for talking.
+- The lengths of the echoes were bunched together. Now they run from nothing in the boardroom, through about half a second in the bedroom and the arcade, just under one in Colin's ball, one in the café, and two in the garage, the barn and the sewer, to four in the throne room and nearly eight in the cathedral. The arcade had rung for two and a half, because of its springs.
+- The Farmer's voice sat well to the left. Every opponent is now within about 1.5 dB of the middle.

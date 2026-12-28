@@ -12,7 +12,7 @@ Start the game first with `npm start`, which serves http://127.0.0.1:8787/. Brow
 | `node tests/rules.js` | The ball lands in the same place at both ends, for every silly rule and two delays |
 | `node tests/spaces.js` | Every place comes out at a safe level, without clicks, and the same each time |
 | `node tests/spaces-record.cjs URL OUT` then `python3 tests/spaces-check.py --dry DRY OUT` | How loud and long each arena's echo is, which arenas are easily confused, and whether the ball still comes from the right side. Record `DRY` with `ECHO=0`, one arena is enough |
-| `node tests/spaces-tour.cjs URL OUT` | A short real rally in every arena, recorded |
+| `node tests/spaces-tour.cjs URL OUT` | A short real rally in every arena, recorded. With `FULL=1`, the whole first meeting with everything they say, and a list of every sound that started, for finding what buries a line |
 | `node tests/sim.js` | How hard each opponent is |
 | `python3 tests/pair.py URL URL 60 [case]` | Two browsers play online. Cases: `drop`, `reload`, `pause`, `quit`, `third` |
 | `python3 tests/extra.py` | Copying a link, practising while waiting, refusing the microphone, microphone between points only |

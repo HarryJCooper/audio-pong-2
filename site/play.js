@@ -132,14 +132,14 @@ function release(k) { if (k in held) held[k] = 0; if (C) C.dir = side(); }
 function ask(keys, max) { taps.length = 0; let got = null; onTap = k => { if (keys.includes(k) && !got) got = k; }; return until(() => got, max).then(k => { onTap = null; return k; }); }
 
 // ---------------------------------------------------------------- voices. Each speaker stands somewhere
-const AT = { coa: [-.9, -.9], cli: [-2.2, 1.6, .8], pam: [2.2, 1.6, .8], nan: [.7, -1.2], ann: [0, -5, 3], col: [.2, -.8, -.3], gar: [0, -4], rad: [1.8, -.6, .4], esc: [0, -2], baz: [0, -4] };
+const AT = { coa: [-.28, -1.15], cli: [-2.2, 1.6, .8], pam: [2.2, 1.6, .8], nan: [.7, -1.2], ann: [0, -5, 3], col: [.2, -.8, -.3], gar: [0, -4], rad: [1.8, -.6, .4], esc: [0, -2], baz: [0, -4] };
 // Relative to the existing close voices. Mum is behind the listener,
 // where the head model naturally loses presence. The announcer is high
 // above the court. The Director and Gerald speak quietly at the far end.
-const voiceGain={mum:1.42,ann:1.17,dir:1.18,meg:1.09};
+const voiceGain={mum:1.42,ann:1.17,dir:1.18,meg:1.09,sis:1.2,off:1.1,don:1.1,emp:1.12};
 const FOE = ['far', 'mau', 'sla', 'don', 'meg', 'sis', 'n1', 'n2', 'dir', 'mum', 'emp'];
 let cur = null, lastAsk = null, talking = 0;
-function where(who) { if (AT[who]) return AT[who]; if (who === 'mum') return [.5, 1.2]; const q = C ? (C.q.x - C.p.x) * (C.live ? 1.6 : .5) : 0; return [who === 'n2' ? q + 1.6 : who === 'n1' ? q - 1.6 : q, -3.2]; }
+function where(who) { if (AT[who]) return AT[who]; if (who === 'mum') return [.5, 1.2]; const q = C ? (C.q.x - C.p.x) * (C.live ? .9 : .15) : 0; return [who === 'n2' ? q + 1.6 : who === 'n1' ? q - 1.6 : q, -3.2]; }
 // Keep the saved caption preference even while a muted voice needs text.
 function captions(){
   const mix=PB.getMix?.();
@@ -1022,10 +1022,10 @@ async function match(i, o = {}) {
   ],true);
   PB.setSpace(id);
   if(id==='cln')for(const k of ['far','sla','sis','don'])PB.prepare(k);
-  place('a_' + id, id==='far' ? .58 : .83);
+  place('a_' + id, {far:.58,mum:1.05,sis:.6}[id]||.83);
   const familiar=o.tournament&&!again&&save.met[id]&&save.best>i;
   PB.places?.arrive(id,{again:again||familiar,quick:o.quick,house:o.house});
-  music('u_' + id, .55); if (!o.mute) PB.getPack((FOES[i + 1] || FOES[0]).id).catch(() => {});
+  music('u_' + id, .4); if (!o.mute) PB.getPack((FOES[i + 1] || FOES[0]).id).catch(() => {});
   if(o.resume||familiar){
     // Name the opponent on returning to a saved court. An immediate retry
     // still goes straight to the rule. A new season keeps the reply game.
@@ -1033,7 +1033,14 @@ async function match(i, o = {}) {
     await say('n_'+id,{gap:.1});
     if(familiar&&id==='cln')await say('cln_turn');
   }else if(!again){
-    fx('jin',{g:.5});fx('c_cheer',{mode:'bed',g:.35});
+    // The place first, then the crowd, and nobody speaks until it has settled.
+    await wait(.5);
+    fx('jin',{g:.4});
+    const crowd=fx('c_cheer',{mode:'bed',g:.22});
+    await wait(.8);
+    crowd.fade(.012,.5);
+    PB.musVol(.15,.5);
+    await wait(.8);
     await say(id+'_in');
     const follow=id==='cln'&&(!o.tournament||colinHits(save)!==211)?'cln_turn':id+'_hi2';
     await say(...[id+'_hi',follow].filter(k=>L[k]));
@@ -1230,7 +1237,7 @@ async function match(i, o = {}) {
     const crowd=fx(me?'c_cheer':'c_aww',{mode:'bed',g:me ? .28 : .23});
     buzz(me?20:90);
     await wait(.45);
-    crowd.fade(.06,.22);
+    crowd.fade(.03,.22);
     if(last.over&&!o.tournament)return;
     mode('skip');
     if(L[score])await say(score,{gap:.12,at:[0,-1.2],g:1.17});
@@ -1400,8 +1407,10 @@ async function match(i, o = {}) {
   mode('skip');
   fx(win?'jwin':'jlose',{g:.55});
   PB.musVol(.2,.22);
-  fx(win?'c_cheer':'c_boo',{mode:'bed',g:.34});
-  await wait(1.1);
+  const crowd=fx(win?'c_cheer':'c_boo',{mode:'bed',g:.34});
+  await wait(.8);
+  crowd.fade(.04,.5);
+  await wait(.4);
   await say(win?'a_win':'a_lose');
   if(!o.quick)await say(id+(win?'_lose':'_win'));
   PB.places?.leave(id);

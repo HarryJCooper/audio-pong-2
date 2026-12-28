@@ -58,8 +58,11 @@ const speaking=new Set();
 function speechSpace(){
   if(!ctx)return;
   const active=speaking.size>0&&mix.speech>0;
-  smoothed(scored.gain,active?.57:1,active?.062:.58);
-  smoothed(scenery.gain,active?.4:1,active?.062:.58);
+  smoothed(scored.gain,active?.42:1,active?.062:.58);
+  smoothed(scenery.gain,active?.24:1,active?.062:.58);
+  // What a cheer or a hit left ringing gives way to the words too.
+  smoothed(hush.crowd.gain,active?.12:1,active?.07:.7);
+  smoothed(hush.court.gain,active?.3:1,active?.09:.5);
 }
 function applyMix(snap=false,prior=0) {
   if(!ctx)return;
@@ -70,13 +73,14 @@ function applyMix(snap=false,prior=0) {
   // The place falls back as the ball lands, so a long echo never covers it.
   if(rooms.court){
     set(rooms.court.wet.gain,placed.level*mix.echo*(1-.55*rallyPriority)*lift());
-    set(rooms.back.wet.gain,placed.level*mix.echo*(1-.8*rallyPriority)*lift());
+    for(const k of ['back','crowd'])set(rooms[k].wet.gain,placed.level*mix.echo*(1-.8*rallyPriority)*lift());
     for(const id of ['speech','environment','effects','cue'])
       for(const end of ['near','far'])set(rooms[id][end].gain,(mix[id]??mix.effects)*(id==='speech'?placed.talk:1));
   }
   speechSpace();
 }
 // What the current place is, and how much louder a long rally has made it ring.
+const hush={};
 const placed={id:null,level:1,talk:1,swell:0,stir:0};
 const lift=()=>Math.pow(10,placed.swell*placed.stir/20);
 function setRallyPriority(v=0){if(!Number.isFinite(v))return rallyPriority;v=Math.max(0,Math.min(1,v));if(v===rallyPriority)return v;const old=rallyPriority;rallyPriority=v;applyMix(false,old);return v;}
@@ -254,13 +258,15 @@ function start() {
   // A crowd can be on the other side of a door.
   doorway=ctx.createBiquadFilter();doorway.frequency.value=20000;doorway.Q.value=.3;doorway.connect(scenery);
   /* The place you are in. Every sound is sent on from where it is: 'near' is your end and 'far' is theirs. spaces.js
-     has worked out what comes back from each. Voices and crowds have a room of their own, 'behind', so that it can
-     fall away as the ball lands. The volume controls act on what goes in, so a muted sound leaves no echo. */
-  rooms.court={wet:g(out,0)};rooms.back={wet:g(master,0)};
-  for(const [zone,to] of [['near','court'],['far','court'],['behind','back']]){
+     has worked out what comes back from each. Voices ring in 'behind' and crowds in 'around', so that
+     both can fall away as the ball lands, and the crowd's under the voices. The volume controls act on what goes in, so a muted sound leaves no echo. */
+  Object.assign(hush,{court:g(out),crowd:g(master)});
+  rooms.court={wet:g(hush.court,0)};rooms.back={wet:g(master,0)};rooms.crowd={wet:g(hush.crowd,0)};
+  for(const [zone,to] of [['near','court'],['far','court'],['behind','back'],['around','crowd']]){
     const cv=rooms[zone]=ctx.createConvolver();cv.normalize=false;cv.connect(rooms[to].wet);
   }
-  for(const id of ['speech','environment'])rooms[id]={near:g(rooms.behind),far:g(rooms.behind)};
+  rooms.speech={near:g(rooms.behind),far:g(rooms.behind)};
+  rooms.environment={near:g(rooms.around),far:g(rooms.around)};
   for(const id of ['effects','cue'])rooms[id]={near:g(rooms.near),far:g(rooms.far)};
   scenery.connect(g(rooms.environment.far,.3));
   applyMix(true);
@@ -288,7 +294,7 @@ function moveTo(id,made,{hangs,swell=0,door=0,talk=0}){
   placed.id=id;PB.hangs=hangs;
   const enter=()=>{
     if(turn!==moving)return;
-    rooms.near.buffer=made.near;rooms.far.buffer=rooms.behind.buffer=made.far;
+    rooms.near.buffer=made.near;rooms.far.buffer=rooms.behind.buffer=rooms.around.buffer=made.far;
     Object.assign(placed,{level:1,swell,stir:0,door,talk:Math.pow(10,talk/20)});
     doorway.frequency.setTargetAtTime(door||20000,ctx.currentTime,.02);
     applyMix();
