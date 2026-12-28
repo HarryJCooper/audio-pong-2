@@ -19,4 +19,15 @@ for (const id of Object.keys(S.all)) for (const end of ['near', 'far']) {
   const [l] = S.build(id, end, 48000); let worst = -99, at = 0; for (let hz = 63; hz < 9000; hz *= 1.26) { const g = gain(l, 48000, hz); if (g > worst) { worst = g; at = hz; } }
   if (process.argv[2] === 'show') console.log(id, end, worst.toFixed(1), 'dB at', at.toFixed(0), 'Hz'); assert(worst < 11, id + ' ' + end + ' booms by ' + worst.toFixed(1) + ' dB at ' + at.toFixed(0) + ' Hz');
 }
+// The top of an echo has to die first. Air alone stops 8 kHz ringing much past 1.7 seconds, however big and hard the place is.
+function top(x, sr, hz = 8000) {
+  const w = 2 * Math.PI * hz / sr, al = Math.sin(w) / 2.8, a0 = 1 + al, y = Float64Array.from(x); let e = 0, n = y.length;
+  for (let k = 0; k < 4; k++) { let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < n; i++) { const v = y[i], z = (al * (v - x2) + 2 * Math.cos(w) * y1 - (1 - al) * y2) / a0; x2 = x1; x1 = v; y2 = y1; y1 = z; y[i] = z; } }
+  const left = new Float64Array(n + 1); for (let i = n - 1; i >= 0; i--) left[i] = left[i + 1] + y[i] ** 2;
+  const at = d => { let i = 0; while (i < n && left[i] > left[0] * 10 ** (-d / 10)) i++; return i / sr; }; return 3 * (at(25) - at(5));
+}
+for (const id of Object.keys(S.all)) for (const end of ['near', 'far']) if (!S.all[id].dead) {
+  const long = top(S.build(id, end, 48000)[0], 48000); if (process.argv[2] === 'show') console.log(id, end, '8 kHz rings', long.toFixed(2), 's');
+  assert(long < 1.9, id + ' ' + end + ' rings for ' + long.toFixed(2) + ' s at 8 kHz, longer than air allows');
+}
 console.log('spaces: ' + Object.keys(S.all).length + ' places, all in range');

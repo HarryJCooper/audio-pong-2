@@ -37,38 +37,38 @@ const SOAK = {
 const SPACES = {
   far: { name: 'a timber barn full of hay, with its big doors open on to a valley',
     size: [11, 6.5, 19], you: 5, gap: 7, side: 'boards', roof: 'boards', floor: 'hay', back: 'hay', front: 'open', full: 45,
-    near: -6, far: -4, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]] },
+    near: -8.5, far: -7.5, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]] },
   mau: { name: 'a tiny tiled café where every shelf is stacked with cups',
-    size: [5, 2.5, 7.5], you: 2, gap: 4, side: 'tile', roof: 'plaster', floor: 'tile', back: 'tile', front: 'tile', full: 12, secs: [.5, .55, .65, .75, .8, .75, .55],
-    near: -2.5, far: -2, talk: -3, cups: 5 },
+    size: [5, 2.5, 7.5], you: 2, gap: 4, side: 'tile', roof: 'plaster', floor: 'tile', back: 'tile', front: 'tile', full: 12, secs: [.5, .7, .9, 1.05, 1, .8, .5],
+    near: -5, far: -3, talk: -4, cups: -5 },
   sla: { name: 'a low arcade of pinball machines, with their springs twanging',
     size: [10, 2.6, 16], you: 5, gap: 6, side: 'machines', roof: 'plaster', floor: 'carpet', back: 'machines', front: 'machines', full: 60, secs: [.32, .3, .26, .22, .18, .15, .12],
     near: -9, far: -8, springs: 4, talk: -2 },
   don: { name: 'a corrugated steel garage that rattles between its walls',
-    size: [6.2, 4, 12], you: 3.5, gap: 6, side: 'steel', roof: 'steel', floor: 'concrete', back: 'steel', front: 'steel', full: 14, secs: [1.4, 1.6, 1.8, 1.9, 1.8, 1.5, 1],
-    near: -1, far: 0, talk: -4, flutter: [6, 6.2, .945], ring: [[331, 1.2, -1], [517, 1, -2], [874, .8, -3]] },
+    size: [6.2, 4, 12], you: 3.5, gap: 6, side: 'steel', roof: 'steel', floor: 'concrete', back: 'steel', front: 'steel', full: 14, secs: [1.4, 1.7, 2, 2, 1.7, 1.2, .7],
+    near: -3.5, far: -1, talk: -4, flutter: [0, 6.2, .7], ring: [[331, 1.2, -1], [517, 1, -2], [874, .8, -3]] },
   meg: { name: 'a brick sewer pipe that goes on for ever',
-    size: [3, 3, 120], you: 40, gap: 7, side: 'brick', roof: 'brick', floor: 'concrete', back: 'open', front: 'open', full: 3, secs: [4.4, 4.2, 3.6, 3, 2.3, 1.4, .8],
-    near: -8, far: -6, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]] },
+    size: [3, 3, 120], you: 40, gap: 7, side: 'brick', roof: 'brick', floor: 'concrete', back: 'open', front: 'open', full: 3, secs: [4.2, 3.9, 3.4, 2.9, 2.2, 1.3, .7],
+    near: -10.5, far: -7.5, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]] },
   sis: { name: 'a stone cathedral with a lantern tower',
-    size: [24, 26, 62], you: 16, gap: 8, side: 'stone', roof: 'stone', floor: 'stone', back: 'stone', front: 'stone', full: 30, secs: [10, 9.5, 8.5, 7, 4.8, 2.6, 1.3],
-    near: -4, far: -3, talk: -10, late: .03, swell: 5 },
+    size: [24, 26, 62], you: 16, gap: 8, side: 'stone', roof: 'stone', floor: 'stone', back: 'stone', front: 'stone', full: 30, secs: [10, 9.5, 8.6, 7.2, 4.6, 2.3, 1],
+    near: -8, far: -8, talk: -10, late: .03, swell: 5 },
   off: { name: 'a wet road between two blast walls, with nothing overhead',
     size: [30, 40, 90], you: 40, gap: 8, side: 'open', roof: 'open', floor: 'concrete', back: 'open', front: 'open', full: 0, secs: [.25, .25, .25, .2, .2, .15, .1],
-    near: -5, far: -3, talk: -8, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]] },
+    near: -8, far: -8, talk: -10, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]] },
   dir: { name: 'a boardroom so padded that nothing comes back at all',
     size: [9, 3, 14], you: 4, gap: 6, side: 'wedges', roof: 'wedges', floor: 'wedges', back: 'wedges', front: 'wedges', full: 60, dead: 1, near: 0, far: 0 },
   mum: { name: 'a little bedroom, with everybody else on the other side of the door',
     size: [2.7, 2.3, 3.6], you: 1.1, gap: 2, side: 'plaster', roof: 'plaster', floor: 'carpet', back: 'bedding', front: 'boards', full: 6, secs: [.5, .5, .42, .3, .18, .12, .08],
     near: -9, far: -9, talk: -5, ring: [[127, .5, 0], [191, .45, 2], [254, .4, 2], [318, .3, 1]], door: 420 },
   emp: { name: 'a marble throne room, so long that everything you do comes back and bows',
-    size: [34, 22, 76], you: 10, gap: 9, side: 'marble', roof: 'marble', floor: 'marble', back: 'marble', front: 'marble', full: 260, secs: [3.8, 4.4, 4.9, 5.4, 5.6, 4.8, 2.8],
-    near: -1, far: -1, talk: -12, slaps: [3, [.38, 0, 0, 12000], [.76, -4, 0, 9000], [1.14, -8, 0, 7000], [1.52, -12, 0, 5000]], stairs: [-1, .2] },
+    size: [34, 22, 76], you: 10, gap: 9, side: 'marble', roof: 'marble', floor: 'marble', back: 'marble', front: 'marble', full: 260, secs: [4.6, 5, 5.2, 5, 3.8, 2.3, 1.1],
+    near: -5, far: -2.5, talk: -12, slaps: [3, [.38, 0, 0, 5500], [.76, -5, 0, 2500], [1.14, -10, 0, 1400], [1.52, -15, 0, 900]], stairs: [-1, .2] },
   cln: { name: 'the inside of a giant rubber ball',
-    size: [9, 9, 9], you: 2.5, gap: 5, side: 'rubber', roof: 'rubber', floor: 'rubber', back: 'rubber', front: 'rubber', full: 0, secs: [1.1, 1, .7, .45, .3, .2, .12],
-    near: -4, far: -3, talk: -7, whirl: [8, 9, .7], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]] },
+    size: [9, 9, 9], you: 2.5, gap: 5, side: 'rubber', roof: 'rubber', floor: 'rubber', back: 'rubber', front: 'rubber', full: 0, secs: [1.3, 1.2, .95, .65, .42, .26, .13],
+    near: -9, far: -6, talk: -7, whirl: [1, 9, .6], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]] },
   wal: { name: 'a bare concrete squash court',
-    size: [6.4, 5.8, 9.8], you: 3, gap: 5, side: 'concrete', roof: 'concrete', floor: 'boards', back: 'concrete', front: 'concrete', full: 40, near: -4, far: -3, flutter: [0, 9.8, .7] },
+    size: [6.4, 5.8, 9.8], you: 3, gap: 5, side: 'concrete', roof: 'concrete', floor: 'boards', back: 'concrete', front: 'concrete', full: 40, secs: [1.2, 1.2, 1.2, 1.15, 1, .8, .5], near: -4, far: -3, flutter: [-5, 9.8, .65] },
   end: { name: 'an underpass, with the traffic going over',
     size: [5, 3.2, 40], you: 14, gap: 7, side: 'concrete', roof: 'concrete', floor: 'concrete', back: 'open', front: 'open', full: 12, secs: [5, 4.8, 4.2, 3.2, 2.2, 1.3, .7],
     near: -4, far: -2, ring: [[54, 3, 0], [107, 2.4, 0]] },
@@ -76,7 +76,7 @@ const SPACES = {
     size: [.9, .7, 30], you: 9, gap: 6, side: 'steel', roof: 'steel', floor: 'steel', back: 'open', front: 'open', full: .6, secs: [1.6, 1.6, 1.4, 1.2, 1, .8, .5],
     near: -5, far: -3, zing: [-2, 21, .8], ring: [[190, .8, 2], [245, .7, 1], [381, .5, 0]] },
   sch: { name: 'a school gym',
-    size: [9, 4.5, 14], you: 4, gap: 7, side: 'plaster', roof: 'plaster', floor: 'boards', back: 'boards', front: 'boards', full: 45, near: -9, far: -7 }
+    size: [9, 4.5, 14], you: 4, gap: 7, side: 'plaster', roof: 'plaster', floor: 'boards', back: 'boards', front: 'boards', full: 45, secs: [.8, .95, 1.05, 1.05, .95, .75, .45], near: -9, far: -7 }
 };
 const dB = v => Math.pow(10, v / 20);
 const seconds = s => {                                   // how long each band takes to die away by 60 dB
@@ -95,11 +95,10 @@ function ears(x, y, z) {
   const late = .0875 / AIR * (a + Math.sin(a)), behind = z > 0 ? z / r : 0;
   return { late, side, behind };
 }
-// Two gentle filters in a row keep one band of a signal.
+// Four gentle filters in a row keep one band of a signal. With fewer, the long middle leaks into the highs and rings there too.
 function band(x, from, to, hz, sr) {
   const w = TAU * Math.min(hz, sr * .45) / sr, al = Math.sin(w) / (2 * .95), a0 = 1 + al, b0 = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0;
-  let x1 = 0, x2 = 0, y1 = 0, y2 = 0, z1 = 0, z2 = 0;
-  for (let i = from; i < to; i++) {
+  for (let twice = 0; twice < 2; twice++) for (let i = from, x1 = 0, x2 = 0, y1 = 0, y2 = 0, z1 = 0, z2 = 0; i < to; i++) {
     const v = x[i], y = b0 * (v - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = v;
     const z = b0 * (y - y2) - a1 * z1 - a2 * z2; y2 = y1; y1 = y; z2 = z1; z1 = z; x[i] = z;
   }
@@ -155,8 +154,8 @@ function build(id, where, sr) {
   const odd = (amount, make) => { A = new Float32Array(N); B = new Float32Array(N); make(); clean(A); clean(B); level(A, B, dB(amount)); for (let i = 0; i < N; i++) { L[i] += A[i]; R[i] += B[i]; } };
   // A dulled click, from one side, smeared by a rough wall.
   const slap = (at, g, pan, hz, rough = 90) => {
-    const n = Math.ceil(.03 * sr), a = Math.exp(-TAU * hz / sr), gl = g * dB(-9 * Math.max(0, pan)), gr = g * dB(-9 * Math.max(0, -pan)), i0 = Math.round(at * sr), lag = Math.round(.0007 * pan * sr); let y = 0;
-    for (let i = 0; i < n; i++) { y = y * a + (1 - a) * (i ? (rnd() * 2 - 1) * .32 * Math.exp(-i * rough * 1.4 / sr) : 1); const p = i0 + i; if (p + 60 < N) { A[p + Math.max(0, lag)] += y * gl; B[p + Math.max(0, -lag)] += y * gr; } }
+    const n = Math.ceil(.03 * sr), a = Math.exp(-TAU * hz / sr), gl = g * dB(-9 * Math.max(0, pan)), gr = g * dB(-9 * Math.max(0, -pan)), i0 = Math.round(at * sr), lag = Math.round(.0007 * pan * sr); let y = 0, u = 0;
+    for (let i = 0; i < n; i++) { u = u * a + (1 - a) * (i ? (rnd() * 2 - 1) * .32 * Math.exp(-i * rough * 1.4 / sr) : 1); y = y * a + (1 - a) * u; const p = i0 + i; if (p + 60 < N) { A[p + Math.max(0, lag)] += y * gl; B[p + Math.max(0, -lag)] += y * gr; } }
   };
   const tone = (hz, secs, g, at = .002, pan = 0) => {
     const i0 = Math.round(at * sr), k = 6.91 / (secs * sr), wv = TAU * hz / sr, p = rnd() * TAU, n = Math.min(N - i0, Math.ceil(secs * 1.1 * sr));
@@ -176,25 +175,26 @@ function build(id, where, sr) {
       }
     }
   });
-  if (s.zing) odd(s.zing[0], () => {                      // a pipe carries the top first: a falling whistle comes back
+  if (s.zing) odd(s.zing[0], () => {                      // a pipe carries the top first: a falling whistle comes back, duller the further it has been
     const [, run, wide] = s.zing, fc = 200 / wide;
+    const dies = f => { const o = Math.max(0, Math.min(6, Math.log2(f / 125))), i = Math.min(5, Math.floor(o)); return T[i] + (T[i + 1] - T[i]) * (o - i); };
     for (let k = 1; k <= 3; k++) {
       const t0 = 2 * run * k / AIR; let ph = 0;
       for (let i = Math.ceil(t0 * sr) + 1; i < N; i++) {
         const t = i / sr, u = (t - t0) / (t0 * .9), f = fc / Math.sqrt(1 - (t0 / t) ** 2); if (f > 6000) continue; if (u > 1) break;
-        ph += TAU * f / sr; const v = Math.sin(ph) * dB(-5 * (k - 1)) * Math.sqrt(f * (t0 / t) ** 2 / (t * (1 - (t0 / t) ** 2))) * f ** -.4 * (1 - u) ** .5; A[i] += v * (k % 2 ? 1 : .55); B[i] += v * (k % 2 ? .55 : 1);
+        ph += TAU * f / sr; const v = Math.sin(ph) * dB(-5 * (k - 1) - 60 * t / dies(f)) * Math.sqrt(f * (t0 / t) ** 2 / (t * (1 - (t0 / t) ** 2))) * f ** -.4 * (1 - u) ** .5; A[i] += v * (k % 2 ? 1 : .55); B[i] += v * (k % 2 ? .55 : 1);
       }
     }
   });
   if (s.cups !== undefined) odd(s.cups, () => {           // the crockery joins in
-    for (let i = 0; i < 26; i++) { const at = i < 9 ? .004 + rnd() * .02 : .04 + rnd() * rnd() * .45; tone(1900 + rnd() * rnd() * 5200, .12 + rnd() * .36, dB(i < 9 ? -2 : -4 - at * 14), at, rnd() * 2 - 1); }
+    for (let i = 0; i < 26; i++) { const at = i < 9 ? .004 + rnd() * .02 : .04 + rnd() * rnd() * .45, hz = 1500 * 3.2 ** rnd(); tone(hz, (.12 + rnd() * .36) * Math.min(1, 2200 / hz), dB((i < 9 ? -2 : -4 - at * 14) - 5 * Math.log2(hz / 1500)), at, rnd() * 2 - 1); }
   });
   if (s.stairs) odd(s.stairs[0], () => {                  // four hundred steps, each a little further off: a chirp
     for (let k = 0, t = s.stairs[1]; k < 110; k++) { t += .00126 + .00086 * k / 90; put(A, t, 1 - k / 130); put(B, t + .0004, .8 * (1 - k / 130)); }
   });
   if (s.whirl) odd(s.whirl[0], () => {                    // sound creeps round the inside of a curve, past one ear and then the other
     const [, radius, keep] = s.whirl, lap = TAU * radius / AIR;
-    for (let k = 1, g = 1; k * lap / 4 < longest && g > .01; k++, g *= keep) slap(k * lap / 4, g, [0, 1, 0, -1][k % 4], 2600 - Math.min(1900, k * 60), 250);
+    for (let k = 1, g = 1; k * lap / 4 < longest && g > .01; k++, g *= keep) slap(k * lap / 4, g, [0, 1, 0, -1][k % 4], 2400 * .82 ** (k - 1), 90);
   });
   if (!s.dead) level(L, R, out);
   // The notes a place hums. Their level is what a steady rumble at that pitch would get, or they would swallow the ball.

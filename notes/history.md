@@ -89,3 +89,9 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - From Play onwards, the match announcer reads the touch controls, the choices and the pause page. The phone's voice only says what has no recording. All 51 lines are recorded and even in loudness. A transcriber checked them, and nobody has listened to them yet.
 - In the iPhone app, VoiceOver hands every touch to the game from Play onwards, so it doesn't talk over a match.
 - The game never waits in silence. If a voice doesn't start within about two seconds, play goes on.
+
+**Next version, not released yet.** The echoes die away like real rooms.
+
+- Harry heard too much high in the heavy echoes of another of our games, and a sound check found the same here. The throne room rang for nearly four seconds at 8 kHz, and air alone stops that at about 1.7. Every arena's highs now die first, as in 37 recordings of real rooms. The cathedral still rings for eight seconds in the middle, the throne room for four.
+- The garage's brrr between its walls was strong enough on a single hit to sound like a fault, so it is far gentler. So is the circling in Colin's rubber ball. The café's cups are duller, and the sewer's whistle loses its top on the way.
+- `tests/spaces.js` now fails if any arena rings at 8 kHz for longer than air allows.
