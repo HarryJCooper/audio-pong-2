@@ -178,7 +178,7 @@
       await until(()=>next||!loading);
       if(next)return next;
       if(error)throw error;
-      PB.setRoom(...ROOM[id]);
+      PB.setSpace(id);
       place('a_'+id,id==='far'?.44:.64);
       PB.places.arrive(id,{again:true});
       if(announce)await lines('On air',['n_'+id]);

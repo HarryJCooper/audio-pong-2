@@ -271,7 +271,7 @@ async function duel(link) {
   const s = link.s, A = FOES.find(f => f.id === s.arena) || FOES[2], id = A.id, my = link.me.mouth, their = s.them?.mouth || 'far', S = NET.SPEEDS[s.speed] || NET.SPEEDS[1], rule = s.rule;
   mode('skip'); $('cap').textContent = 'Loading ' + A.at; const packs = [...new Set([id, my, their])]; await Promise.all(packs.map(p => PB.getPack(p)));
   await warm([...FX('rally',id),...specialAudio(rule==='goose'?'goose':link.me.special), ...V_OF('on_'), ...V_OF('sc'), 'a_win', 'a_lose', 'k_fury', 'k_streak', 'n_' + id, ...(rule ? ['h_' + rule] : []), 'a_' + id, 'u_' + id, 'b_' + id, ...heckles(my).all.filter(k => k.startsWith(my)), ...heckles(their).all.filter(k => k.startsWith(their)), ...seq('o', 12)], true);
-  PB.setRoom(...ROOM[id]); place('a_' + id, 1); music('u_' + id, .4); let last = null, ears;
+  PB.setSpace(id); place('a_' + id, 1); music('u_' + id, .4); let last = null, ears;
   const c = link.c = new NetCourt({ link, T: S.T, w: S.w, spd: 1.7, smashWin: S.smashWin, to: NET.TO, f: rule && !['goose', 'col'].includes(rule) ? { [rule]: 1 } : {}, assist: save.assist, say: (e, d) => { if (ears) ears.on(e, d); if (e === 'point') last = d; } });
   c.score = [...s.score]; c.label = link.them === 'Your friend' ? 'You and your friend' : 'You and ' + link.them; if (rule === 'goose') { c.fury = 100; c.furyRate = 5; } C = c;
   ears = new Ears(c, { skin: id, steps: 'step', roll: 'roll', ow: rule === 'col' ? 5 : 1 });

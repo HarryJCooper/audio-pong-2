@@ -5,7 +5,7 @@
  const groups=[...document.querySelectorAll('.sound-settings')];
  const labels={
    master:'Master volume',speech:'Speech & commentary',music:'Music',
-   environment:'Environment & crowd',effects:'Game effects'
+   environment:'Environment & crowd',effects:'Game effects',echo:'Room echo'
  };
  const titles={native:'Browser HRTF',D1:'Measured Neumann KU100',D2:'Measured KEMAR'};
  const PROFILE_KEY='audio-pong-2-improved.profile';
@@ -181,7 +181,7 @@
    reset.type='button';
    reset.dataset.resetMix='';
    reset.textContent='Reset volumes';
-   reset.onclick=()=>PB.setMix({master:1,speech:1,music:1,environment:1,effects:1});
+   reset.onclick=()=>PB.setMix({master:1,speech:1,music:1,environment:1,effects:1,echo:1});
    frag.append(reset);
    g.append(frag);
  }

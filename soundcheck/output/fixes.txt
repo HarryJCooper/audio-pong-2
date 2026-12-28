@@ -1,0 +1,9 @@
+tour, 5 minutes, 11 places
+Places recognised with nobody speaking: 69% (guessing gets 14%). Talk: 43% of the time. Voices lean -0.3 dB (right is +), 3% far left, 0% far right.
+Sizes heard: {}. Speech buried: 3 of 37 stretches.
+
+[Where am I?] The Final Final: With nobody speaking, this was recognised only 33% of the time, and most often taken for The Barn. Give it a background or an echo that nowhere else has.
+[Pace] The Sewer: One minute is 74% talk, from 1:51.
+[How big is it?] The Final Final: You can't hear how big this place is: nothing sudden is left ringing in the clear. Let one step, drip or knock stand alone, or turn the background down.
+[Can you hear the words?] The Barn: 1 stretch of speech is buried or very faint: 0:04.
+[Can you hear the words?] The Throne Room: 1 stretch of speech is buried or very faint: 3:52.

@@ -11,7 +11,7 @@
  const powers=['goose','nan','tues','trom'];
  const counters=['wins','bis','smash','wit','gates',...powers];
  const encounters=[...ids,'advancedIntro','comeback','endlessIntro','firstLoss',
-   'fury','ins','openIntro','shop','ventIntro','wallAim','wallIntro'];
+   'fury','ins','openIntro','shop','ventIntro','wallAim','wallIntro','wallNotes','colin'];
  const numbers=['prog','best','bis','end','wall','diff','old','school','intro','seen'];
  const optional=['rematch','openStage','colinDeal'];
  const tables={

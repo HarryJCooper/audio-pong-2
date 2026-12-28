@@ -10,6 +10,9 @@ Start the game first with `npm start`, which serves http://127.0.0.1:8787/. Brow
 | `node tests/play/court-prediction.cjs` | 4,000 serves: does the guide point at the right place? Plus stages and counters |
 | `python3 rights/check_release.py` | All 920 sounds decode, match their checksum, and have a known source |
 | `node tests/rules.js` | The ball lands in the same place at both ends, for every silly rule and two delays |
+| `node tests/spaces.js` | Every place comes out at a safe level, without clicks, and the same each time |
+| `node tests/spaces-record.cjs URL OUT` then `python3 tests/spaces-check.py --dry DRY OUT` | How loud and long each arena's echo is, which arenas are easily confused, and whether the ball still comes from the right side. Record `DRY` with `ECHO=0`, one arena is enough |
+| `node tests/spaces-tour.cjs URL OUT` | A short real rally in every arena, recorded |
 | `node tests/sim.js` | How hard each opponent is |
 | `python3 tests/pair.py URL URL 60 [case]` | Two browsers play online. Cases: `drop`, `reload`, `pause`, `quit`, `third` |
 | `python3 tests/extra.py` | Copying a link, practising while waiting, refusing the microphone, microphone between points only |
@@ -34,6 +37,14 @@ Without a match server (`npm run solo`), the browser console shows one 404 for `
 To play with the touch controls and nothing else, put `HANDS=touch` in front of `full-roster.cjs` or `run.py`. `tests/touch-hands.js` turns the bot's presses into fingers on glass.
 
 ## Results so far
+
+For 2.7.0, in Chrome:
+
+- `npm run check` passes, and now covers the places too. `full-roster.cjs` beat all eleven opponents, the last three with Streamer mode on.
+- Endless, The Wall, the vent, the advanced drills, the first match of the Open and part of an online match were played by bots with no page errors.
+- The same ball was sent down five lanes in every arena. Left and right came out within about 3 dB of a dry room everywhere, and the ball stood above the echo of the balls before it.
+- Echo by itself now separates every pair of arenas but one, the garage and the rubber ball, by at least two steps an ear can tell. Before, most of the drier ones were the same.
+- Not judged by ear yet, and not tried on a phone. Voices have more echo under them than before, which is the thing to listen for.
 
 For 2.6.0, in Chrome:
 

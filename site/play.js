@@ -139,7 +139,7 @@ const AT = { coa: [-.9, -.9], cli: [-2.2, 1.6, .8], pam: [2.2, 1.6, .8], nan: [.
 const voiceGain={mum:1.42,ann:1.17,dir:1.18,meg:1.09};
 const FOE = ['far', 'mau', 'sla', 'don', 'meg', 'sis', 'n1', 'n2', 'dir', 'mum', 'emp'];
 let cur = null, lastAsk = null, talking = 0;
-function where(who) { if (AT[who]) return AT[who]; if (who === 'mum') return [.5, 1.2]; const q = C ? (C.q.x - C.p.x) * 1.6 : 0; return [who === 'n2' ? q + 1.6 : who === 'n1' ? q - 1.6 : q, -3.2]; }
+function where(who) { if (AT[who]) return AT[who]; if (who === 'mum') return [.5, 1.2]; const q = C ? (C.q.x - C.p.x) * (C.live ? 1.6 : .5) : 0; return [who === 'n2' ? q + 1.6 : who === 'n1' ? q - 1.6 : q, -3.2]; }
 // Keep the saved caption preference even while a muted voice needs text.
 function captions(){
   const mix=PB.getMix?.();
@@ -163,7 +163,9 @@ function bark(id, o = {}) {
   if(!o.small)caption(id,o.words);
   const position=inHead&&!o.at ? {mode:'self',g:.95}
     : {mode:'voice',x:p[0],z:p[1],y:p[2]||0,g:(o.g||1.25)*(voiceGain[who]||1),ref:4,wet:.3};
-  const s=play(id,{...position,bus:'speech',rate:o.rate||1,slice:o.slice,startAt:o.startAt});
+  // The announcer stays with the crowd when there is a door in the way.
+  const muffled=who==='ann'&&PB.spaces.all[PB.where()]?.door?{cut:1500,g:position.g*1.35}:{};
+  const s=play(id,{...position,...muffled,bus:'speech',rate:o.rate||1,slice:o.slice,startAt:o.startAt});
   s.id = id; PB.places?.trigger(id,s); return s.dur || 0;
 }
 /* say lines one after another. The middle button skips one */
@@ -353,7 +355,7 @@ class Ears {
      So the angle is stretched. A paddle's width out is already well to the side, and two is right beside your ear. */
   spot(x, y) { return courtPosition(x-this.c.p.x,y); }
   far(x, r = 4.2) { const a = clamp((x - this.c.p.x) * .75, -1.35, 1.35); return { x: Math.sin(a) * r, z: -Math.cos(a) * r }; }
-  loopAt(k, n, p, g, urgent=false) { let s = this.rolls.get(k); if (!s || s.dead) { if (!PB.has(n)) return; s = play(n, { loop: true, g, ...(urgent?{cue:true}:{}), ...p }); this.rolls.set(k, s); } s.x = p.x; s.z = p.z; s.bal = p.bal; s.g = g; return s; }
+  loopAt(k, n, p, g, urgent=false) { let s = this.rolls.get(k); if (!s || s.dead) { if (!PB.has(n)) return; s = play(n, { loop: true, wet: .04, g, ...(urgent?{cue:true}:{}), ...p }); this.rolls.set(k, s); } s.x = p.x; s.z = p.z; s.bal = p.bal; s.g = g; return s; }
   drop(k) { const s = this.rolls.get(k); if (s) { s.stop(.06); this.rolls.delete(k); } }
   // A projection is a separate auditory marker. The real ball's beep and roll
   // never pan to the projection, so the listener can still track bounce/curve.
@@ -696,7 +698,7 @@ class Ears {
         const nearCue=c.swings&&this.spark&&c.assist!=='off'&&aligned&&Math.abs(first.info.time-this.lead-swing)<.065;
         const secondary=b.bonus&&inb&&this.focusBall!==b;
         const level=b.fake?.40:secondary?.32:inb?.72+.3*Math.min(1,o):.4;
-        const ping=fx(b.fake ? 'b_fake' : 'b_' + this.skin, { ...p, rate: r, g: level*(nearCue?.65:1), wet: .10,cue:!b.fake,...(b.fake?{bus:'effects'}:{}) });
+        const ping=fx(b.fake ? 'b_fake' : 'b_' + this.skin, { ...p, rate: r, g: level*(nearCue?.65:1), wet: .04,cue:!b.fake,...(b.fake?{bus:'effects'}:{}) });
         if(AP.cueText&&c.assist==='off'){
           const timbre=b.fake?'Hollow':r>1.48?'High beep':r<.88?'Low beep':'Beep';
           this.pulse(ping,timbre+' · '+(Math.abs(p.o)<.1?'centre':p.o<0?'left':'right'));
@@ -849,6 +851,7 @@ class Ears {
       fx('coin',{...this.far(c.q.x),g:.78,rate:1.085,at:now()+.065,wet:.08});
     }
     if (e === 'gear') fx(d.up ? 'gearup' : 'geardn', { ...this.spot(d.b.x, .5), g: .9 });
+    if(e==='hit'||e==='back')PB.stir(c.rally/14);
     if(e==='hush'||e==='freeze')this.quiet();
     if (e === 'hush') { fx('bell', { x: 0, z: -4, y: 3, g: .9, wet: .65, cue:true }); }
     if (e === 'decoy') fx('suits', { x: 0, z: -4, g: .5,cue:true });
@@ -858,7 +861,7 @@ class Ears {
     if (e === 'crate') { fx('crate', { x: 0, z: -2, g: .8 }); const v = { wide: 'a_wide', slow: 'a_slow', goose: 'a_gs', two: 'a_two', bis: 'a_bis', egg: 'a_egg' }[d]; bark(v,{validFor:.55}); if(d==='goose')this.releaseGoose(); if (d === 'bis') { if (!c.rehearsal) earn(3); fx('crunch', { g: .5 }); } if (d === 'egg') { fx('chick', { x: 0, z: -2, g: .8 }); if (!c.rehearsal) earn(1); } }
     if (e === 'special') { if (!c.rehearsal) count(d); if (d === 'goose') { bark('a_gs',{validFor:.55}); this.releaseGoose(); if (!c.rehearsal && save.n.goose >= 10) trophy('goose'); } if (d === 'nan') bark('a_nan',{validFor:.55}); if (d === 'tues') { bark('a_tu',{validFor:.55}); fx('slowdn', { g: .5 }); PB.slow(true); } if (d === 'trom') { bark('a_tb',{validFor:.55}); fx('wah', { g: .6 }); } buzz(60); }
     if (e === 'ends' && d === 'tues') { PB.slow(false); fx('slowup', { g: .4 }); }
-    if (e === 'point') { this.silenceGoose();this.reactions=this.reactions.filter(q=>!/^sc\d\d$/.test(q.id));priority(0);if(this.fairnessSpeech&&!this.fairnessSpeech.dead)this.fairnessSpeech.stop(.04);this.fairnessSpeech=null;if(this.speech&&!this.speech.dead)this.speech.stop(.04);this.speech=null; PB.slow(false); fx(d.who ? 'down' : 'up', { g: .5 }); if (!c.rehearsal && d.rally >= 20) trophy('rally'); }
+    if (e === 'point') { PB.stir(0);if(!d.who)PB.door();this.silenceGoose();this.reactions=this.reactions.filter(q=>!/^sc\d\d$/.test(q.id));priority(0);if(this.fairnessSpeech&&!this.fairnessSpeech.dead)this.fairnessSpeech.stop(.04);this.fairnessSpeech=null;if(this.speech&&!this.speech.dead)this.speech.stop(.04);this.speech=null; PB.slow(false); fx(d.who ? 'down' : 'up', { g: .5 }); if (!c.rehearsal && d.rally >= 20) trophy('rally'); }
   }
   end() {
     AP.showPulse?.('');
@@ -911,7 +914,6 @@ function specialAudio(eq){
   return eq==='nan'?[...powerLines,'su_sv','room_fabric']:powerLines;
 }
 const numbers=Object.keys(PB.index.scores).filter(k=>k.startsWith('n'));
-const ROOM = { far: [.9, .25, 3000], mau: [.5, .3, 5000], sla: [.7, .3, 5000], don: [1, .35, 5500], meg: [2.6, .45, 2600], sis: [4.2, .5, 3500], off: [.35, .15, 5000], dir: [.6, .3, 7000], mum: [.35, .25, 3500], emp: [3, .45, 4000], cln: [2, .35, 5000], wal: [.6, .3, 4000], end: [1.6, .35, 4500], sch: [.5, .2, 5000] };
 // Colin was in every game. The four opponents he borrows from are the
 // same in every Open, but which one he'll start with depends on the player.
 // With a deal he gives you the opener you handled best. Otherwise he starts
@@ -1018,7 +1020,8 @@ async function match(i, o = {}) {
     ...lines,...yelps,...scores,...(to===5?seq('n0',6,0):[]),
     'k_fury','k_streak','a_win','a_lose'
   ],true);
-  PB.setRoom(...ROOM[id]);
+  PB.setSpace(id);
+  if(id==='cln')for(const k of ['far','sla','sis','don'])PB.prepare(k);
   place('a_' + id, id==='far' ? .58 : .83);
   const familiar=o.tournament&&!again&&save.met[id]&&save.best>i;
   PB.places?.arrive(id,{again:again||familiar,quick:o.quick,house:o.house});
@@ -1036,51 +1039,7 @@ async function match(i, o = {}) {
     await say(...[id+'_hi',follow].filter(k=>L[k]));
     if(id==='cln')await say('cln_q1','cln_q2','cln_q3');
   }
-  // Keep the insult and both replies together. The mechanics lesson comes
-  // immediately before the serve, after the opponent has had their retort.
   let mood=!o.house&&again?(save.replyMood[id]||1):1;
-  if(!o.house&&!again&&!o.quick){
-    PB.musVol(.25);
-    fx('jins',{g:.4});
-    await say(id+'_ins');
-    if(!save.met.ins){await say('k_choose');save.met.ins=1;store();}
-    const good=Math.random()<.5?'L':'R';
-    const answers=['L','R'].map((key,j)=>({
-      id:id+(key===good?'_cg':'_cb'),
-      at:[j?1.4:-1.4,-.2],g:1.4
-    }));
-    const caption=()=>{
-      $('cap').textContent='';
-      for(const [j,answer] of answers.entries()){
-        const line=document.createElement('p'),key=document.createElement('b');
-        key.textContent=j?'Right · ':'Left · ';
-        line.append(key,L[answer.id][1]);
-        $('cap').append(line);
-      }
-      $('mid').scrollTop=0;
-    };
-    const chosen=await spokenChoice(answers,{caption});
-    mode('skip');
-    mood=chosen===good?1.22:.95;
-    save.replyMood[id]=mood;
-    if(o.tournament)save.rematch=id;
-    if(chosen===good){
-      count('wit');
-      if(save.n.wit>=5)trophy('wit');
-    }
-    store();
-    await wait(.1);
-    if(chosen===good){
-      fx('c_ooh',{mode:'bed',g:.5});
-      await say(...[id+'_rg',id+'_rg2'].filter(k=>L[k]));
-    }else await say(id+'_rb');
-    fx('c_laugh',{mode:'bed',g:.35});
-  }
-  if(o.tournament&&!i&&!save.met.openIntro){
-    await say('i2','i3');
-    save.met.openIntro=1;
-    store();
-  }
   const baseRule=instruction(id+'_h');
   const teach=!o.quick&&!o.house&&!save.met[id];
   if(teach){
@@ -1290,12 +1249,66 @@ async function match(i, o = {}) {
       await say(c.score[0]>=c.score[1]?'cm1':'cm2',{gap:.09});
       return;
     }
-    if(used.has('rival'))return;
+    if(used.has('rival')||n===1&&!(o.house||again||insulted))return;
     const reply=pointReply(id,last,rally);
     if(reply&&PB.has(reply)){
       used.add('rival');
       await say(reply,{gap:.18});
     }
+  }
+  // The insult and both replies stay together, but they wait for the first point, so that
+  // play starts sooner. So does the story, which waits for the second.
+  let insulted=false;
+  async function insults(){
+    if(o.house||again||o.quick||insulted)return;
+    insulted=true;
+    PB.musVol(.25);
+    mode('skip');
+    fx('jins',{g:.4});
+    await say(id+'_ins');
+    if(!save.met.ins){await say('k_choose');save.met.ins=1;store();}
+    const good=Math.random()<.5?'L':'R';
+    const answers=['L','R'].map((key,j)=>({
+      id:id+(key===good?'_cg':'_cb'),
+      at:[j?1.4:-1.4,-.2],g:1.4
+    }));
+    const caption=()=>{
+      $('cap').textContent='';
+      for(const [j,answer] of answers.entries()){
+        const line=document.createElement('p'),key=document.createElement('b');
+        key.textContent=j?'Right · ':'Left · ';
+        line.append(key,L[answer.id][1]);
+        $('cap').append(line);
+      }
+      $('mid').scrollTop=0;
+    };
+    const chosen=await spokenChoice(answers,{caption});
+    mode('skip');
+    mood=chosen===good?1.22:.95;
+    save.replyMood[id]=mood;
+    if(o.tournament)save.rematch=id;
+    if(chosen===good){
+      count('wit');
+      if(save.n.wit>=5)trophy('wit');
+    }
+    store();
+    await wait(.1);
+    if(chosen===good){
+      fx('c_ooh',{mode:'bed',g:.5});
+      await say(...[id+'_rg',id+'_rg2'].filter(k=>L[k]));
+    }else await say(id+'_rb');
+    fx('c_laugh',{mode:'bed',g:.35});
+    c.mood=mood;
+    if(mood>1.1)c.fury=Math.max(c.fury,50);
+    await wait(.3);
+    PB.musVol(0,.1);
+  }
+  async function story(){
+    if(!o.tournament||i||save.met.openIntro)return;
+    mode('skip');
+    await say('i2','i3');
+    save.met.openIntro=1;
+    store();
   }
   const teachRule=async line=>{
     line=instruction(line,c.assist);
@@ -1306,6 +1319,8 @@ async function match(i, o = {}) {
   try {
     for(;;){
       const n=c.score[0]+c.score[1];
+      if(n===1)await insults();
+      if(n===2)await story();
       const oldPhase=c.phaseStage;
       c.updatePhase();
       // The last two opponents demonstrate their own rule changes.
@@ -1344,6 +1359,8 @@ async function match(i, o = {}) {
         // Colin borrows this rule for just one point. Let the listener
         // hear it even if it lasts only a single exchange.
         c.turboFrom=c.hits;
+        // His arena turns into the place he learned it.
+        PB.setSpace(['far','sla','sis','don'][turn]);
         c.coin=!!c.f.turbo&&mine;
         c.bankedTurbo=!!c.f.turbo&&!mine;
         await teachRule('cln_g'+(turn+1));

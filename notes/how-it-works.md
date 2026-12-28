@@ -1,6 +1,6 @@
 # How it works
 
-The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `no-swing.js`, `hrtf-renderer.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`, `eyes-free.js`, `touch.js`, `streamer.js`, `light.js`, `stage.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
+The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `no-swing.js`, `hrtf-renderer.js`, `spaces.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`, `eyes-free.js`, `touch.js`, `streamer.js`, `light.js`, `stage.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
 
 ## The court (`court.js`)
 
@@ -14,6 +14,20 @@ Position and rules only. `x` runs from -1 to 1 across the court; `y` is 1 at the
 - The ball has its own channel that skips the compressor. Speech, music and background drop as the ball arrives.
 - Direction uses the browser's own 3D sound by default. Players can choose one of two measured heads in settings.
 - `PB.play(name, options)` plays a sound, `PB.wait` waits on the audio clock, and `PB.cancel` stops the current scene. Anything still waiting after a cancel throws `PB.Stop`, which `AP.go` swallows. `PB.freezeGame` and `PB.thawGame` hold every sound where it is during a pause. Load sounds through `PB.getPack`, `PB.get` and `PB.warm`, so a scene that was quit while loading stays quit.
+
+## The places (`spaces.js`)
+
+Every arena is a described room: its size, what it is made of, where the two of you stand. From that the game works out what comes back to each ear after a click, once for your end and once for theirs, and runs every sound that is in the arena through the result: hits, ball, footsteps, crowd, voices and the arena's own background.
+
+- The sum: up to 900 first echoes from the walls, then a ringing whose length in seven bands comes from size and materials. `secs` pushes that length past real life. Each arena also has its own oddity, such as `springs` or `zing`.
+- A sound further away sends more of itself by way of the walls. `wet: 0` keeps a sound out of the place: use it only for things that are not there, such as the guide. Music and the voices inside your head never go in.
+- The direct sound is never touched. As the ball lands the echo falls back by about 7 dB, and voices and crowd fall further.
+- `ring` levels are what a steady hum at that pitch gets. Keep them under about 5, or the rolling ball sets the room booming.
+- `door` puts the crowd and the announcer behind a door. It opens when you win a point. `swell` makes a place ring louder as a rally goes on. Colin's arena turns into the place he learned each trick.
+- The Room echo volume in settings turns it all down, for anyone who finds it hard to hear through.
+- We used our own small sum rather than the full world engine from Pitch Black episode 2. Nobody walks about here, so three fixed answers are enough, and that leaves an old phone free for the ball.
+
+To add a place, add it to `SPACES` under the arena's id, then record and compare it: see [testing.md](testing.md).
 
 ## The script (`data.js`)
 

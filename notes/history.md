@@ -68,3 +68,11 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Every opponent has their own colour of air, and one quiet line of text says what the current trick does.
 - "Close your eyes for the best experience" stays on screen the whole time.
 - Nothing about play, sound or the controls changed.
+
+**Version 2.7.0, 28 December.** Every arena is now its own place, pushed past real life. Before this each had an echo setting, but in seven of the eleven arenas the echo of your own hit was about 40 dB under it, which nobody would hear.
+
+- Each arena is worked out from its size and materials, and everything in it is heard through it. A timber barn open on to a valley. A tiny tiled café whose cups rattle. An arcade full of twanging springs. A steel garage that goes brrr. A sewer pipe that sends each hit back as a falling whistle. A cathedral that rings for eight seconds. A road between two blast walls, with separate slaps of echo. A boardroom with no echo at all. A small bedroom, with the crowd behind the door. A marble throne room where every hit comes back and a staircase chirps. The inside of a giant rubber ball, where sound circles your head.
+- Some change how a match feels. The cathedral rings louder as a rally goes on. When you win a point in the bedroom, somebody opens the door. Colin's arena turns into the farm, the arcade, the cathedral or the garage as he borrows each trick.
+- The ball itself stays dry and in the same place, and the echo falls back as it lands. Settings have a Room echo volume.
+- Play starts sooner. The first serve of the Open comes after about 23 seconds instead of a minute: insults wait for the first point, and the story for the second. Colin's deal and the wall's introduction are split up too.
+- An opponent's voice stays nearer the middle between points.

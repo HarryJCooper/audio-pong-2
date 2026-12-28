@@ -297,7 +297,7 @@ async function practiceSession(kind='intro') {
     ...(PONG_SWING?['t12g','t12w','t12n']:['t_place','t_spin','aim_ok']),...(!intro?['t18']:[])
   ],true);
   await calm(null,null,0);
-  place('a_sch',.34);
+  place('a_sch',.34);PB.setSpace('sch');
   const c=newCourt({T:2.6,w:.34,smashWin:.22,f:{},furyRate:0,crates:false,say:on});
   c.board=0;
   const ears=new Ears(c,{skin:'sch'});
@@ -564,7 +564,7 @@ async function openCorner(){
   const rules=['t13','t_place',...(!PONG_STEER&&save.assist!=='off'?['t_spin']:[])];
   await warm([...FX('practice'),'a_sch','b_sch',...rules,'t8b2','t8g2','t15g','t_urgent'],true);
   await calm(null,null,0);
-  place('a_sch',.34);
+  place('a_sch',.34);PB.setSpace('sch');
   AP.coachLine='t13';
   await say(...rules,{gap:.14});
   const first=Math.random()<.5?-1:1;
@@ -664,7 +664,7 @@ async function fourReturns(){
   const rules=['t7','t5','t_guide'];
   await warm([...FX('practice'),'a_sch','b_sch',...rules,'t8b2',...seq('n0',5,0)],true);
   await calm(null,null,0);
-  place('a_sch',.34);
+  place('a_sch',.34);PB.setSpace('sch');
   AP.coachLine='t7';
   await say('t7',{gap:.26});
   const sign=Math.random()<.5?-1:1;
@@ -770,7 +770,7 @@ async function rehearse(shot) {
   music(null);
   mode('skip');
   await warm([...FX('rally',id),'b_'+id,'a_'+id,rule,...feedback],true);
-  PB.setRoom(...ROOM[id]);
+  PB.setSpace(id);
   place('a_'+id,id==='far'?.4:.58);
   let retry=false;
   do{
@@ -947,8 +947,9 @@ function colinBounce() {
 }
 async function meetColin() {
   const name=colinHits(save)>=200?'co2':'co_name';
-  await more(['co1',name,'co3','co4','thud1','b_sch']);
-  await say('co1',name,'co3');
+  await more(['co1',name,'co4','thud1','b_sch']);
+  // He says the rest after you have played the wall. Two halves are lighter than one speech.
+  await say('co1',name);
   // A deliberate bounce answers once. Repeat restarts the invitation
   // and grants the full response time again, even after the voice ends.
   mode('game',['','Bounce','','']);
@@ -994,6 +995,10 @@ async function openInterlude() {
   }
   if(save.openStage==='vent')await vent({bonus:true,complete});
   const aside=TALE[save.prog];
+  if(aside==='cs1'&&save.colinDeal!==undefined&&!save.met.colin){
+    await say('co3');
+    save.met.colin=1;
+  }
   // Don't claim a search or two fake voices that never happened. Existing
   // saves predate that memory and retain the original story.
   if(aside&&!(aside==='cs5'&&save.openHeard.search===0)&&
@@ -1059,7 +1064,7 @@ async function tour() {
 async function colinRally() {
   music(null);
   place('a_sla',.3);
-  PB.setRoom(...ROOM.sla);
+  PB.setSpace('sla');
   PB.places?.arrive('sla',{coda:true});
   mode('game',['Left',HIT,'Right','']);
   let turns=0,ears;
@@ -1175,7 +1180,7 @@ async function endless(){
   ],true);
   music(null);
   place('a_end',.82);
-  PB.setRoom(...ROOM.end);
+  PB.setSpace('end');
   if(!save.met.endlessIntro){
     await say('x1','x_hi');
     save.met.endlessIntro=1;store();
@@ -1358,15 +1363,11 @@ async function wall(o={}) {
     'k_streak','t_place',...lifeLines],true);
   music(null);
   place('a_wal');
-  PB.setRoom(...ROOM.wal);
+  PB.setSpace('wal');
   if(!save.met.wallIntro){
-    await say('w1','w2','w3','w4');
+    // The rest waits until the player has had a go. See the end of a life below.
+    await say('w1','w2');
     save.met.wallIntro=1;
-    store();
-  }
-  if(!save.met.wallAim){
-    await say('t_place');
-    save.met.wallAim=1;
     store();
   }
   const D=DIFF[save.diff];
@@ -1472,6 +1473,13 @@ async function wall(o={}) {
         lives--;label();
         if(!lives)break;
         await wait(.8);
+        if(!save.met.wallAim){
+          await say('t_place');
+          save.met.wallAim=1;store();
+        }else if(!save.met.wallNotes){
+          await say('w3','w4');
+          save.met.wallNotes=1;store();
+        }
       }
     }
   }finally{
@@ -1523,7 +1531,7 @@ async function vent(o={}) {
     ...Array.from({length:21},(_,n)=>numberLines(n)[0])],true);
   music(null);
   place('a_vent',.78);
-  PB.setRoom(1.4,.4,3500,.01);
+  PB.setSpace('vent');
   if(!save.met.ventIntro){
     await say('b1','b2','b3','bq');
     save.met.ventIntro=1;

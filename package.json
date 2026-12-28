@@ -1,13 +1,13 @@
 {
   "name": "audio-pong-2",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "private": true,
   "description": "A tennis game you play by ear, for one player or two friends online",
   "scripts": {
     "start": "cd server && wrangler dev --port 8787",
     "solo": "python3 -m http.server 8787 --bind 127.0.0.1 --directory site",
     "deploy": "cd server && wrangler deploy",
-    "check": "node tests/same.js && node tests/voicetest.js && node tests/play/court-prediction.cjs && python3 rights/check_release.py"
+    "check": "node tests/spaces.js && node tests/same.js && node tests/voicetest.js && node tests/play/court-prediction.cjs && python3 rights/check_release.py"
   },
   "devDependencies": {
     "playwright": "^1.56.0",
