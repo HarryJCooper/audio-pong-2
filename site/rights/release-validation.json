@@ -1,7 +1,7 @@
 {
-  "assets": 920,
-  "dialogue": 685,
-  "packs": 29,
+  "assets": 971,
+  "dialogue": 736,
+  "packs": 30,
   "classifications": {
     "RETAIN_BESPOKE_QWEN": 594,
     "RETAIN_CC0_RECIPE": 64,
@@ -12,12 +12,12 @@
     "CC0 exact-source ambience and original synthesis": 17,
     "Edited CC0 court effects": 28,
     "Short excerpts of original Qwen VoiceDesign lines": 8,
-    "original Qwen VoiceDesign dialogue": 83,
+    "original Qwen VoiceDesign dialogue": 134,
     "Edited CC0 location effects": 46
   },
   "unindexedBytes": 0,
   "replacementCount": 24,
-  "newDialogue": 81,
+  "newDialogue": 132,
   "instructionAndReviewExcerpts": 9,
   "restoredDialogue": 1,
   "allDecoded": true,
