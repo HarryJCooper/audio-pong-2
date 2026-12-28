@@ -35,6 +35,14 @@ To play with the touch controls and nothing else, put `HANDS=touch` in front of 
 
 ## Results so far
 
+For 2.5.0, in Chrome:
+
+- `npm run check` passes. No rule or sound changed.
+- `full-roster.cjs` beat all eleven opponents with Streamer mode on, two of them by touch.
+- Drawing a frame took 0.3 ms typically and 5 ms at worst on a desktop. Sounds started when they should with it on or off.
+- Every arena and mode was looked at on a wide screen, and some on a phone-sized one.
+- Not tried on a real phone, or in a real stream.
+
 For 2.4.0, in Chrome:
 
 - `npm run check` passes. `court-prediction.cjs` now also checks that only the contact point decides the angle.

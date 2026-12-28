@@ -4,7 +4,7 @@ A game of tennis you play entirely by ear. You are the paddle. The ball beeps wh
 
 There are eleven opponents with voices, tricks and arenas of their own, plus a school, four side games, a shop, trophies, two players sharing one pair of headphones, and online matches where you send a friend a link and trash-talk each other. It is the sequel to Purple Jam's *Pitch Black: Audio Pong* (2020).
 
-The game is plain JavaScript with no build step. This is version 2.4.0. It can be played on a phone without looking: hold anywhere on the left or right half of the screen to slide, and every menu speaks. You return the ball just by being in its way; the timed swing is switched off for now. [notes/history.md](notes/history.md) says what changed.
+The game is plain JavaScript with no build step. This is version 2.5.0. It can be played on a phone without looking: hold anywhere on the left or right half of the screen to slide, and every menu speaks. You return the ball just by being in its way; the timed swing is switched off for now. Streamer mode, on the title page and the pause menu, draws the whole game for people watching. [notes/history.md](notes/history.md) says what changed.
 
 ## Play it
 
@@ -35,6 +35,8 @@ Either way, open http://127.0.0.1:8787/. Opening `index.html` as a file does not
 | `site/no-swing.js` | What the game says and shows while the swing is off |
 | `site/eyes-free.js` | Speech, whole-screen gestures and spoken menus. The same file is in Pitch Black 2, so change both |
 | `site/touch.js` | Which gesture does what on each screen of this game, and the spoken lessons |
+| `site/stage.js` | Streamer mode: every opponent, trick and menu, drawn |
+| `site/streamer.js` | Its switch and its screen. The same file is in Pitch Black 2, so change both |
 | `site/data.js`, `site/audio/` | Every line, and the 920 sounds, joined into packs |
 | `site/places.js`, `radio.js`, `duo.js`, `progress.js` | Room sounds, Dusklight FM, two-player cues, and moving saved progress |
 | `site/court.css` | How the page looks |

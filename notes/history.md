@@ -60,3 +60,10 @@ The same pass traced every sound to its source and replaced 24 whose source coul
 - Opponents were not changed. In simulated matches they are about as hard as before.
 
 The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are records of that work. The build scripts among them expect folders from the computer they ran on, and some names in them refer to files that were not kept. `rights/audit-evidence/lines.json` lists the exact words and voice description used for each original line.
+
+**Version 2.5.0, 28 December.** Streamer mode, so that people watching can see what the player is hearing. It is off until you switch it on, on the title page or the pause menu.
+
+- The poster on the title page comes to life: all eleven opponents in their own arenas, and every trick, from the sheep to Mother's lies. The insults, the shop, The Wall, the vent, two players, the school and the menus are drawn too.
+- Every beep, hit and baa appears where it is heard, and one line of text says what the current trick does.
+- "Close your eyes for the best experience" stays on screen the whole time.
+- Nothing about play, sound or the controls changed.
