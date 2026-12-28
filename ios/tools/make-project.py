@@ -20,7 +20,7 @@ for d,n,b,disp,src,extra in T:
     kids.append(i(d+'grp')); prods.append(i(d+'prod')); targets.append(i(d))
 a(f"{i('products')} = {{isa = PBXGroup; children = ({', '.join(prods)}); name = Products; sourceTree = \"<group>\"; }};")
 a(f"{i('main')} = {{isa = PBXGroup; children = ({', '.join(kids+[i('products')])}); sourceTree = \"<group>\"; }};")
-base='ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; ENABLE_USER_SCRIPT_SANDBOXING = NO; IPHONEOS_DEPLOYMENT_TARGET = 18.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = ""; MARKETING_VERSION = 2.3; CURRENT_PROJECT_VERSION = 4; '
+base='ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; ENABLE_USER_SCRIPT_SANDBOXING = NO; IPHONEOS_DEPLOYMENT_TARGET = 18.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = ""; MARKETING_VERSION = 2.3; CURRENT_PROJECT_VERSION = 5; '
 a(f"{i('pD')} = {{isa = XCBuildConfiguration; buildSettings = {{{base}SWIFT_OPTIMIZATION_LEVEL = \"-Onone\"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ONLY_ACTIVE_ARCH = YES; DEBUG_INFORMATION_FORMAT = dwarf; }}; name = Debug; }};")
 a(f"{i('pR')} = {{isa = XCBuildConfiguration; buildSettings = {{{base}SWIFT_COMPILATION_MODE = wholemodule; DEBUG_INFORMATION_FORMAT = dwarf; }}; name = Release; }};")
 a(f"{i('pcl')} = {{isa = XCConfigurationList; buildConfigurations = ({i('pD')}, {i('pR')}); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; }};")
