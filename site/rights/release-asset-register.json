@@ -76298,7 +76298,7 @@
   "pack": "audio/reader.mp3",
   "offset": 0,
   "bytes": 50400,
-  "sha256": "d8fef13c22d9dfa08991987569db0e286966c06f8992b6bb827e3a45799dc03a"
+  "sha256": "4c370914b1443af3167b01e3d200f87ebd458e6a2ceaebfcd6a449e7811aeca5"
  },
  "rd_special": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76310,7 +76310,7 @@
   "pack": "audio/reader.mp3",
   "offset": 50400,
   "bytes": 10920,
-  "sha256": "15b87be9045615e3fbdb0735e08eded8c1a8d1b01df5e8f92077278a7220a714"
+  "sha256": "7cc32a09e468ee01208ab9145f9daf1595783c21e0a50a4cb64621652e96f301"
  },
  "rd_upback": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76322,7 +76322,7 @@
   "pack": "audio/reader.mp3",
   "offset": 61320,
   "bytes": 7440,
-  "sha256": "d5b18706d18e39c2bf7f425f94ce6126d8327e37bcbd456031bc1c7ab40d1503"
+  "sha256": "280a16ebb7165c3935c41432d8ea1564313c649ef25070c7112ba02591114a93"
  },
  "rd_wholeft": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76334,7 +76334,7 @@
   "pack": "audio/reader.mp3",
   "offset": 68760,
   "bytes": 9720,
-  "sha256": "d4c10a163f49792df01bcc7af8d44c36c19badd3dbb663508304506b09bf328a"
+  "sha256": "aa90568703d1cdd1f042a57a7da71c8e053ee39b501a084db7eb7276b4c7023e"
  },
  "rd_score_pause": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76346,7 +76346,7 @@
   "pack": "audio/reader.mp3",
   "offset": 78480,
   "bytes": 20760,
-  "sha256": "1ee924f136f13897a1b988dcf63db0ae256df30ffd04fa68ff03ef93721343cd"
+  "sha256": "b78a1042157d2b5f8fa9fcc69a908c72fddcd8e53bb8ac8f2c6cba1f3df4befd"
  },
  "rd_bounce": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76358,7 +76358,7 @@
   "pack": "audio/reader.mp3",
   "offset": 99240,
   "bytes": 9000,
-  "sha256": "bfde13e8983d9af9394a72d46145086c73245d25131bb0460e03774a828e6c2b"
+  "sha256": "db6c67a7ea9211d0586fa6130333f46331636429adb024f3ecf70884da6fc15e"
  },
  "rd_menu": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76370,7 +76370,7 @@
   "pack": "audio/reader.mp3",
   "offset": 108240,
   "bytes": 38400,
-  "sha256": "3b6cf44f7bf0061dd62088ef2df972b3568f7ded6d9fb74902117cb76172491b"
+  "sha256": "d66ec4acb3e8b4d7075731c7cae212cb68b6d46fa09242f7d64f4dfd6fae3fc6"
  },
  "rd_middle": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76382,7 +76382,7 @@
   "pack": "audio/reader.mp3",
   "offset": 146640,
   "bytes": 34200,
-  "sha256": "1fa1e55938842424c5e04a12f3f4f5f9834067817c00d242457da06244eeaafa"
+  "sha256": "fee3a4e650bfec71e7a79c8ea0b5e427c72b4b44739f2d4a72f5b3f535bcf4da"
  },
  "rd_pick": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76394,7 +76394,7 @@
   "pack": "audio/reader.mp3",
   "offset": 180840,
   "bytes": 31200,
-  "sha256": "47c2e232eab0f8c6578eb40a5b2fce2b850f9cfee68c7416e0a390895fd67ba2"
+  "sha256": "926cf33a1a8193fe922c5c5165c7c5fe2ebcc3146236d3190309c8182d2ad74f"
  },
  "rd_next": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76406,7 +76406,7 @@
   "pack": "audio/reader.mp3",
   "offset": 212040,
   "bytes": 28320,
-  "sha256": "728ab1d6d3637437772ab4e75a78fed128161927013043791bf5208e765a5fad"
+  "sha256": "78442978dbb5140ad72fedd4e1ef8e24335b16bd7508c42c0ee4255e51d66ce7"
  },
  "rd_talk": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76418,7 +76418,7 @@
   "pack": "audio/reader.mp3",
   "offset": 240360,
   "bytes": 28680,
-  "sha256": "56294dbc9afb62829cd4c5045c36872a7986a3b1de126d06c8084513562b767a"
+  "sha256": "1b326fc2f3f10aab17cdc3631a65b69c889d847fc6d8b31d810f8ef742f410f4"
  },
  "rd_inmatch": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76430,7 +76430,7 @@
   "pack": "audio/reader.mp3",
   "offset": 269040,
   "bytes": 4680,
-  "sha256": "6bb203f6af093cb3069ba9d590af16f559e5a1173bfb2c894a98fca0fc28af87"
+  "sha256": "5ed04c34e5cab11973e425c8bf18ee13fb7f5b47c81028c0bba0974e34d556bc"
  },
  "rd_duo": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76442,7 +76442,7 @@
   "pack": "audio/reader.mp3",
   "offset": 273720,
   "bytes": 50280,
-  "sha256": "be437ad47ff62e4e394573bad2c257cc0e71f24115822864facb368e720d298a"
+  "sha256": "5506cf3b1a41c04c3198d035f77864d2fc57bbca0094c304a15e66b2f4c9f859"
  },
  "rd_nothing": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76454,7 +76454,7 @@
   "pack": "audio/reader.mp3",
   "offset": 324000,
   "bytes": 19320,
-  "sha256": "4b458f834fe8e80742953d4e17d3f0a0591455e6809ac8508f4c61bc81521518"
+  "sha256": "887ec7825f7b1c28e1bb998898d4b47e9b8af51c18622c01dc36ae4a56ae498e"
  },
  "rd_paused": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76466,7 +76466,7 @@
   "pack": "audio/reader.mp3",
   "offset": 343320,
   "bytes": 3840,
-  "sha256": "73b12fcf42c3cc6780c8d1f25ce4b9e76ff87ead0db25282f1db910e7afb7813"
+  "sha256": "b710fbd54bed5142a6f16946890ed80f4de1d4526c01b3fa337e4f9b3446c90f"
  },
  "rd_top": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76478,7 +76478,7 @@
   "pack": "audio/reader.mp3",
   "offset": 347160,
   "bytes": 6120,
-  "sha256": "66359828a978c45ee4c0f941da302a9d84d3ddea79b187634b1d424107df9fe9"
+  "sha256": "568db1e45cacf27847b2532346dd8857f7a211cebd255e57c047189577c170ef"
  },
  "rd_set": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76490,7 +76490,7 @@
   "pack": "audio/reader.mp3",
   "offset": 353280,
   "bytes": 2760,
-  "sha256": "f65c2a84c3535afe9f75d8c0b50f0d433d3a3bdcd7b7d8489754a10c646d7a52"
+  "sha256": "54067162972c61dd143391bd68be210eeeffa5eae95de88f0708cde85f991aec"
  },
  "rd_carry": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76502,7 +76502,7 @@
   "pack": "audio/reader.mp3",
   "offset": 356040,
   "bytes": 4320,
-  "sha256": "378bc7b5fd782e473007cd366888f5a54ee827cf20aaf18317657a0534ba2b5d"
+  "sha256": "52d09c9192a0ae7eee8e8e83f8b03c9cedc31f4f54bb2b517fdaf60ea7dc552e"
  },
  "rd_quit": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76514,7 +76514,7 @@
   "pack": "audio/reader.mp3",
   "offset": 360360,
   "bytes": 6720,
-  "sha256": "b6c38332b18e92c42601a84794b4f14bd5f9caf947762cc790993a66e4abbc70"
+  "sha256": "c40638dab882a10c345ec444d98e7d33c40960760f7286a8650572c77a31d0af"
  },
  "rd_rule": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76526,7 +76526,7 @@
   "pack": "audio/reader.mp3",
   "offset": 367080,
   "bytes": 6840,
-  "sha256": "470f79b8995dde99db974a3b2d5ca92d653b6266f19d817afdaa5fee693cb98f"
+  "sha256": "b2430688cc10256ad778e5097233c8e336f5f7220a4c6141fef360e8ee59711d"
  },
  "rd_score": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76537,8 +76537,8 @@
   "id": "rd_score",
   "pack": "audio/reader.mp3",
   "offset": 373920,
-  "bytes": 3960,
-  "sha256": "093e24037a1749ab5046dfc04b2343276bd6656fe1f5b183b3519c52c41bfc59"
+  "bytes": 5880,
+  "sha256": "467ffaf38f11d5846e4c11f372184262788f5070e96213eebc0a97761bfc12b2"
  },
  "rd_what": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76548,9 +76548,9 @@
   "text": "What do I do here?",
   "id": "rd_what",
   "pack": "audio/reader.mp3",
-  "offset": 377880,
+  "offset": 379800,
   "bytes": 7920,
-  "sha256": "a2e6b7fe0ddb6021cf6f9cbfd6bba65a2200d204265a8c5f105bd7f1d13b83b7"
+  "sha256": "76328eb5b9b427da389dac1555458ccea325a680be249875c61ffc2e726b58bc"
  },
  "rd_settings": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76560,9 +76560,9 @@
   "text": "Sound and accessibility settings.",
   "id": "rd_settings",
   "pack": "audio/reader.mp3",
-  "offset": 385800,
+  "offset": 387720,
   "bytes": 12240,
-  "sha256": "05a6d2894c49a7ce6f8fdeff358e41a29cfbdfa6519af986ac7d9c1dbcabb288"
+  "sha256": "7321c71dc9cb85c072f8f6dcad5a2b8929f61696a13d627b2f20538806ba6979"
  },
  "rd_streamer": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76572,9 +76572,9 @@
   "text": "Streamer mode. Light on the screen, for people watching.",
   "id": "rd_streamer",
   "pack": "audio/reader.mp3",
-  "offset": 398040,
+  "offset": 399960,
   "bytes": 22920,
-  "sha256": "e670314cbaa19f9fbee8d8676b1e94eabf1e1dcc2cc27719985c83d50aab2016"
+  "sha256": "1443fcd93c5a249ecf34a21d8c63825896dc9fb7ca680067eff9404df19fb4b8"
  },
  "rd_master": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76584,9 +76584,9 @@
   "text": "Master volume.",
   "id": "rd_master",
   "pack": "audio/reader.mp3",
-  "offset": 420960,
+  "offset": 422880,
   "bytes": 6240,
-  "sha256": "cab6671f058155db340ebd66252b98e67a631aba3663db556429f038bbb3fa59"
+  "sha256": "33c9ffa8e3146499f7fa9da0f85e974df4b821b0c22519d618f928452f372029"
  },
  "rd_voices": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76596,9 +76596,9 @@
   "text": "Voices.",
   "id": "rd_voices",
   "pack": "audio/reader.mp3",
-  "offset": 427200,
+  "offset": 429120,
   "bytes": 3960,
-  "sha256": "52e9ca4b95cd9feb4530838adcdb0de093fe715b14f397a8c869f2d0180ce495"
+  "sha256": "d6ece95109de767a0fd5a1098d02b7532a5a93dded02bd2ffe721bb715ee98e1"
  },
  "rd_music": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76608,9 +76608,9 @@
   "text": "Music.",
   "id": "rd_music",
   "pack": "audio/reader.mp3",
-  "offset": 431160,
+  "offset": 433080,
   "bytes": 3120,
-  "sha256": "0c9dbc9f72a008675d01251bca778c1e8b324f27848dd2938e35b13c047b57da"
+  "sha256": "4e7c1e2d8d9715bd608ad5df3c095c743be5abb76df7330550e2f55d87676cb5"
  },
  "rd_crowd": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76620,9 +76620,9 @@
   "text": "Crowd and surroundings.",
   "id": "rd_crowd",
   "pack": "audio/reader.mp3",
-  "offset": 434280,
+  "offset": 436200,
   "bytes": 8280,
-  "sha256": "45adcb362ed78f94206a580a4330c4bc197f82d3a942463e92da788c476d83f5"
+  "sha256": "9f2de3bf88ddf2f093fac4f08da17494588479b027e12fa0fbb51e7c668dd880"
  },
  "rd_sounds": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76632,9 +76632,9 @@
   "text": "Game sounds.",
   "id": "rd_sounds",
   "pack": "audio/reader.mp3",
-  "offset": 442560,
+  "offset": 444480,
   "bytes": 5520,
-  "sha256": "93323ee90226b06ecd702c68a790424c36b8f3229372f1c2fe66dc92f50677a1"
+  "sha256": "8be3ad7241e71ac1e98981a6589282a59d937673c59e358de84079b4f1cb553b"
  },
  "rd_echo": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76644,9 +76644,9 @@
   "text": "Echo.",
   "id": "rd_echo",
   "pack": "audio/reader.mp3",
-  "offset": 448080,
+  "offset": 450000,
   "bytes": 3240,
-  "sha256": "c7fb26c3046582155ea2b8e5cbba0b3cb5c572b41f5d4bcec61dd99cdc0ab5b8"
+  "sha256": "4482e3e3a3c79565231cc25640fe5b328f747ecc9f4a583e1c5b40835f5468ff"
  },
  "rd_assist": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76656,9 +76656,9 @@
   "text": "Aim assistance.",
   "id": "rd_assist",
   "pack": "audio/reader.mp3",
-  "offset": 451320,
-  "bytes": 7080,
-  "sha256": "7dd876bcc5e97d7b4b5b0ec06b6590df3946e8d053ceb55124f854e33ffb4a7d"
+  "offset": 453240,
+  "bytes": 7680,
+  "sha256": "70ae5ab8faf970ba1c11999394ee975405e96999da3b5c7b39dd11c81caba1f8"
  },
  "rd_normal": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76668,9 +76668,9 @@
   "text": "Normal.",
   "id": "rd_normal",
   "pack": "audio/reader.mp3",
-  "offset": 458400,
+  "offset": 460920,
   "bytes": 3480,
-  "sha256": "675a95183bda19599a0276be8ef9483d9f4beed1414c303434d65c01079003b9"
+  "sha256": "8cb95c0cf7bbd90eb5b78b58038976c91d4a09b0c60fd90f30a923f662f600bc"
  },
  "rd_extra": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76680,9 +76680,9 @@
   "text": "Extra.",
   "id": "rd_extra",
   "pack": "audio/reader.mp3",
-  "offset": 461880,
+  "offset": 464400,
   "bytes": 3480,
-  "sha256": "6778576f5b8ac7389bc54bfb0b76f964fc1f49d7b438b3c5ff4720669826fccc"
+  "sha256": "78bcaa46379682ccf66f28c27911a921740ea75806b81c7e692dd480b8b3ba98"
  },
  "rd_none": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76692,9 +76692,9 @@
   "text": "None.",
   "id": "rd_none",
   "pack": "audio/reader.mp3",
-  "offset": 465360,
-  "bytes": 3360,
-  "sha256": "17cf01cc5e792b0a044ebc3c2d20503cbee6d62ebfb03eb80c03b5d4076502c8"
+  "offset": 467880,
+  "bytes": 2880,
+  "sha256": "e5102a8aea73a56d25691bfd48e2aa05181882e11b550f48a358beb086b9574a"
  },
  "rd_phones": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76704,9 +76704,9 @@
   "text": "Headphone sound.",
   "id": "rd_phones",
   "pack": "audio/reader.mp3",
-  "offset": 468720,
+  "offset": 470760,
   "bytes": 6840,
-  "sha256": "7e8ddc08d8e39f8a9d6195fcc19b87a664ebcac8e52e4bc524a55427f5c8a08d"
+  "sha256": "729ba060c9acf97920b559f144e3974c05f167d88f5c61e179722cc4ffdefc04"
  },
  "rd_own": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76716,9 +76716,9 @@
   "text": "The browser's own.",
   "id": "rd_own",
   "pack": "audio/reader.mp3",
-  "offset": 475560,
+  "offset": 477600,
   "bytes": 6360,
-  "sha256": "979cac74a6c4151f591a7d8095875f9a3ed1713c2636af322f340f10ebca1c94"
+  "sha256": "01f3bc0da97d83893f42b861ae65dac0329709b394ec1cac34a87d00017d875e"
  },
  "rd_m1": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76728,9 +76728,9 @@
   "text": "Measured, one.",
   "id": "rd_m1",
   "pack": "audio/reader.mp3",
-  "offset": 481920,
+  "offset": 483960,
   "bytes": 7320,
-  "sha256": "3b08f3822a8e8619b60ae4f73d7f8c68f62d78d6e079729a331c9089fd05cf2c"
+  "sha256": "7acdaa42c0a2f83de124d026a9bf2123dfde376efe73f747cb81a105998a0381"
  },
  "rd_m2": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76740,9 +76740,9 @@
   "text": "Measured, two.",
   "id": "rd_m2",
   "pack": "audio/reader.mp3",
-  "offset": 489240,
+  "offset": 491280,
   "bytes": 7320,
-  "sha256": "94aaa2ecaa733d405c20f70d421badca5abe4ba9fa68b1aa000502493b11d415"
+  "sha256": "16c15e26e71208958220f3c697ac4f3887dc4916d0115019091eddf44d5dfe4e"
  },
  "rd_delay": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76752,9 +76752,9 @@
   "text": "Headphone delay.",
   "id": "rd_delay",
   "pack": "audio/reader.mp3",
-  "offset": 496560,
+  "offset": 498600,
   "bytes": 6840,
-  "sha256": "94a7b5bb415a851b1c2cd8e9fd60206b9a574f990f295e36827c8b06ede6d80b"
+  "sha256": "3ddb74d0e68b0043ff3bcbb77a32c3ee03e85e871c4a69e43a4b7b877dad4c4c"
  },
  "rd_auto": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76764,9 +76764,9 @@
   "text": "Automatic.",
   "id": "rd_auto",
   "pack": "audio/reader.mp3",
-  "offset": 503400,
-  "bytes": 5040,
-  "sha256": "963095b7ddc1448ab3f28a8dbc5e35d552189bf5ed03d506aab36a348cef3715"
+  "offset": 505440,
+  "bytes": 4680,
+  "sha256": "3fc1981c8cfac72c4ce41d5741f0cdd446226c4c301779b2d997b962c0ada178"
  },
  "rd_ms": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76776,9 +76776,9 @@
   "text": "milliseconds.",
   "id": "rd_ms",
   "pack": "audio/reader.mp3",
-  "offset": 508440,
+  "offset": 510120,
   "bytes": 6240,
-  "sha256": "0df8ae3f57336ece194db142a65e9e7bfcc69d68ffa99d73c4886e6722ae5259"
+  "sha256": "83cb504c85c893c1a5a79ff9ecc5be4000be25d4999f9ffe3f3ba8b2be82adc1"
  },
  "rd_captions": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76788,9 +76788,9 @@
   "text": "Captions.",
   "id": "rd_captions",
   "pack": "audio/reader.mp3",
-  "offset": 514680,
+  "offset": 516360,
   "bytes": 4680,
-  "sha256": "a77e8338a527ebef490a912279e44fc4d862117ad5e9e688362db7f639c07972"
+  "sha256": "81191a37916b16e1b873eb7918771de5e3147db8297239fda3972c2ff26c7eb9"
  },
  "rd_cuetext": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76800,9 +76800,9 @@
   "text": "Show the ball sounds as text.",
   "id": "rd_cuetext",
   "pack": "audio/reader.mp3",
-  "offset": 519360,
-  "bytes": 10080,
-  "sha256": "4a04e12cb6ccb67302ef212a871e7fbe59b62fe65a34733a1b94f14081ea64de"
+  "offset": 521040,
+  "bytes": 11280,
+  "sha256": "c87b69fb07cd65817cf9fd2b01e84a86aaadc31d872486ab8531367d5573e75c"
  },
  "rd_vibrate": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76812,9 +76812,9 @@
   "text": "Vibrate for hits and points.",
   "id": "rd_vibrate",
   "pack": "audio/reader.mp3",
-  "offset": 529440,
+  "offset": 532320,
   "bytes": 10200,
-  "sha256": "c02195ae233d824c20a0fdcc96174bc7ed717ff29f4b753478421a8749d9a25e"
+  "sha256": "15ccfb7e358758ffa0e13969eabf73a63d34f264d9931e84ee77363db7e600e4"
  },
  "rd_awake": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76824,9 +76824,9 @@
   "text": "Keep the screen awake.",
   "id": "rd_awake",
   "pack": "audio/reader.mp3",
-  "offset": 539640,
-  "bytes": 9000,
-  "sha256": "1f6de49055be371480ba6eaa7c4ec55244d789cbc94478ea7e68ec3ac4968a25"
+  "offset": 542520,
+  "bytes": 9960,
+  "sha256": "6ccb3a790649af84fe7d0ce0e251ef1d28a430cba343f708b0b7b32d243537da"
  },
  "rd_reset": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76836,9 +76836,9 @@
   "text": "Reset volumes.",
   "id": "rd_reset",
   "pack": "audio/reader.mp3",
-  "offset": 548640,
+  "offset": 552480,
   "bytes": 6600,
-  "sha256": "48362843904ae1f1aabe1a886ef17de76a94be79a9a2d6b66ab3d6afac5c350f"
+  "sha256": "d2c8881fe043cb6d386fe2264bace042c9cc6710b129b3adfb87062ab257261b"
  },
  "rd_speak": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76848,9 +76848,9 @@
   "text": "Speak menus and explain new controls.",
   "id": "rd_speak",
   "pack": "audio/reader.mp3",
-  "offset": 555240,
+  "offset": 559080,
   "bytes": 13680,
-  "sha256": "c92958287c702d2bb9b08c1c540ee338942fa073dacc8081da1e81c8424c7804"
+  "sha256": "de90fc1a6952c2dc16e760443c3cef7b93abe679475d943b5ce06ff4c799e931"
  },
  "rd_buttons": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76860,9 +76860,9 @@
   "text": "On-screen buttons instead of gestures.",
   "id": "rd_buttons",
   "pack": "audio/reader.mp3",
-  "offset": 568920,
+  "offset": 572760,
   "bytes": 13320,
-  "sha256": "5ec641e435335a34c95ac8094afd90e5064ac7b5f34b2f5d27b8b31fc5f4b116"
+  "sha256": "a7366e5db5c3116c9b3cefa6c616af030dc4d23a13f775ae2a3257217b04a0dc"
  },
  "rd_slider": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76872,9 +76872,9 @@
   "text": "Flick left or right to change it, and double tap when it is right.",
   "id": "rd_slider",
   "pack": "audio/reader.mp3",
-  "offset": 582240,
+  "offset": 586080,
   "bytes": 22680,
-  "sha256": "eaa1755073df5f20b16e44272c7854fde95e4b5670563c0d21d955c120f52739"
+  "sha256": "5fd2544b0759df754a8d778bfdb7a618aaf56c018f464048db6055d37ff9d8c1"
  },
  "rd_outof": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76884,9 +76884,9 @@
   "text": "out of ten.",
   "id": "rd_outof",
   "pack": "audio/reader.mp3",
-  "offset": 604920,
+  "offset": 608760,
   "bytes": 4800,
-  "sha256": "0360d334083b657d1e4729673bb02b3994e0e6545e2a49d617a22ff99baabbe2"
+  "sha256": "5f40ad124b41a359a7e6e0d03d6c53cfc5f98587795cdc7adcd4c9197219d3af"
  },
  "rd_stall": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -76896,8 +76896,8 @@
   "text": "Sound stopped. Choose Carry on when audio is available.",
   "id": "rd_stall",
   "pack": "audio/reader.mp3",
-  "offset": 609720,
+  "offset": 613560,
   "bytes": 21120,
-  "sha256": "50eb762dfb9abeecf162051b6b6bbb83bcce0b209fc44510b3b52ae74c5f80d0"
+  "sha256": "68b3323ef95b4bd7903f37feb1fbab9753bc58aa2a05fe1f28904c188956620f"
  }
 }

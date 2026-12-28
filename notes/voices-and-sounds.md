@@ -26,7 +26,7 @@ Three takes of all 595 original lines took about 35 minutes. Always make several
 
 **Touch controls and the pause page** (`voices/readerlines.py`): `make-list.py reader`, render, then `sounds/pack_reader.py <folder>`, which packs `reader.mp3` and records the rights. From Play until the title page, `eyes-free.js` looks for recordings that say exactly the words it is about to speak, joining several if it has to. If there are none, the device's own voice says them, so change a sentence in `site/touch.js` and here together.
 
-All 51 are recorded, from eight takes each, finished as `finish.py` does. A transcriber checked them, and on the longer lines the voice measures as close to the announcer's as the older lines do to each other. Nobody has listened to them yet.
+All 51 are recorded, from eight takes each and up to 32 of the hardest, finished as `finish.py` does. `pack_reader.py` brings each to the older lines' loudness, measured on the speech alone. A transcriber checked them, and on the longer lines the voice measures as close to the announcer's as the older lines do to each other. Nobody has listened to them yet.
 
 **The original script** (`voices/lines.py`, 595 lines): copy the takes to `work/wav/takes/`, then
 
