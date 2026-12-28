@@ -83,3 +83,9 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - In recorded first meetings with all eleven opponents, stretches of talk that were hard to hear went from 13 of 128 to 7 of 140. Two of those seven are rally sounds that the measurement took for talking.
 - The lengths of the echoes were bunched together. Now they run from nothing in the boardroom, through about half a second in the bedroom and the arcade, just under one in Colin's ball, one in the café, and two in the garage, the barn and the sewer, to four in the throne room and nearly eight in the cathedral. The arcade had rung for two and a half, because of its springs.
 - The Farmer's voice sat well to the left. Every opponent is now within about 1.5 dB of the middle.
+
+**Version 2.8.0, 28 December.** The game reads itself out in its own voice.
+
+- From Play onwards, the match announcer reads the touch controls, the choices and the pause page. The phone's voice only says what has no recording. All 51 lines are recorded and even in loudness. A transcriber checked them, and nobody has listened to them yet.
+- In the iPhone app, VoiceOver hands every touch to the game from Play onwards, so it doesn't talk over a match.
+- The game never waits in silence. If a voice doesn't start within about two seconds, play goes on.
