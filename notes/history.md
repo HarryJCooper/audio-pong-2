@@ -90,8 +90,10 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - In the iPhone app, VoiceOver hands every touch to the game from Play onwards, so it doesn't talk over a match.
 - The game never waits in silence. If a voice doesn't start within about two seconds, play goes on.
 
-**Next version, not released yet.** The echoes die away like real rooms.
+**Version 2.9.0, 28 December.** The echoes die away like real rooms.
 
 - Harry heard too much high in the heavy echoes of another of our games, and a sound check found the same here. The throne room rang for nearly four seconds at 8 kHz, and air alone stops that at about 1.7. Every arena's highs now die first, as in 37 recordings of real rooms. The cathedral still rings for eight seconds in the middle, the throne room for four.
 - The garage's brrr between its walls was strong enough on a single hit to sound like a fault, so it is far gentler. So is the circling in Colin's rubber ball. The café's cups are duller, and the sewer's whistle loses its top on the way.
 - `tests/spaces.js` now fails if any arena rings at 8 kHz for longer than air allows.
+- On the iPhone, the sound starts again by itself when iOS stops the game's audio clock.
+- Checked on a recording of a full match: no arena's echo is brighter than a real room's, none flutters, and 7 of 191 stretches of speech are hard to hear, from 19 of 224. Nobody has listened to it yet.
