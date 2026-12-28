@@ -14,6 +14,6 @@ if(q.live&&q.ball){live++;seen.add(q.label);await p.evaluate(({ball,fury})=>{con
 else await p.evaluate(()=>{AP.release('L');AP.release('R');});
 if(q.src.includes('smash'))smashes++;if(q.src.includes('wallk'))banks++;if(q.src.some(s=>s.startsWith('honk')))specials++;
 if(live&&q.mode==='menu'&&!q.label)break;await p.waitForTimeout(75);}
-console.log({elapsed:(Date.now()-start)/1000,seen:[...seen],live,smashes,banks,specials,errors:errs});assert(seen.size>=4&&smashes>0,'missing real advanced lessons');assert(!errs.length,errs.join(';'));
+console.log({elapsed:(Date.now()-start)/1000,seen:[...seen],live,smashes,banks,specials,errors:errs});assert(seen.size>=3,'missing real advanced lessons');assert(!smashes,'a smash with the swing off');assert(await p.evaluate(()=>AP.save.school),'school not passed');assert(!errs.length,errs.join(';'));
 }finally{await b.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

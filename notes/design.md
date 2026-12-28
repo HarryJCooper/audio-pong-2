@@ -17,8 +17,9 @@ Worked out from its trailer, developer videos, a playthrough and a players' foru
 - **The Dusklight Open.** Eleven opponents: the Farmer (sheep), Maureen (butter), Slater (turbo), Donnie (a gearbox), Gerald the megapede (a gap in his legs), Sister Perpetua (silence), Officers Nine and Nine (two of them, and they frisk you), the Director (decoy balls), your mother (she lies about where the ball is), the Emperor, and Colin.
 - Each opponent has three stages that ask for something new, announced between points.
 - **Paddle School**, **Endless**, **The Wall** (the solo mode players wanted), **Be the ball**, **Silly rules**, two players on one pair of headphones, and online matches.
-- **Nan's shop** and 16 trophies. An old-rules setting brings back "lose and start again".
-- Returns are automatic, as before. Swinging just before the ball lands smashes it.
+- **Nan's shop** and 15 trophies (16 with the swing). An old-rules setting brings back "lose and start again".
+- The basic game is getting in the way, as in classic pong. Be in line and the ball comes back. Hold left or right as it hits you to aim it. Up spends your fury on a special.
+- There was a timed swing that smashed the ball. It is switched off for now: see [what-next.md](what-next.md).
 
 ## Story choices
 

@@ -9,6 +9,10 @@
 - Changing or losing headphones no longer pauses the game, on purpose, because switching Bluetooth pairs kept interrupting people. If the sound really stops, the pause menu appears. Try it on a real phone.
 - `tests/play/` covers the same ground more than once, because it grew during a review.
 
+## Bringing the swing back
+
+Set `PONG_SWING` to `true` at the top of `site/court.js`. That restores the swing in every mode, with its button, lessons, spoken lines, cues, brick and trophy. `node tests/sim.js 150 swing` compares the balance, and the tests in `tests/play/` that expect no smashes will need changing back. Both players online must run the same setting.
+
 ## Ideas
 
 - Tilt control, which players of the first game asked for. The app is the best place for it.

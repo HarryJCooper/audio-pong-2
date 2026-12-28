@@ -33,4 +33,12 @@ The same pass traced every sound to its source and replaced 24 whose source coul
 - Colin adapts to how you play and remembers long rallies. After losing in the Open you can practise the shot that beat you. Two-player cues are balanced between the ears.
 - A new page layout, text for the important sounds, and a much smaller first download.
 
+**Version 2.2.0, 28 December.** The swing is off for now, so the basic game is getting in the way of the ball, as in classic pong. This applies to every mode, online and two-player matches included.
+
+- No swing button, no heartbeat and no sharp "now" sparkle. The guide still clicks and sparkles until just before the ball arrives, and Left and Right are bigger.
+- Paddle School teaches a return and then aiming. Lines that mentioned swinging are played in part, or replaced by another recording, so nothing was recorded again.
+- Nan's brick and the fifty-smashes trophy are hidden. Anything already bought or won is kept in the save.
+- Opponents were not changed. In simulated matches they are about as hard as before. Online, the ball now keeps getting faster in a long rally, because there are no smashes to end one.
+- Keyboard focus stays on the game itself during play, so it is not lost when the middle button goes.
+
 The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are records of that work. The build scripts among them expect folders from the computer they ran on, and some names in them refer to files that were not kept. `rights/audit-evidence/lines.json` lists the exact words and voice description used for each original line.

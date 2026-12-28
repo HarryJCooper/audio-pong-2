@@ -33,6 +33,14 @@ Without a match server (`npm run solo`), the browser console shows one 404 for `
 
 ## Results so far
 
+For 2.2.0, in Chrome:
+
+- `npm run check` passes (`same.js` runs with the swing turned on), and `rules.js` lands the ball in the same place at both ends to within 0.0007.
+- `full-roster.cjs` beat all eleven opponents through every stage. The bot still pressed the middle button at every landing, and nothing happened.
+- The opening, Paddle School, the advanced drills and both headphone checks pass. A bot played the Open, Quick match, Endless, The Wall, the vent, the ending, the shop, the cabinet and a two-player match with no page errors.
+- A whole online match, with the app's copy hosting, including a pause, a dropped line and a quit.
+- Shortened lines were checked by a speech recogniser, not by ear. Firefox and Safari's engine were not repeated.
+
 For 2.1.0, in Chrome:
 
 - `npm run check` and `rules.js` pass, so the ball behaves exactly as in 2.0.0, and online players land it in the same place.

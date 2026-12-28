@@ -139,14 +139,16 @@
    status.setAttribute('role','status');
    status.textContent=titles.native+' selected.';
    frag.append(status);
-   const advance=selectControl('Earlier swing cues','timing',{
+   const advance=selectControl(PONG_SWING?'Earlier swing cues':'Headphone delay','timing',{
      auto:'Automatic',0:'Off',60:'60 ms',120:'120 ms',180:'180 ms',240:'240 ms'
    });
    const timingSelect=advance.querySelector('select');
    timingSelect.prepend(timingSelect.querySelector('[value=auto]'));
    const help=document.createElement('p');
    help.id='timingHelp'+i;
-   help.textContent='Automatic uses the output delay your browser reports. If your swings sound late on wireless headphones, try 120 ms. This only moves the heartbeat and sharp swing cue.';
+   help.textContent='Automatic uses the output delay your browser reports. '+(PONG_SWING
+     ?'If your swings sound late on wireless headphones, try 120 ms. This only moves the heartbeat and sharp swing cue.'
+     :'If the guide sounds run into the hit on wireless headphones, try 120 ms. This only clears other sounds out of the way sooner.');
    advance.querySelector('select').setAttribute('aria-describedby',help.id);
    frag.append(advance,help);
    const mixNote=document.createElement('p');
@@ -288,11 +290,13 @@
      [.68,'squeak',{x:-.18,y:-.8,z:-.42,g:.31}],
      ...[1.08,1.37,1.66,1.98].map((dt,i)=>[dt,'wood',{x:i*1.15-1.65,z:-3.2,y:-.86,g:.65}])
    ]],
-   hits:['Your return, their reply, then your smash.',()=>[
+   hits:[PONG_SWING?'Your return, their reply, then your smash.':'Your return, then their reply.',()=>[
      [0,'thud0',{x:-.24,z:-.72,y:-.11,g:.84}],
      [.6,'twack',{x:1.65,z:-3.1,g:1.08}],
-     [1.13,'swoosh',{x:.23,z:-.45,g:.56}],
-     [1.24,'smash',{x:.2,z:-.78,y:-.09,g:1.10}]
+     ...(PONG_SWING?[
+       [1.13,'swoosh',{x:.23,z:-.45,g:.56}],
+       [1.24,'smash',{x:.2,z:-.78,y:-.09,g:1.10}]
+     ]:[])
    ]],
    bounce:['A wall bounce can send the ball across to the other ear.',()=>[
      [0,'b_far',{x:-.75,z:-2.4,g:.67,rate:.96}],

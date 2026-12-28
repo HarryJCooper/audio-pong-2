@@ -14,10 +14,10 @@ await p.reload();await p.click('[data-mode-start=duoCalibration]');start=Date.no
 while(Date.now()-start<40000){
 const q=await p.evaluate(()=>({cal:!!AP.C?.calibrating,armed:!!AP.C?.calibrationArmed,label:AP.C?.label,confirmed:AP.save.duoCalibrated}));
 if(q.confirmed)break;
-if(q.cal&&q.armed){let i=q.label.includes('1')?0:1;if(!wrongSent){await p.keyboard.press(i===0?'ArrowUp':'w');wrongSent=true;await p.waitForTimeout(400);assert((await p.evaluate(()=>AP.C?.label||'')).includes('Player 1'),'wrong ear advanced without confirmation');}else if(lastId!==i||Date.now()-start>2000){await p.keyboard.press(i===0?'w':'ArrowUp');lastId=i;}}
+if(q.cal&&q.armed){let i=q.label.includes('1')?0:1;if(!wrongSent){await p.keyboard.press(i===0?'ArrowLeft':'a');wrongSent=true;await p.waitForTimeout(400);assert((await p.evaluate(()=>AP.C?.label||'')).includes('Player 1'),'wrong ear advanced without confirmation');}else if(lastId!==i||Date.now()-start>2000){await p.keyboard.press(i===0?'d':'ArrowRight');lastId=i;}}
 await p.waitForTimeout(90);
 }
 assert(await p.evaluate(()=>AP.save.duoCalibrated),'two player calibration incomplete');
-console.log('duo calibrated actual correct ear swings, rejected wrong ear');assert.equal(errs.length,0,errs.join('\n'));console.log('PASS',{errs});
+console.log('duo calibrated actual correct ear presses, rejected wrong ear');assert.equal(errs.length,0,errs.join('\n'));console.log('PASS',{errs});
 }finally{await b.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

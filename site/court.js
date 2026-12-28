@@ -2,13 +2,16 @@
    x runs from -1 (left wall) to 1 (right wall). y runs from 0 (your face) to 1 (theirs).
    Everything that happens is announced with say(event, data); game.js turns that into sound. */
 'use strict';
+/* Swinging is off: the ball comes back when the paddle is in its way, as in classic pong.
+   true brings back the timed swing, with its lessons, lines, shop item and trophy. */
+globalThis.PONG_SWING ??= false;
 {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r());
 class Court {
   /* o.f holds the silly rules in force: sheep butter turbo gear gap hush two frisk decoy flip drunk tiny fast lie horse */
   constructor(o) {
-    Object.assign(this, { T: 2, w: .24, spd: 1.7, to: 3, say() {}, rand: Math.random, f: {}, opp: {}, smashWin: .17, furyRate: 1, crates: true, assist: 'guide', phases: false }, o);
+    Object.assign(this, { T: 2, w: .24, spd: 1.7, to: 3, say() {}, rand: Math.random, f: {}, opp: {}, smashWin: .17, furyRate: 1, crates: true, assist: 'guide', phases: false, swings: PONG_SWING, topSpeed: 1.5 }, o);
     this.f = { ...this.f };
     this.ai = Object.assign({ w: .24, spd: 1.2, err: .16, smash: .08, mean: .5 }, o.opp);
     this.p = { x: 0, v: 0 }; this.q = { x: 0, to: 0 };
@@ -19,7 +22,7 @@ class Court {
   }
   get pw() { return this.w * (this.assist === 'full' ? 1.16 : 1) * (this.f.tiny ? .68 : 1) * (this.wide > 0 ? 1.55 : 1); }
   get qw() { return this.ai.w * (this.f.tiny ? .68 : 1); }
-  get base() { return (1 / this.T) * (this.f.fast ? this.localRules ? 2 : 1.5 : 1) * (this.f.two ? .8 : 1) * Math.min(1.5, 1 + this.rally * .022) * (this.slow > 0 ? .62 : 1); }
+  get base() { return (1 / this.T) * (this.f.fast ? this.localRules ? 2 : 1.5 : 1) * (this.f.two ? .8 : 1) * Math.min(this.topSpeed, 1 + this.rally * .022) * (this.slow > 0 ? .62 : 1); }
   r(a, b) { return a + this.rand() * (b - a); }
   gain(n) {
     const was=this.fury;
@@ -348,7 +351,7 @@ class Court {
     b.guess = clamp(predicted + b.guessError, -1, 1);
   }
   swing() {
-    if(this.cool>0||!this.live)return;
+    if(!this.swings||this.cool>0||!this.live)return;
     this.cool=.28;
     const swingWindow=this.smashWin*(this.assist==='full'?1.18:1);
     let b=null,dt=Infinity,inWindow=false;

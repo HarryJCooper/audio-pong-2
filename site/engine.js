@@ -428,7 +428,27 @@ async function boundedNative(n){
     if(next)next();else activeDecoders--;
   }
 }
+// Part of a recording, or several parts joined. See no-swing.js.
+function cutClip(b,spans){
+  const hz=b.sampleRate,fade=Math.round(.006*hz);
+  const parts=spans.map(([from,to])=>[Math.round(from*hz),Math.min(b.length,Math.round((to??b.duration)*hz))]);
+  const made=ctx.createBuffer(b.numberOfChannels,parts.reduce((n,[a,z])=>n+z-a,0),hz);
+  for(let ch=0;ch<b.numberOfChannels;ch++){
+    const src=b.getChannelData(ch),dst=made.getChannelData(ch);
+    let at=0;
+    for(const [a,z] of parts){
+      const n=z-a;
+      for(let i=0;i<n;i++)dst[at+i]=src[a+i]*Math.min(1,(i+1)/fade,(n-i)/fade);
+      at+=n;
+    }
+  }
+  return made;
+}
 async function decode(n){
+  const cut=PB.cuts?.[n];
+  return cut?cutClip(await decodeWhole(cut.from||n),cut.spans):decodeWhole(n);
+}
+async function decodeWhole(n){
   if(!raw[n]){const pack=packOf.get(n);if(pack)await getPack(pack);if(!raw[n])throw new Error('no sound '+n);}
   // Probe one clip before warm() fans out. A stalling browser gets only one
   // abandoned native decode, instead of hundreds of stuck concurrent callbacks.

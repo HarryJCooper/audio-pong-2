@@ -219,7 +219,8 @@ async function shop() {
   // Nan's ear trumpet only changes the alignment sparkle. Don't take
   // payment for it when the player has turned that sound off, even
   // if they changed assistance while listening to the price.
-  const available=key=>key!=='e'||save.assist!=='off';
+  // Her brick only helps a swing, so it stays off the shelf without one.
+  const available=key=>key==='s'?PONG_SWING:key!=='e'||save.assist!=='off';
   for(;;){
     const catalog=shelf.filter(([,key])=>available(key));
     const [key,i]=await menu(catalog,{mode:'shop',back:1,at,labels:['Left','Choose','Right','Leave']});
@@ -293,7 +294,7 @@ async function practiceSession(kind='intro') {
   ];
   await warm([
     ...FX('practice'),'b_sch','a_sch',...lesson,'t5','t8g','t8b2','t9',
-    't12g','t12w','t12n',...(!intro?['t18']:[])
+    ...(PONG_SWING?['t12g','t12w','t12n']:['t_place','aim_ok']),...(!intro?['t18']:[])
   ],true);
   await calm(null,null,0);
   place('a_sch',.34);
@@ -309,6 +310,7 @@ async function practiceSession(kind='intro') {
   c.atThem=b=>{events.landing=b.x;c.live=false;};
   function on(e,d) {
     events[e]=d||true;
+    if(e==='hit')events.steered=!!c.dir;
     if(e==='point')events.missed=true;
     if(e==='special'){
       c.live=false;
@@ -353,7 +355,7 @@ async function practiceSession(kind='intro') {
         fx('baa1',{...ears.far(sheep*.7,2.5),g:1});
         await wait(1);
       }
-      mode('game',['Left','Swing','Right','']);
+      mode('game',['Left',HIT,'Right','']);
       hands(c);
       c.T=T;
       c.cool=c.cleanStreak=c.streak=0;
@@ -396,9 +398,9 @@ async function practiceSession(kind='intro') {
     let previous;
     for(let n=0;n<tries;n++){
       const e=await feed(shot);
-      const ok=!!e.hit&&(aim!=='smash'||!!e.smash);
+      const ok=!!e.hit&&(aim==='smash'?!!e.smash:aim==='aim'?e.steered:true);
       const id=!e.hit?'t8b2':aim==='smash'?
-        (e.smash?'t12g':e.swing?'t12w':'t12n'):'t8g';
+        (e.smash?'t12g':e.swing?'t12w':'t12n'):aim==='aim'&&ok?'aim_ok':'t8g';
       if(id!==previous)await feedback(id);
       previous=id;
       if(ok)return true;
@@ -412,6 +414,9 @@ async function practiceSession(kind='intro') {
           const hint=guided()&&L.t_urgent?'t_urgent':e.swing?'t10':'t7b';
           AP.coachLine=hint;
           await explain(hint);
+        }else if(aim==='aim'){
+          AP.coachLine='t_place';
+          await explain('t_place');
         }
       }
     }
@@ -441,6 +446,12 @@ async function practiceSession(kind='intro') {
     const offset=c.p.x>0?-.58:.58;
     returned=await drill({x:c.p.x+offset,T:2.7});
     if(!intro)await explainGuide();
+    if(!PONG_SWING){
+      topic('Aim your return','t_place');
+      await explain('t_place');
+      await drill({x:c.p.x,T:2.5},'aim');
+      return;
+    }
     const timing=guided()&&guide==='t_quick'&&L.t_urgent?'t_urgent':'t9';
     topic('Swing as the ball arrives',timing);
     await explain(timing);
@@ -469,7 +480,7 @@ async function practiceSession(kind='intro') {
     if(!events.special){
       if(!c.fury)charge();
       AP.coachLine='k_fury';
-      mode('game',['Left','Swing','Right','Special']);
+      mode('game',['Left',HIT,'Right','Special']);
       c.serve(false);
       c.dir=side();
       onTap=k=>{if(k==='A')c.swing();else press(k);};
@@ -486,15 +497,17 @@ async function practiceSession(kind='intro') {
     }
   }
   async function advanced() {
-    topic('Advanced Paddle School','t9');
+    topic('Advanced Paddle School',PONG_SWING?'t9':'t5');
     if(!save.met.advancedIntro){
       await explain('t1');
       await explain('t2');
       save.met.advancedIntro=1;store();
     }
-    topic('Timed smash','t9');
-    await explain('t9');
-    for(const T of [2.6,1.95])smash=await drill({x:c.p.x,T},'smash',1)||smash;
+    if(PONG_SWING){
+      topic('Timed smash','t9');
+      await explain('t9');
+      for(const T of [2.6,1.95])smash=await drill({x:c.p.x,T},'smash',1)||smash;
+    }
     topic('Return a bank shot',clip('t_bank','t5'));
     await explain(AP.coachLine);
     for(const sign of [-1,1])returned=await drill({x:sign*.72,vx:sign*.92,T:2.7},'return',1)||returned;
@@ -515,7 +528,7 @@ async function practiceSession(kind='intro') {
     }
   }
   // Never hold up the Open. Award and save before the skippable ceremony.
-  if(!intro&&returned&&smash&&!save.school){
+  if(!intro&&returned&&(smash||!PONG_SWING)&&!save.school){
     save.school=1;
     earn(5);
     trophy('school');
@@ -595,7 +608,7 @@ async function openCorner(){
           if(k==='A')c.swing();
           if(k==='U'){leave=true;c.live=false;}
         };
-        mode('game',['Left','Swing','Right','Back']);
+        mode('game',['Left',HIT,'Right','Back']);
         c.dir=side();
         c.serve(false);
         hud();
@@ -617,7 +630,7 @@ async function openCorner(){
         else {
           // The direction must be held at contact. A late swing can add
           // power, but cannot change a ball already on its way back.
-          if(!explained&&c.assist!=='off'){
+          if(c.swings&&!explained&&c.assist!=='off'){
             explained=true;
             fx('heart',{mode:'self',g:.34,rate:2.18,slice:.45,cue:true,wet:0});
             await wait(.37);
@@ -681,7 +694,7 @@ async function fourReturns(){
       if(k==='A')c.swing();
       if(k==='U')leave=true;
     };
-    mode('game',['Left','Swing','Right','Back']);
+    mode('game',['Left',HIT,'Right','Back']);
     c.dir=side();
     c.serve(false);
     label();
@@ -815,7 +828,7 @@ async function rehearse(shot) {
         fx('coin',{...ears.far(c.q.x),g:.78});
         await wait(.78);
       }
-      mode('game',['Left','Swing','Right','']);
+      mode('game',['Left',HIT,'Right','']);
       hud();
       c.live=true;
       if(c.tues>0)PB.slow(true);
@@ -1042,7 +1055,7 @@ async function colinRally() {
   place('a_sla',.3);
   PB.setRoom(...ROOM.sla);
   PB.places?.arrive('sla',{coda:true});
-  mode('game',['Left','Swing','Right','']);
+  mode('game',['Left',HIT,'Right','']);
   let turns=0,ears;
   const c=newCourt({
     T:1.63,w:.34,smashWin:.22,crates:false,furyRate:0,
@@ -1058,7 +1071,7 @@ async function colinRally() {
     if(++turns===3)c.live=false;
   };
   ears=new Ears(c,{skin:'sch'});
-  AP.coachLine='t9';
+  AP.coachLine=PONG_SWING?'t9':'t7b';
   AP.onRepeat=reviewLiveRule;
   hands(c);
   try {
@@ -1077,7 +1090,7 @@ async function colinRally() {
 async function ending() {
   mode('skip');
   await warm([
-    ...FX('final'),...FX('practice'),'u_shop','b_sch','t9','a_sla',...V_OF('f'),
+    ...FX('final'),...FX('practice'),'u_shop','b_sch',PONG_SWING?'t9':'t7b','a_sla',...V_OF('f'),
     ...(PB.places?.assets('sla')||[]),...(PB.places?.assets('ending')||[])
   ],true);
   await calm('u_mum','a_cln',.3);
@@ -1768,17 +1781,18 @@ function duoBoard(c,show){
   else mode('skip');
   hud();
 }
+const calibrationLines=PONG_SWING?['cal_two']:['cal_two','cal_press'];
 async function duoCalibration(){
   music(null);
   place(null);
   mode('skip');
   C=null;
-  await warm([...FX('duo'),'b_sch','d2','d3','cal_two','cal_try','cal_done'],true);
-  await say('d2','d3','cal_two',{gap:0});
+  await warm([...FX('duo'),'b_sch','d2','d3',...calibrationLines,'cal_try','cal_done'],true);
+  await say('d2','d3',...calibrationLines,{gap:0});
   const c=new Duo();
   c.calibrating=true;
   c.board=0;
-  c.currentRule=()=>'cal_two';
+  c.currentRule=()=>calibrationLines;
   duoBoard(c,true);
   try{
     for(let i=0;i<2;i++){
@@ -1787,7 +1801,7 @@ async function duoCalibration(){
         c.calibrationArmed=false;
         c.label='Player '+(i+1)+' · '+(i?'right':'left')+' ear';
         hud();
-        $('cap').textContent=captions()?'One low beep means left. Two high beeps mean right. Swing at the sparkle.':'';
+        $('cap').textContent=captions()?'One low beep means left. Two high beeps mean right. '+(PONG_SWING?'Swing at the sparkle.':'Then press Left or Right.'):'';
         duoTone(i,-1);
         await wait(.56);
         duoTone(i,1);
@@ -1809,7 +1823,7 @@ async function duoCalibration(){
           await wait(.48);
           break;
         }
-        await say('cal_try',{keep:1,gap:0});
+        await say('cal_try',...(PONG_SWING?[]:['cal_press']),{keep:1,gap:0});
       }
     }
     save.duoCalibrated=1;
@@ -1851,17 +1865,17 @@ class DuoGuide {
     if(this.side!==null&&side!==this.side){
       for(const s of this.sources)if(s.startedAt>t)s.stop(.009);
     }
-    if(remaining<=.40&&!this.warning){
+    if(PONG_SWING&&remaining<=.40&&!this.warning){
       this.warning=true;
       if(remaining>.24)this.sources.push(ear(i,'heart',{g:.31,rate:2.18,slice:.45,cue:true}));
     }
-    if(remaining<=.18&&!this.sharp){
+    if(PONG_SWING&&remaining<=.18&&!this.sharp){
       this.sharp=true;
       if(aligned)this.sources.push(ear(i,'spark',{g:.54,rate:1.8}));
       else this.sources.push(...duoTone(i,side));
       return;
     }
-    if(remaining<.32||t-this.last<.115)return;
+    if(remaining<(PONG_SWING?.32:.16)||t-this.last<.115)return;
     if(t>=this.next||this.side!==side){
       this.sources.push(...duoTone(i,side));
       if(aligned&&this.side!==0)this.sources.push(ear(i,'spark',{g:.41}));
@@ -1935,7 +1949,7 @@ function duoPress(i,k,down){
   const c=C;
   if(AP.paused||!c?.duo)return;
   if(c.calibrating){
-    if(k==='A'&&down&&c.calibrationArmed&&c.calibrationInput===null)c.calibrationInput=i;
+    if((k==='A'||!PONG_SWING)&&down&&c.calibrationArmed&&c.calibrationInput===null)c.calibrationInput=i;
     return;
   }
   if(k==='A'){
@@ -2087,7 +2101,7 @@ async function go(fn) {
 }
 function pause(reason='manual') {
   if (AP.paused || $('game').hidden || !PB.ctx) return;
-  pauseFocus=document.activeElement===$('pause')?$('kA'):document.activeElement;
+  pauseFocus=document.activeElement===$('pause')?$('game'):document.activeElement;
   AP.paused=true;
   PB.freezeGame();
   $('unmute').pause();
@@ -2134,7 +2148,7 @@ async function resume() {
   AP.onPause?.(false);
   showPause(false);
   const target=pauseFocus?.isConnected&&!pauseFocus.disabled&&!pauseFocus.closest('[hidden]')
-    ? pauseFocus:C?.duo?$('pause'):$('kA');
+    ? pauseFocus:C?.duo?$('pause'):$('game');
   target.focus({preventScroll:true});
   return true;
 }
@@ -2165,7 +2179,7 @@ async function quit() {
   showPause(false);
   hud();
   mode('skip');
-  $('kA').focus({preventScroll:true});
+  $('game').focus({preventScroll:true});
   go(async()=>{await PB.get('q_quit');await say('q_quit');});
   if (document.hidden) holdBackground();
 }
@@ -2286,7 +2300,7 @@ Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, 
   for(const b of document.querySelectorAll('#top button')){
     b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault();});
     b.addEventListener('click',e=>{
-      if(e.detail>0&&!AP.paused&&b.id!=='pause'&&!C?.duo)$('kA').focus({preventScroll:true});
+      if(e.detail>0&&!AP.paused&&b.id!=='pause'&&!C?.duo)$('game').focus({preventScroll:true});
     });
   }
   $('hearRule').onclick=reviewRule;
@@ -2354,7 +2368,7 @@ Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, 
     }
     if(AP.opening!==job)return;
     finishOpening(false);
-    $('ready').textContent='';$('home').hidden=true;$('game').hidden=false;PB.musOn(save.mus);$('kA').focus({preventScroll:true});
+    $('ready').textContent='';$('home').hidden=true;$('game').hidden=false;PB.musOn(save.mus);$('game').focus({preventScroll:true});
     const map={radio:()=>PB.fm.browse(true),quick,practice,advancedSchool,calibrate,duoCalibration,duo,tour,endless,wall,vent,house,school,mainMenu};
     go(async()=>{if(name==='intro'){if(!save.intro&&!save.seen)await practiceSession('intro');}else if(map[name])await map[name]();});
     if (document.hidden) holdBackground();

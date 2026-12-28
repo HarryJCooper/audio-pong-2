@@ -41,7 +41,7 @@ class Duo {
     return {player,x,error,seconds,aligned:Math.abs(error)<this.w*.87,leg:this.leg};
   }
   swing(i){
-    if(!this.live||this.p[i].cool>0)return;
+    if(!globalThis.PONG_SWING||!this.live||this.p[i].cool>0)return;
     this.p[i].cool=.4;
     this.say('swing',i);
     const {player,seconds}=this.incoming();

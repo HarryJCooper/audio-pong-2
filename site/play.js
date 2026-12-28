@@ -235,14 +235,15 @@ let mus = null; function music(n, v = .5) { if (mus && mus.n === n && !mus.dead)
 let bed = null; function place(n, v = 1) { if (bed) bed.stop(.5); bed = n ? play(n, { mode: 'bed', loop: true, g: v }) : null; }
 
 // ---------------------------------------------------------------- trophies
-const TRO = Object.keys(L).filter(k => /^z_[a-z]+$/.test(k) && !['z_n', 'z_got'].includes(k)).map(k => k.slice(2)), won = [];
+const TRO = Object.keys(L).filter(k => /^z_[a-z]+$/.test(k) && !['z_n', 'z_got', ...(PONG_SWING ? [] : ['z_smash'])].includes(k)).map(k => k.slice(2)), won = [];
 function trophy(k) { if (save.tro[k]) return; save.tro[k] = 1; store(); won.push(k); }
 const count = (k, n = 1) => (save.n[k] = (save.n[k] || 0) + n);
 async function giveTrophies() { while (won.length) { const k = won.shift(); await warm(['jtro','z_got', 'z_' + k]); fx('jtro', { g: .6 }); await wait(.5); await say('z_got', 'z_' + k); } }
 function earn(n) { save.bis += n; count('bis', n); store(); hud(); }
 
 // ---------------------------------------------------------------- the screen: a scoreboard nobody in Dusklight can see
-const LABEL = { game: ['Left', 'Swing', 'Right', 'Special'], menu: ['Left', 'Choose', 'Right', 'Back'], pick: ['Left', 'Repeat', 'Right', ''], next: ['Left', 'Middle', 'Right', ''], skip: ['', 'Skip', '', ''], shop: ['Left', 'Buy', 'Right', 'Leave'], wall: ['Left', 'Swing', 'Right', 'Who is left?'], ball: ['Left', '', 'Right', ''] };
+const HIT = PONG_SWING ? 'Swing' : '';
+const LABEL = { game: ['Left', HIT, 'Right', 'Special'], menu: ['Left', 'Choose', 'Right', 'Back'], pick: ['Left', 'Repeat', 'Right', ''], next: ['Left', 'Middle', 'Right', ''], skip: ['', 'Skip', '', ''], shop: ['Left', 'Buy', 'Right', 'Leave'], wall: ['Left', HIT, 'Right', 'Who is left?'], ball: ['Left', '', 'Right', ''] };
 function mode(m,labels) {
   globalThis.AP?.showPulse?.('');
   const names=labels||LABEL[m];
@@ -337,7 +338,7 @@ class Ears {
     this.lead=0;this.feedbackAt=-1;this.nextContact=new WeakMap();
     this.lastGuideAt=-1;
     this.struck=new WeakSet();
-    if(!c.link&&!AP.net)c.swingAdjustment=(b,late)=>{
+    if(c.swings&&!c.link&&!AP.net)c.swingAdjustment=(b,late)=>{
       if(this.focusBall!==b||c.freeze>0||c.rulePending||c.assist==='off'||b.arm)return 0;
       const pulse=this.guides.get(b)?.timing;
       if(!pulse)return 0;
@@ -481,8 +482,11 @@ class Ears {
       return;
     }
     const target=this.spot(info.x,0);
-    if(remaining<smashAt+.14)this.stopGuide(state);
-    if(!state.urgent&&remaining<=.40){
+    // Leave the last moment to the ball itself. With swings, that is
+    // where the heartbeat and the sharp sparkle go.
+    const last=c.swings?smashAt+.14:.16;
+    if(remaining<last)this.stopGuide(state);
+    if(c.swings&&!state.urgent&&remaining<=.40){
       state.urgent=true;
       // First pair only. The second pair in this recording used to land
       // on top of the sharper final pulse and the racket.
@@ -491,7 +495,7 @@ class Ears {
         this.pulse(signal,'Heartbeat',info.time-.40);
       }
     }
-    if(remaining<=smashAt){
+    if(c.swings&&remaining<=smashAt){
       if(info.time>.035){
         state.smash=true;
         const sound=state.aligned
@@ -504,13 +508,13 @@ class Ears {
       }
       return;
     }
-    if(remaining<smashAt+.14)return;
+    if(remaining<last)return;
     // A live click or sparkle reads better in the gap between two real
     // beeps. Keep it immediate when the current rate leaves no clean gap.
     const untilBeep=(this.nb.get(b)||0)-t;
     const gap=.085+.26*b.y;
     const delay=untilBeep>gap-.055&&untilBeep>.16 ? .07 : 0;
-    if(delay&&remaining-delay<smashAt+.14)return;
+    if(delay&&remaining-delay<last)return;
     // An arrival in the return zone is actionable immediately. Do not
     // wait for the previous horizontal click's half-second timer.
     if((t>=state.next||side!==state.side)&&t-this.lastGuideAt>.10){
@@ -683,7 +687,7 @@ class Ears {
         const target=b===this.focusBall&&first.info.accurate&&!first.info.uncertain;
         const aligned=target&&Math.abs(first.info.x-c.p.x)<w*.84;
         const swing=clamp(c.smashWin*(c.assist==='full'?1.18:1),.12,.23);
-        const nearCue=this.spark&&c.assist!=='off'&&aligned&&Math.abs(first.info.time-this.lead-swing)<.065;
+        const nearCue=c.swings&&this.spark&&c.assist!=='off'&&aligned&&Math.abs(first.info.time-this.lead-swing)<.065;
         const secondary=b.bonus&&inb&&this.focusBall!==b;
         const level=b.fake?.40:secondary?.32:inb?.72+.3*Math.min(1,o):.4;
         const ping=fx(b.fake ? 'b_fake' : 'b_' + this.skin, { ...p, rate: r, g: level*(nearCue?.65:1), wet: .10,cue:!b.fake,...(b.fake?{bus:'effects'}:{}) });
@@ -971,8 +975,8 @@ function pointReply(id,d,play) {
 // Only teach cues the listener can actually hear. The raw ball retains
 // its position, pitch and pulse even when the projected guide is off.
 const byEar={
-  t_quick:'t5',t6:'t5',t_guide:'t5',t_urgent:'t9',dir_h:'phase_dir_0',
-  phase_far_1:'t7b',phase_sis_0:'h_hush',phase_don_2:'t7b',phase_cln_2:'t9'
+  t_quick:'t5',t6:'t5',t_guide:'t5',t_urgent:PONG_SWING?'t9':'t7b',dir_h:'phase_dir_0',
+  phase_far_1:'t7b',phase_sis_0:'h_hush',phase_don_2:'t7b',...(PONG_SWING?{phase_cln_2:'t9'}:{})
 };
 function instruction(line,assist=save.assist){
   return assist==='off'&&byEar[line]||line;
@@ -1112,7 +1116,7 @@ async function match(i, o = {}) {
     c.special=()=>special('goose');
   }
   AP.onRepeat=reviewLiveRule;
-  AP.coachLine=o.quick?'t9':baseRule;
+  AP.coachLine=o.quick?(PONG_SWING?'t9':'t5'):baseRule;
   c.currentRule=()=>{
     if(o.quick)return instruction('t_quick',c.assist);
     if(o.house)return houseRules(id,c.f);

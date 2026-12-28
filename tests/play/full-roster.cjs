@@ -15,7 +15,7 @@ const url=process.env.URL||'http://127.0.0.1:8787/';
    AP.go(()=>AP.modes.match(i,{again:true,to:i>=9?5:3,mute:1}));
    const t0=performance.now(),out={foe:i,active:false,states:0,points:[],critical:0,priorityHigh:0,realBeep:0,guide:0,urgent:0,smashCue:0,actualPan:0,decoyGuide:false,speechOverlap:0,maxRally:0,pointBreaks:[],sources:[],phases:[]};
    let lastScore='',previousLive=false,stopAt=null;const names=new Set(),ids=new WeakSet();
-   while(performance.now()-t0<100000){
+   while(performance.now()-t0<180000){
     const c=AP.C;const m=document.querySelector('#pad').dataset.m,ss=[...PB.srcs].filter(s=>!s.dead);for(const s of ss){names.add(s.n);}
     if(c?.live&&c.balls){
       out.active=true;out.states++;out.maxRally=Math.max(out.maxRally,c.rally);if(!out.phases.includes(c.phaseStage))out.phases.push(c.phaseStage);
@@ -51,6 +51,8 @@ const url=process.env.URL||'http://127.0.0.1:8787/';
   results.push(stats);console.log(JSON.stringify(stats)); 
  }
  const receipt={results,errors,warnings:warnings.slice(0,50)};fs.writeFileSync(process.env.OUT||'tests/full-roster.json',JSON.stringify(receipt,null,2));
- assert.equal(errors.length,0,errors.join('\n'));assert(results.every(r=>r.active&&r.realBeep>0&&r.actualPan>0&&!r.decoyGuide&&r.points.some(p=>Math.max(...p)>=(r.foe>=9?5:3))));assert(results.some(r=>r.urgent>0&&r.priorityHigh>0));console.log('PASS');
+ assert.equal(errors.length,0,errors.join('\n'));assert(results.every(r=>r.active&&r.realBeep>0&&r.actualPan>0&&!r.decoyGuide&&r.points.some(p=>Math.max(...p)>=(r.foe>=9?5:3))));assert(results.some(r=>r.priorityHigh>0));
+ // The bot still presses the middle button at every landing. With the swing off that must do nothing.
+ assert(results.every(r=>!r.urgent&&!r.smashCue&&!r.sources.some(n=>['smash','swoosh','swoosh2'].includes(n))));console.log('PASS');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

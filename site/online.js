@@ -12,7 +12,8 @@ const SERVER = globalThis.AP_OFFLINE?'':String(globalThis.AP_SERVER || new URL('
 
 // ---------------------------------------------------------------- the court: my half is real, their half is reported
 class NetCourt extends Court {
-  constructor(o) { super({ crates: false, ...o }); this.n = 0; this.goosed = 0; this.sentX = 9; this.sentT = 0; this.inHit = false; this.q.to = 0; }
+  constructor(o) { super({ crates: false, topSpeed: PONG_SWING ? 1.5 : 2.1, ...o });   // two good players would rally for ever without smashes, so the ball keeps getting faster
+    this.n = 0; this.goosed = 0; this.sentX = 9; this.sentT = 0; this.inHit = false; this.q.to = 0; }
   think(b) { b.guess = 0; }
   pace(b) { return b.stretch || 1; }
   them(s) { this.q.x += (clamp(this.q.to, -1, 1) - this.q.x) * Math.min(1, s * 14); }
@@ -395,7 +396,7 @@ document.addEventListener('visibilitychange',()=>{if (!AP.paused) net?.v.enforce
   }
   function here(link) {
     if (!link.loaded || !$('game').hidden) return; document.title = link.them + ' is here'; show(link); fx('doorb', { x: 1, z: -1, g: .6 }); buzz(200);
-    const start = () => { if (net !== link || !link.both || !$('game').hidden || document.hidden) return; document.title = title; $('oplay').hidden = true; $('home').hidden = true; $('game').hidden = false; PB.musOn(save.mus); $('kA').focus({ preventScroll: true }); go(online); };
+    const start = () => { if (net !== link || !link.both || !$('game').hidden || document.hidden) return; document.title = title; $('oplay').hidden = true; $('home').hidden = true; $('game').hidden = false; PB.musOn(save.mus); $('game').focus({ preventScroll: true }); go(online); };
     const tryStart=async()=>{
       if (net!==link || document.hidden || !link.both || !$('game').hidden) return;
       try { await PB.resumeAudio(2100);start(); }

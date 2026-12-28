@@ -15,7 +15,7 @@ if(s.live&&s.ball){active=true;if(lastBall!==s.label){feeds++;lastBall=s.label;}
 else{await p.evaluate(()=>{AP.release('L');AP.release('R');});}if(s.active)smashes++;
 if(s.intro&&s.mode==='menu')break;await p.waitForTimeout(75);
 }
-const introTime=(Date.now()-start)/1000;assert(active&&feeds>=2,'intro did not play two real feeds');assert(await p.evaluate(()=>AP.save.intro),'intro not completed'); console.log('intro',{introTime,feeds,smashes});
+const introTime=(Date.now()-start)/1000;assert(active&&feeds>=2,'intro did not play two real feeds');assert(await p.evaluate(()=>AP.save.intro),'intro not completed');assert(!smashes,'a smash with the swing off'); console.log('intro',{introTime,feeds,smashes});
 await p.evaluate(()=>{AP.go(AP.modes.calibrate);});let attempts=0,correct=0;
 start=Date.now();while(Date.now()-start<30000){const s=await p.evaluate(()=>({mode:document.querySelector('#pad').dataset.m,head:[...PB.srcs].filter(x=>x.n==='b_sch'&&!x.dead).map(x=>x.x),ok:AP.save.calibrated,caption:document.querySelector('#cap').textContent}));if(s.ok){correct=2;break;}if(s.mode==='menu'&&s.head.length){await p.evaluate(k=>AP.press(k),s.head[0]<0?'L':'R');attempts++;await p.waitForTimeout(800);}await p.waitForTimeout(100);}
 assert(correct===2,'solo calibration did not pass: '+JSON.stringify(await p.evaluate(()=>({caption:document.querySelector('#cap').textContent,mode:document.querySelector('#pad').dataset.m,sounds:[...PB.srcs].map(x=>x.n),save:AP.save})))+' errors '+errs.join(';'));console.log('solo calibrated',attempts);
@@ -23,10 +23,10 @@ await p.evaluate(()=>{AP.go(AP.modes.duoCalibration);});start=Date.now();let wro
 while(Date.now()-start<40000){
 const q=await p.evaluate(()=>({cal:!!AP.C?.calibrating,armed:!!AP.C?.calibrationArmed,label:AP.C?.label,confirmed:AP.save.duoCalibrated}));
 if(q.confirmed)break;
-if(q.cal&&q.armed){let i=q.label.includes('1')?0:1;if(!wrongSent){await p.evaluate(i=>AP.duoPress(1-i,'A',true),i);wrongSent=true;await p.waitForTimeout(400);}else if(lastId!==i||Date.now()-start>2000){await p.evaluate(i=>AP.duoPress(i,'A',true),i);lastId=i;}}
+if(q.cal&&q.armed){let i=q.label.includes('1')?0:1;if(!wrongSent){await p.evaluate(i=>AP.duoPress(1-i,-1,true),i);wrongSent=true;await p.waitForTimeout(400);}else if(lastId!==i||Date.now()-start>2000){await p.evaluate(i=>AP.duoPress(i,1,true),i);lastId=i;}}
 await p.waitForTimeout(90);
 }
 assert(await p.evaluate(()=>AP.save.duoCalibrated),'two player calibration incomplete');
-console.log('duo calibrated actual correct ear swings, rejected wrong ear');assert.equal(errs.length,0,errs.join('\n'));console.log('PASS',{errs});
+console.log('duo calibrated actual correct ear presses, rejected wrong ear');assert.equal(errs.length,0,errs.join('\n'));console.log('PASS',{errs});
 }finally{await b.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
