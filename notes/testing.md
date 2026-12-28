@@ -36,6 +36,8 @@ Without a match server (`npm run solo`), the browser console shows one 404 for `
 
 To play with the touch controls and nothing else, put `HANDS=touch` in front of `full-roster.cjs` or `run.py`. `tests/touch-hands.js` turns the bot's presses into fingers on glass.
 
+`node tests/voices.cjs` lists any words read out during play that have no recording. With `--script` it pretends every line in `voices/readerlines.py` has been recorded, so a changed sentence shows up before anyone records it.
+
 ## Results so far
 
 For 2.7.0, in Chrome:

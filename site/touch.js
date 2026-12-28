@@ -45,6 +45,7 @@ const words=()=>screen==='court'?[SAY.court,upwards(),'Flick down for the score.
 // ------------------------------------------------------------------ lessons
 // The game waits while a control is explained. An online match cannot wait.
 const remember=()=>{try{localStorage.setItem('eyesfree.taught',JSON.stringify([...taught]));}catch{}};
+let asked=0;
 const playingOnline=()=>typeof net!=='undefined'&&!!net;
 async function teach(){
   // Flicking up means something different on some courts, so that part is learned separately.
@@ -59,10 +60,16 @@ async function teach(){
     remember();EF.say(text+first);
     return;
   }
+  // The voice is ready before the game is held, so holding it is never silent.
+  const turn=++asked,now=screen;
+  if(EF.deviceSilent&&!EF.recorded(text))return;
+  await EF.ready(text);
+  if(turn!==asked||lesson||!active()||screen!==now||PB.isFrozen()||document.hidden)return;
   const mine=lesson={ids};
   EF.dropFingers();PB.freezeGame();
   $('touchSay').textContent=text;
   await EF.say(text);
+  if(EF.unheard)mine.ids=[];
   if(lesson===mine)await endLesson();
 }
 async function endLesson(){
