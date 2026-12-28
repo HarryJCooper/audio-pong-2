@@ -931,7 +931,8 @@ function liveVoice(node){
     },
     place(){
       const t=ctx.currentTime;
-      if(at&&world)v.gain.setTargetAtTime(world.put(at,{x,z,y:0,speech:true}),t,.05);
+      // As loud wherever they stand: a microphone is quieter than a recording as it is.
+      if(at&&world)v.gain.setTargetAtTime(world.put(at,{x,z,y:0,speech:true})*(1.5+Math.hypot(x,z))/2.5,t,.05);
       else if(p?.positionX){p.positionX.setTargetAtTime(x,t,.05);p.positionZ.setTargetAtTime(z,t,.05);}
       else p?.setPosition(x,0,z);
     },

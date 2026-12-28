@@ -97,3 +97,11 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - `tests/spaces.js` now fails if any arena rings at 8 kHz for longer than air allows.
 - On the iPhone, the sound starts again by itself when iOS stops the game's audio clock.
 - Checked on a recording of a full match: no arena's echo is brighter than a real room's, none flutters, and 7 of 191 stretches of speech are hard to hear, from 19 of 224. Nobody has listened to it yet.
+
+**Next version, not released yet.** The game moves into the shared acoustic engine.
+
+- Harry: "The ball should be part of the simulation." The ball, its bounces and hits, feet, voices and a friend's microphone are now sources in the engine our other games use (version 2.7), so each new version of it can improve this game too. The arenas keep their odd features.
+- A ball that is only true to life was hard to place, because echo comes back from every side. So inside the engine the far ear gets less of it, it grows a little more as it comes, and it keeps about a third of its own echo. Hits and bounces keep all of theirs.
+- You now walk from wall to wall as you cross the court, and the echo of the nearer wall comes sooner.
+- The Farmer's barn has wind in its boards and your mother's bedroom a clock by the bed, because a check found those two places the easiest to confuse.
+- The sound of 2.9.0 is still there underneath. It takes over by itself if the engine can't run, and `?oldsound` in the address asks for it.

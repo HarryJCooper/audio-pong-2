@@ -65,7 +65,7 @@ const SPACES = {
     near: -9, far: -9, talk: -5, ring: [[127, .5, 0], [191, .45, 2], [254, .4, 2], [318, .3, 1]], door: 420, engine: { up: 12, sounds: [['clock', 1, -.55, -.75, 1.1]] } },
   emp: { name: 'a marble throne room, so long that everything you do comes back and bows',
     size: [34, 22, 76], you: 10, gap: 9, side: 'marble', roof: 'marble', floor: 'marble', back: 'marble', front: 'marble', full: 260, secs: [4.6, 5, 5.2, 5, 3.8, 2.3, 1.1],
-    near: -5, far: -2.5, talk: -12, slaps: [3, [.38, 0, 0, 5500], [.76, -5, 0, 2500], [1.14, -10, 0, 1400], [1.52, -15, 0, 900]], stairs: [-1, .2], engine: { slaps: [1, [.38, 0, 0, 2800], [.76, -5, 0, 1600], [1.14, -10, 0, 1100], [1.52, -15, 0, 800]], stairs: [-9, .2] } },
+    near: -5, far: -2.5, talk: -12, slaps: [3, [.38, 0, 0, 5500], [.76, -5, 0, 2500], [1.14, -10, 0, 1400], [1.52, -15, 0, 900]], stairs: [-1, .2], engine: { up: -3, slaps: [1, [.38, 0, 0, 2000], [.76, -5, 0, 1000], [1.14, -10, 0, 600], [1.52, -15, 0, 450]], stairs: [-9, .2] } },
   cln: { name: 'the inside of a giant rubber ball',
     size: [9, 9, 9], you: 2.5, gap: 5, side: 'rubber', roof: 'rubber', floor: 'rubber', back: 'rubber', front: 'rubber', full: 0, secs: [1.3, 1.2, .95, .65, .42, .26, .13],
     near: -9, far: -6, talk: -7, whirl: [1, 9, .6], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]], engine: { up: 4, whirl: [-4, 9, .6] } },

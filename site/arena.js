@@ -19,7 +19,7 @@
 'use strict';
 {
 const PB = globalThis.PB || (globalThis.PB = {});
-const LOUD = .62, LEAN = 17, PASS = 2, CLEAR = .45, EAR = 1.6, APART = 400;
+const LOUD = .62, LEAN = 17, PASS = 2, CLEAR = .36, EAR = 1.6, APART = 400;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* What the engine calls the surfaces in spaces.js. The numbers are the share soaked up at 250 Hz, 1 kHz and 4 kHz. */
 const MADE = {
