@@ -34,7 +34,7 @@ const SOAK = {
    where we push it past what the walls would do. near, far: how loudly the place answers a sound at each end, in dB against the sound itself.
    talk: how much less of it speech gets, where the words would drown.
    engine: what changes in the shared engine. up is how much louder the place rings there, in dB.
-   clear: how much of its echo the ball keeps there. bed: where the place's recording comes from, right, up and behind, and crowd: where the people are.
+   clear: how much of its echo the ball keeps there. dull: how much of the top is left, for small hard places. bed: where the place's recording comes from, right, up and behind, and crowd: where the people are.
    sounds: things that are always there, each with where it is from your ears (right, up, behind), how loud, and its pitch.
    The rest are the odd things that a few of the places do, each with its level against the plain room. */
 const SPACES = {
@@ -43,7 +43,7 @@ const SPACES = {
     near: -8.5, far: -7.5, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]], engine: { bed: [[-4.5, .2, -8], [4.6, -.6, 2.5]], crowd: [2.5, .4, 4], up: -2, sounds: [['wind', -3.6, 1.8, -5, .8, 262], ['wind', 4.4, 2.2, 1.5, .5, 349]] } },
   mau: { name: 'a tiny tiled café where every shelf is stacked with cups',
     size: [5, 2.5, 7.5], you: 2, gap: 4, side: 'tile', roof: 'plaster', floor: 'tile', back: 'tile', front: 'tile', full: 12, secs: [.5, .7, .9, 1.05, 1, .8, .5],
-    near: -5, far: -3, talk: -4, cups: -5, engine: { bed: [[2.1, -.2, -1.4], [-2, -.5, 1.1]], crowd: [-1, .2, 1.6], up: 3, clear: .2, cups: -11, secs: [.35, .45, .58, .72, .66, .45, .26] } },
+    near: -5, far: -3, talk: -4, cups: -5, engine: { bed: [[2.1, -.2, -1.4], [-2, -.5, 1.1]], crowd: [-1, .2, 1.6], up: 3, clear: .2, cups: -11, dull: .4, secs: [.35, .45, .58, .72, .66, .45, .26] } },
   sla: { name: 'a low arcade of pinball machines, with their springs twanging',
     size: [10, 2.6, 16], you: 5, gap: 6, side: 'machines', roof: 'plaster', floor: 'carpet', back: 'machines', front: 'machines', full: 60, secs: [.32, .3, .26, .22, .18, .15, .12],
     near: -9, far: -8, springs: 4, talk: -2, engine: { bed: [[-4.4, -.3, -3], [4.4, -.3, 2]], crowd: [0, .2, 3], up: 3 } },
@@ -207,7 +207,7 @@ function build(id, where, sr, room) {
     for (let k = 1, g = 1; k * lap / 4 < longest && g > .01; k++, g *= keep) slap(k * lap / 4, g, [0, 1, 0, -1][k % 4], 2400 * .82 ** (k - 1), 90);
   });
   // The engine's rooms are as bright as the brightest real ones. Ours are heard far more often, so the top comes down by 3 dB.
-  if (room !== undefined) for (const x of [L, R]) for (let i = 0, y = 0, a = 1 - Math.exp(-TAU * 3600 / sr); i < N; i++) { y += a * (x[i] - y); x[i] = y + (x[i] - y) * .66; }
+  if (room !== undefined) for (const x of [L, R]) for (let i = 0, y = 0, a = 1 - Math.exp(-TAU * 3600 / sr); i < N; i++) { y += a * (x[i] - y); x[i] = y + (x[i] - y) * .66 * (s.dull ?? 1); }
   if (!s.dead) level(L, R, out);
   // The notes a place hums. Their level is what a steady rumble at that pitch would get, or they would swallow the ball.
   A = L; B = R; for (const [hz, secs, g] of s.ring || []) tone(hz, secs, dB(g) * 13.8 / (secs * sr));
