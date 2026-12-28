@@ -4,6 +4,8 @@
 const PB = globalThis.PB || (globalThis.PB = {});
 {
 let ctx, master, music, musG, out, scored, scenery, doorway;
+// The shared acoustic engine, once it is up. Without it everything below plays the way it did before. See arena.js.
+let world=null,opening=null,bedSend=null;
 const routes = {}, rooms = {}, warped = {};
 const MIX_KEY = 'audio-pong-2-mix-v1';
 const mixDefaults = {speech:1,music:1,environment:1,effects:1,echo:1,master:1};
@@ -63,7 +65,10 @@ function speechSpace(){
   // What a cheer or a hit left ringing gives way to the words too.
   smoothed(hush.crowd.gain,active?.12:1,active?.07:.7);
   smoothed(hush.court.gain,active?.3:1,active?.09:.5);
+  world?.level('environment',worldShare('environment'),active?.07:.7);
 }
+// How much of each kind of sound the arena rings with, in the shared engine.
+const worldShare=id=>(mix[id]??mix.effects)*(id==='speech'?placed.talk*(1-.5*rallyPriority):id==='environment'?(1-.5*rallyPriority)*(speaking.size&&mix.speech>0?.4:1):1);
 function applyMix(snap=false,prior=0) {
   if(!ctx)return;
   const target={speech:mix.speech*(1-.82*rallyPriority),music:mix.music*(1-.88*rallyPriority),environment:mix.environment*(1-.78*rallyPriority),effects:mix.effects*(1-.38*rallyPriority),cue:mix.effects};
@@ -76,6 +81,10 @@ function applyMix(snap=false,prior=0) {
     for(const k of ['back','crowd'])set(rooms[k].wet.gain,placed.level*mix.echo*(1-.8*rallyPriority)*lift());
     for(const id of ['speech','environment','effects','cue'])
       for(const end of ['near','far'])set(rooms[id][end].gain,(mix[id]??mix.effects)*(id==='speech'?placed.talk:1));
+  }
+  if(world){
+    set(rooms.world.wet.gain,placed.level*mix.echo*(1-.55*rallyPriority)*lift());
+    for(const id of ['speech','environment','effects','cue'])world.level(id,worldShare(id),snap?.003:.09);
   }
   speechSpace();
 }
@@ -236,7 +245,26 @@ function connectAudio(){
   spatialReady=typeof PBHRTF!=='undefined'&&PBHRTF.selected!=='native'
     ?PBHRTF.load(PBHRTF.selected,ctx.sampleRate).catch(()=>native)
     :native;
+  if(PB.arenas&&!opening){
+    opening=PB.arenas.open(ctx,{outs:{speech:routes.speech,cue:routes.cue,environment:warped.environment,effects:warped.effects,fitting:scenery},out:rooms.world.wet,
+      profile:headNow()}).then(w=>{world=w;if(w){applyMix(true);if(placed.id!==null)goTo(placed.id);}},e=>console.warn('Acoustic engine:',e));
+    // Wait for it before the first ball, but not for ever.
+    spatialReady=Promise.all([spatialReady,Promise.race([opening,new Promise(ok=>setTimeout(ok,9000))])]);
+  }
   return live;
+}
+/* The engine has stopped, or this phone can't keep up. Carry on with the sound the game had before. */
+const goTo=id=>PB.spaces.all[id]?setSpace(id):setRoom(...id.split('|').map(Number));
+const liveOnes=new Set();
+function dropWorld(error){
+  if(!world)return;
+  console.warn('Acoustic engine:',error);PB.arenaFailed=String(error?.message||error);
+  const w=world;world=null;
+  bedSend.disconnect();bedSend.connect(rooms.environment.far);
+  for(const s of srcs)if(s.at3d)s.stop(.02);
+  for(const one of liveOnes)one.again();
+  try{w.end();}catch{}
+  const id=placed.id;placed.id=null;if(id!==null)goTo(id);
 }
 function start() {
   if (ctx) return connectAudio();
@@ -262,13 +290,14 @@ function start() {
      both can fall away as the ball lands, and the crowd's under the voices. The volume controls act on what goes in, so a muted sound leaves no echo. */
   Object.assign(hush,{court:g(out),crowd:g(master)});
   rooms.court={wet:g(hush.court,0)};rooms.back={wet:g(master,0)};rooms.crowd={wet:g(hush.crowd,0)};
+  rooms.world={wet:g(hush.court,0)};
   for(const [zone,to] of [['near','court'],['far','court'],['behind','back'],['around','crowd']]){
     const cv=rooms[zone]=ctx.createConvolver();cv.normalize=false;cv.connect(rooms[to].wet);
   }
   rooms.speech={near:g(rooms.behind),far:g(rooms.behind)};
   rooms.environment={near:g(rooms.around),far:g(rooms.around)};
   for(const id of ['effects','cue'])rooms[id]={near:g(rooms.near),far:g(rooms.far)};
-  scenery.connect(g(rooms.environment.far,.3));
+  bedSend=g(rooms.environment.far,.3);scenery.connect(bedSend);
   applyMix(true);
   return connectAudio();
 }
@@ -281,6 +310,7 @@ function impulse(pair){
 }
 function prepare(id){
   if(!PB.spaces.all[id])return null;
+  if(world)try{return world.prepare(id);}catch(e){dropWorld(e);}
   const old=built.get(id);if(old)return old;
   const made={near:impulse(PB.spaces.build(id,'near',ctx.sampleRate)),far:impulse(PB.spaces.build(id,'far',ctx.sampleRate))};
   built.set(id,made);
@@ -302,8 +332,23 @@ function moveTo(id,made,{hangs,swell=0,door=0,talk=0}){
   if(first){enter();return;}
   placed.level=0;applyMix();setTimeout(enter,210);
 }
+/* The same, in the shared engine. The rooms stand side by side, so moving is only a matter of standing in another one. */
+function stepInto(id,name,{swell=0,door=0,talk=0,wet=1}={}){
+  if(world.place===id)return true;
+  try{
+    const r=world.enter(name);
+    world.place=id;moving++;
+    bedSend.disconnect();bedSend.connect(world.way('environment',r));
+    PB.hangs=Math.min(6,r.T[1]);
+    Object.assign(placed,{id,level:wet,swell,stir:0,door,talk:Math.pow(10,talk/20)});
+    doorway.frequency.setTargetAtTime(door||20000,ctx.currentTime,.02);
+    applyMix();
+    return true;
+  }catch(e){placed.id=null;dropWorld(e);return false;}
+}
 function setSpace(id){
   const s=PB.spaces.all[id];
+  if(world&&stepInto(id,id,s))return;
   moveTo(id,prepare(id),{hangs:Math.min(6,PB.spaces.seconds(s)[3]),swell:s.swell,door:s.door,talk:s.talk});
 }
 // Somebody opens the door, and shuts it again.
@@ -317,6 +362,7 @@ function stir(v){if(placed.swell&&v!==placed.stir){placed.stir=clamp(v,0,1);appl
 // A plain room by numbers, for menus and lessons.
 function setRoom(secs,wet,dark=4000,size=.02) {
   const sr=ctx.sampleRate,key=[secs,wet,dark,size].join('|');
+  if(world&&stepInto(key,'plain',{wet:Math.min(1.4,wet/.22)}))return;
   if(placed.id===key)return;
   const n=Math.floor(Math.max(.15,secs)*sr),b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1),a=Math.exp(-2*Math.PI*dark/sr);
   let seed=2166136261;
@@ -726,9 +772,10 @@ class Src {
     this.bus=busFor(n,this);const target=routes[this.bus], positioned=this.mode==='world'||this.mode==='bed';
     const to=positioned&&warped[this.bus]?warped[this.bus]:target;
     if (this.mode === 'self') { signal.connect(v); v.connect(target); }
-    else if (this.mode === 'bed') { s.connect(v); v.connect(this.bus!=='environment'?to:n.startsWith('c_')?doorway:scenery); }
+    else if (this.mode === 'bed') { s.connect(v); v.connect(this.bus!=='environment'?to:n.startsWith('c_')?doorway:scenery); if(world&&n.startsWith('a_'))try{this.fittings=world.fittings(n.slice(2),this.g);}catch(e){dropWorld(e);} }
     else if (this.mode === 'music') { s.connect(v); v.connect(music); }
     else if (this.mode === 'ear') { signal.connect(v); const m = ctx.createChannelMerger(2); v.channelCount = 1; v.channelCountMode = 'explicit'; v.connect(m, 0, this.pan < 0 ? 0 : 1); m.connect(target); this.earMerger=m; this.earSide = this.pan < 0 ? -1 : 1; this.pan = null; }
+    else if(world&&this.join(signal,v)){}
     else {
       this.lp = ctx.createBiquadFilter(); this.lp.Q.value = .3;
       const measured=typeof PBHRTF!=='undefined'?PBHRTF.create(ctx):null;
@@ -758,8 +805,25 @@ class Src {
       speaking.add(this);
       speechSpace();
     }
-    s.onended = () => { this.dead = true; srcs.delete(this); if(speaking.delete(this))speechSpace(); for(const node of [s,v,this.filter,this.lp,this.pan,this.lean,this.send,this.sendFar,this.earMerger])try{node?.disconnect()}catch(e){} };
+    s.onended = () => { this.dead = true; this.at3d?.end(); srcs.delete(this); if(speaking.delete(this))speechSpace(); for(const node of [s,v,this.filter,this.lp,this.pan,this.lean,this.send,this.sendFar,this.earMerger])try{node?.disconnect()}catch(e){} };
     srcs.add(this);
+  }
+  /* Out into the arena, where the shared engine does the rest. False if it can't. */
+  join(signal,v){
+    try{
+      const lp=this.lp=ctx.createBiquadFilter();lp.Q.value=-3;lp.frequency.value=this.cut||20000;
+      signal.connect(lp);lp.connect(v);
+      // wet 0 is a sound that is not in the place at all, such as the guide.
+      const speech=this.bus==='speech',ball=this.n==='roll'||this.n.startsWith('b_');
+      const share=this.wet>.025?Math.min(1.3,.4+this.wet*3)*(ball?world.clear:1):0;
+      this.at3d=world.add(v,this.bus,{x:this.x,y:this.y,z:this.z,bal:this.bal,ref:this.ref,speech,wet:share*(speech?.36:1),echo:Math.min(1,share*mix.echo),travel:ball?world.pass:0});
+      this.place(true);
+      return true;
+    }catch(e){
+      this.at3d=null;dropWorld(e);
+      for(const n of [signal,this.lp,v])try{n.disconnect();}catch{}
+      return false;
+    }
   }
   hold(t){
     if(this.dead||this.heldRate!==undefined)return;
@@ -779,6 +843,12 @@ class Src {
     delete this.heldRate;
   }
   place(snap) {
+    if (this.at3d&&!this.dead&&world) {
+      const g=this.g*world.put(this.at3d,{x:this.x,y:this.y,z:this.z,bal:this.bal,speech:this.bus==='speech'}),t=ctx.currentTime;
+      if(snap)this.vol.gain.value=g;else this.vol.gain.setTargetAtTime(g,t,.02);
+      if(this.cut)this.lp.frequency.setTargetAtTime(this.cut,t,.02);
+      return;
+    }
     if (!this.pan || this.dead) return;
     const d = Math.hypot(this.x, this.z, this.y), a = Math.atan2(this.x, -this.z), back = clamp((Math.abs(a) - 1.6) / 1.4, 0, 1);
     const g = this.g * this.ref / (this.ref + Math.max(0, d - 1)) * (1 - .18 * back), f = clamp(20000 / (1 + d * .035) * (1 - .6 * back), 180, 20000);
@@ -797,6 +867,7 @@ class Src {
     this.dead=true;
     srcs.delete(this);
     if(speaking.delete(this))speechSpace();
+    for(const q of this.fittings||[])try{q.stop(f);}catch{}
     try{
       this.vol.gain.cancelScheduledValues(t);
       if(this.startedAt>now()){
@@ -811,7 +882,7 @@ class Src {
       }
     }catch{}
   }
-  fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g, ctx.currentTime, s / 3); }
+  fade(g, s = .5) { this.g = g; for(const f of this.fittings||[])f.g(g); if (!this.pan && !this.at3d && this.vol) this.vol.gain.setTargetAtTime(g, ctx.currentTime, s / 3); }
   speed(r, s = .05) {
     if (!this.s || this.dead || r===this.targetRate) return;
     this.targetRate=r;
@@ -841,18 +912,38 @@ function frame() {
   const t = now(); let dt = Math.min(.12, t - last); if (dt <= 0) return; last = t;
   for (const f of [...ticks]) f(dt, t);
   for (const s of srcs) s.place();
+  if(world)try{for(const one of liveOnes)one.place();world.frame(dt);}catch(e){dropWorld(e);}
   for (const w of [...waits]) { if (w.r !== run) { waits.delete(w); w.ok(); continue; } const hit = w.fn ? w.fn() : false; if (hit || t >= w.t) { waits.delete(w); w.ok(hit); } }
 }
 const loopF = () => { requestAnimationFrame(loopF); watchClock(); frame(); }; requestAnimationFrame(loopF);
 function cancel() { run++; PB.fm?.clear();PB.places?.leave(); ticks.clear(); for (const s of [...srcs]) s.stop(.2); if (ctx) for(const f of Object.values(warped)) f.frequency.setTargetAtTime(20000,ctx.currentTime,.02); setRallyPriority(0); for (const w of [...waits]) { waits.delete(w); w.ok(); } }
 /* somebody talking right now, placed in the room. It ducks with the rest of the speech when a ball is close */
 function liveVoice(node){
-  const g=ctx.createGain(),p=ctx.createPanner(),s=ctx.createGain();g.gain.value=2.2;s.gain.value=1;p.panningModel='HRTF';p.distanceModel='linear';p.rolloffFactor=0;
-  node.connect(g);g.connect(p);p.connect(routes.speech);p.connect(s);s.connect(rooms.speech.far);
-  const place=(x,z)=>{if(p.positionX){p.positionX.setTargetAtTime(x,ctx.currentTime,.05);p.positionZ.setTargetAtTime(z,ctx.currentTime,.05);}else p.setPosition(x,0,z);};place(0,-2.6);
-  return {place,gain:g.gain,end(){for(const n of [g,p,s])n.disconnect();}};
+  const g=ctx.createGain();g.gain.value=2.2;node.connect(g);
+  let p,send,v,at,x=0,z=-2.6;
+  const one={
+    join(){
+      if(world)try{
+        v=ctx.createGain();g.connect(v);at=world.add(v,'speech',{x,z,y:0,ref:2.5,speech:true,wet:.36,echo:.6});one.place();return;
+      }catch(e){at=null;dropWorld(e);}
+      p=ctx.createPanner();send=ctx.createGain();p.panningModel='HRTF';p.distanceModel='linear';p.rolloffFactor=0;
+      g.connect(p);p.connect(routes.speech);p.connect(send);send.connect(rooms.speech.far);one.place();
+    },
+    place(){
+      const t=ctx.currentTime;
+      if(at&&world)v.gain.setTargetAtTime(world.put(at,{x,z,y:0,speech:true}),t,.05);
+      else if(p?.positionX){p.positionX.setTargetAtTime(x,t,.05);p.positionZ.setTargetAtTime(z,t,.05);}
+      else p?.setPosition(x,0,z);
+    },
+    again(){if(at){at=null;g.disconnect();one.join();}}
+  };
+  one.join();liveOnes.add(one);
+  return {place(a,b){x=a;z=b;one.place();},gain:g.gain,end(){liveOnes.delete(one);at?.end();for(const n of [g,p,send,v])n?.disconnect();}};
 }
-Object.assign(PB, { liveVoice, start, resumeAudio, freezeGame, thawGame, isFrozen, setRoom, setSpace, prepare, door, stir, where:()=>placed.id, getPack: p => ours(getPack(p)), get: n => ours(get(n)), warm: (n, h) => ours(warm(n, h)), more: n => ours(more(n)), play, wait, until, cancel, Stop, clamp, rnd, pick, ticks, srcs, now, raw, frame, has: n => buf.has(n),
+// The chosen headphone profile, in the shared engine: one of its two measured heads.
+const headNow=()=>typeof PBHRTF!=='undefined'&&PBHRTF.selected==='D2'?1:0;
+const fitHead=()=>{if(world)PB3D.fit(ctx,{profile:headNow()}).catch(()=>{});};
+Object.assign(PB, { fitHead, liveVoice, start, resumeAudio, freezeGame, thawGame, isFrozen, setRoom, setSpace, prepare, door, stir, where:()=>placed.id, walk:x=>{if(world)try{world.stand(x);}catch(e){dropWorld(e);}}, inEngine:()=>!!world, getPack: p => ours(getPack(p)), get: n => ours(get(n)), warm: (n, h) => ours(warm(n, h)), more: n => ours(more(n)), play, wait, until, cancel, Stop, clamp, rnd, pick, ticks, srcs, now, raw, frame, has: n => buf.has(n),
   SoundFailure,trimIdleCompressed, cacheInfo, setMix, getMix:()=>({...mix}), wavBlob, audioDecodeStats:()=>({...decodeStats}), setRallyPriority, getRallyPriority:()=>rallyPriority, busFor,
   slow: on => {for(const f of Object.values(warped))f.frequency.setTargetAtTime(on ? 2400 : 20000,ctx.currentTime,.1);}, musVol: (v, s = .5) => {if(music) smoothed(music.gain,v,Math.max(.006,s));}, musOn: v => { if(musG)musG.gain.value = v; } });
 }

@@ -6,7 +6,7 @@ No open licence has been chosen for the game's own code, story, voices and sound
 
 | What | From | Licence |
 |---|---|---|
-| Ear measurements in `site/hrtf/` | SADIE II database, University of York AudioLab, subjects D1 (Neumann KU100) and D2 (KEMAR), [10.5281/zenodo.12092466](https://doi.org/10.5281/zenodo.12092466). Converted; the changes are listed in `site/hrtf/NOTICE.txt`. | Apache 2.0 |
+| Ear measurements in `site/hrtf/` and `site/pb3d/heads/` | SADIE II database, University of York AudioLab, subjects D1 (Neumann KU100) and D2 (KEMAR), [10.5281/zenodo.12092466](https://doi.org/10.5281/zenodo.12092466). Converted; the changes are listed in `site/hrtf/NOTICE.txt` and `site/pb3d/NOTICE.txt`. | Apache 2.0 |
 | Voices | Made with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) VoiceDesign from written descriptions. No recordings or imitations of real people, and not copies of the original cast. | Model: Apache 2.0 |
 | Many sound effects, and parts of the arenas and crowd | [Kenney](https://kenney.nl), [OpenGameArt](https://opengameart.org) and [Freesound](https://freesound.org) authors, through [game-sound-effects](https://github.com/ChrisWu132/game-sfx) 0.2.6 | CC0 1.0 |
 | Some drums and knocks | [Sonic Pi samples](https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples) | CC0 1.0 |

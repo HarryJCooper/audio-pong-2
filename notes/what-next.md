@@ -21,6 +21,7 @@ Set `PONG_STEER` to `true` in `site/court.js`. The old recordings of `t_place` a
 
 - Tilt control, which players of the first game asked for. The app is the best place for it.
 - An app link, so an invite opens the app when it is installed.
-- A better 3D sound renderer. The game has one place to plug it in, `site/hrtf-renderer.js`.
+- Take each new version of the shared acoustic engine: see [how-it-works.md](how-it-works.md).
+- Put the arenas' recorded backgrounds into the engine as sounds with places of their own.
 - Look at `/court/stats` after a few weeks. If pairs do not come back, improve what happens between matches before adding modes.
 - More opponents. Add an entry to `foes.js`, an arena and a tune, and lines named after its id.

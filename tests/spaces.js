@@ -30,4 +30,17 @@ for (const id of Object.keys(S.all)) for (const end of ['near', 'far']) if (!S.a
   const long = top(S.build(id, end, 48000)[0], 48000); if (process.argv[2] === 'show') console.log(id, end, '8 kHz rings', long.toFixed(2), 's');
   assert(long < 1.9, id + ' ' + end + ' rings for ' + long.toFixed(2) + ' s at 8 kHz, longer than air allows');
 }
+// The same again for the shared engine's rooms, with our oddities added. This is what most people hear.
+globalThis.location = { href: 'http://localhost/', search: '' }; globalThis.document = { currentScript: null };
+globalThis.PB3D = {}; require('../site/pb3d/world.js'); require('../site/arena.js');
+const fake = { sampleRate: 48000, createBuffer: (n, len) => { const d = [...Array(n)].map(() => new Float32Array(len)); return { length: len, getChannelData: i => d[i] }; } };
+const space = new PBSpace.Space({ rooms: PB.arenas.rooms() }, 1), rings = {};
+for (const r of space.rooms) {
+  if (r.id === 'plain' || r.dead) continue; const b = PBWorld.ring(fake, r), [l, q] = S.build(r.id, 'near', 48000, r.open ? null : [b.getChannelData(0), b.getChannelData(1)]);
+  let peak = 0; for (let i = 0; i < l.length; i++) { assert(Number.isFinite(l[i]) && Number.isFinite(q[i]), r.id); peak = Math.max(peak, Math.abs(l[i]), Math.abs(q[i])); }
+  let worst = -99, at = 0; for (let hz = 63; hz < 9000; hz *= 1.26) { const g = gain(l, 48000, hz); if (g > worst) { worst = g; at = hz; } }
+  const long = top(l, 48000); if (process.argv[2] === 'show') console.log('engine', r.id, 'peak', peak.toFixed(2), 'booms', worst.toFixed(1), 'at', at.toFixed(0), '8 kHz rings', long.toFixed(2), 's');
+  assert(peak < .6, r.id + ' peaks in the engine at ' + peak); assert(worst < 11, r.id + ' booms in the engine by ' + worst.toFixed(1)); assert(long < 1.9, r.id + ' rings in the engine for ' + long.toFixed(2) + ' s at 8 kHz');
+  assert(Math.abs(l[0]) < 1e-3 && Math.abs(l[l.length - 1]) < 1e-3, r.id + ' clicks in the engine');
+}
 console.log('spaces: ' + Object.keys(S.all).length + ' places, all in range');

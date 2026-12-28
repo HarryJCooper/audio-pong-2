@@ -671,6 +671,7 @@ class Ears {
   }
   frame(dt, t) {
     const c = this.c; if (AP.hook) AP.hook(c, dt); c.step(dt); hudTick();
+    PB.walk(c.p.x);
     this.lead=PB.cueLead?.()||0;
     const incoming=this.incoming(), first=incoming[0];
     priority(first&&c.freeze<=0?clamp((.85+this.lead-first.info.time)/.45,0,1):0);

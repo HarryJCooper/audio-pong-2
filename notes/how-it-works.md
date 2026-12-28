@@ -1,6 +1,6 @@
 # How it works
 
-The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `no-swing.js`, `hrtf-renderer.js`, `spaces.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`, `eyes-free.js`, `touch.js`, `streamer.js`, `light.js`, `stage.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
+The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `no-swing.js`, `hrtf-renderer.js`, `spaces.js`, `pb3d/pb3d.js`, `pb3d/world.js`, `arena.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`, `eyes-free.js`, `touch.js`, `streamer.js`, `light.js`, `stage.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
 
 ## The court (`court.js`)
 
@@ -12,12 +12,24 @@ Position and rules only. `x` runs from -1 to 1 across the court; `y` is 1 at the
 
 - Everything is timed by the audio clock, so if the sound stops the game stops. `PB.onStall` tries to wake it, then shows the pause menu.
 - The ball has its own channel that skips the compressor. Speech, music and background drop as the ball arrives.
-- Direction uses the browser's own 3D sound by default. Players can choose one of two measured heads in settings.
+- Direction comes from the shared acoustic engine, below, with one of two measured heads. When the engine is off, it is the browser's own 3D sound, or the head chosen in settings.
 - `PB.play(name, options)` plays a sound, `PB.wait` waits on the audio clock, and `PB.cancel` stops the current scene. Anything still waiting after a cancel throws `PB.Stop`, which `AP.go` swallows. `PB.freezeGame` and `PB.thawGame` hold every sound where it is during a pause. Load sounds through `PB.getPack`, `PB.get` and `PB.warm`, so a scene that was quit while loading stays quit.
+
+## The shared acoustic engine (`arena.js` and `pb3d/`)
+
+Everything with a place on the court is a source in the Purple Jam Audio Machine, the engine our other games use: the ball, its bounces and hits, feet, voices, a friend's microphone online, and the guide. The engine works out how loud and dull each one is, plays it through a measured head, sends first echoes back from the real walls, and rings the room. Music, menus and the voice inside your head stay outside it. An arena's recorded background plays round you and sets off the room.
+
+- Each arena is a room in one world, 400 metres from the next. Going to another arena is standing in another room, so nothing playing is cut off.
+- You walk from wall to wall as you cross the court, so the wall you run towards comes closer in the echo.
+- `spaces.js` gives each room its size, materials and length. The engine makes its echo, and `PB.spaces.build` adds the place's oddity to that. `engine: {…}` on a place changes something for the engine alone: `up` is louder echo in dB, and `sounds` are things that are always there, such as the clock in the bedroom.
+- What is pushed past real life so the ball is easy to follow is at the top of `arena.js`: `LOUD`, `LEAN`, `PASS` and `CLEAR`. Change those rather than taking the ball out of the engine.
+- Each kind of sound leaves the engine by its own way out, so the volume settings and the ducking work as before. pb3d keeps only four of those apart.
+- If the engine can't start, stops, or the phone can't keep up, the older sound described in the next section takes over by itself, in the middle of a rally if need be. `?oldsound` in the address asks for it, which is how to compare the two.
+- To take a newer engine, run `node take.cjs GAME/site/pb3d VERSION` in the engine's repository, then `npm run check` and the recordings in [testing.md](testing.md). Don't edit the files in `site/pb3d/`: `ENGINE.txt` lists what they should be, and the check compares them.
 
 ## The places (`spaces.js`)
 
-Every arena is a described room: its size, what it is made of, where the two of you stand. From that the game works out what comes back to each ear after a click, once for your end and once for theirs, and runs every sound that is in the arena through the result: hits, ball, footsteps, crowd, voices and the arena's own background.
+Every arena is a described room: its size, what it is made of, where the two of you stand. The engine above uses the description and the oddities. Without the engine, the game works out what comes back to each ear after a click, once for your end and once for theirs, and runs every sound that is in the arena through the result: hits, ball, footsteps, crowd, voices and the arena's own background.
 
 - The sum: up to 900 first echoes from the walls, then a ringing whose length in seven bands comes from size and materials. `secs` pushes that length past real life. Each arena also has its own oddity, such as `springs` or `zing`.
 - Highs die first, as they do in real rooms. When you set `secs`, 4 kHz should ring for about .7 of the middle in a room of one to two seconds and .5 in a bigger one, and 8 kHz for about .5 and .3. Air alone stops 8 kHz ringing much past 1.7 seconds. An echo that repeats at one fixed spacing (`flutter`, `whirl`) sounds like a fault if it is strong on a single hit.
@@ -26,7 +38,6 @@ Every arena is a described room: its size, what it is made of, where the two of 
 - `ring` levels are what a steady hum at that pitch gets. Keep them under about 5, or the rolling ball sets the room booming.
 - `door` puts the crowd and the announcer behind a door. It opens when you win a point. `swell` makes a place ring louder as a rally goes on. Colin's arena turns into the place he learned each trick.
 - The Room echo volume in settings turns it all down, for anyone who finds it hard to hear through.
-- We used our own small sum rather than the full world engine from Pitch Black episode 2. Nobody walks about here, so three fixed answers are enough, and that leaves an old phone free for the ball.
 
 To add a place, add it to `SPACES` under the arena's id, then record and compare it: see [testing.md](testing.md).
 
