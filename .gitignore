@@ -17,3 +17,4 @@ tests/play/*.json
 tests/play/*.png
 ios/build/
 xcuserdata/
+soundcheck/
