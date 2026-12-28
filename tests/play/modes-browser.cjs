@@ -11,7 +11,7 @@ await p.goto('http://127.0.0.1:'+server.address().port+'/');await p.click('#begi
 let start=Date.now(),active=false,feeds=0,smashes=0,lastBall=null;
 while(Date.now()-start<50000){
 const s=await p.evaluate(()=>{const c=AP.C,b=c?.balls?.filter(x=>!x.fake&&x.vy<0)[0];return{label:c?.label,live:c?.live,ball:b?{x:b.x,y:b.y,vy:b.vy,p:c.p.x}:null,mode:document.querySelector('#pad').dataset.m,active:[...PB.srcs].some(x=>x.n==='smash'),intro:AP.save.intro};});
-if(s.live&&s.ball){active=true;if(lastBall!==s.label){feeds++;lastBall=s.label;}await p.evaluate(({x,y,vy,p})=>{const diff=x-p;if(diff>.07){AP.release('L');AP.press('R');}else if(diff<-.07){AP.release('R');AP.press('L');}else{AP.release('L');AP.release('R');}if(y/-vy<.16)AP.press('A');},{...s.ball});}
+if(s.live&&s.ball){active=true;if(lastBall!==s.label){feeds++;lastBall=s.label;}await p.evaluate(({x,y,vy,p})=>{const diff=x-p-(/Aim/.test(AP.C?.label||'')?.55*AP.C.pw:0);if(diff>.07){AP.release('L');AP.press('R');}else if(diff<-.07){AP.release('R');AP.press('L');}else{AP.release('L');AP.release('R');}if(y/-vy<.16)AP.press('A');},{...s.ball});}
 else{await p.evaluate(()=>{AP.release('L');AP.release('R');});}if(s.active)smashes++;
 if(s.intro&&s.mode==='menu')break;await p.waitForTimeout(75);
 }

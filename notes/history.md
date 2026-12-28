@@ -41,8 +41,6 @@ The same pass traced every sound to its source and replaced 24 whose source coul
 - Opponents were not changed. In simulated matches they are about as hard as before. Online, the ball now keeps getting faster in a long rally, because there are no smashes to end one.
 - Keyboard focus stays on the game itself during play, so it is not lost when the middle button goes.
 
-The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are records of that work. The build scripts among them expect folders from the computer they ran on, and some names in them refer to files that were not kept. `rights/audit-evidence/lines.json` lists the exact words and voice description used for each original line.
-
 **Version 2.3.0, 28 December.** Playable by touch without looking. Before this, about half the phone screen did nothing during play, a thumb could not slide from Left to Right, the title was silent, and a screen reader press could not hold a button.
 
 - **In a match**, hold anywhere on the left half of the screen to slide left, or anywhere on the right half to slide right. A thumb that crosses the middle changes direction at once, and one that stays down keeps working from serve to serve. Flick up for the special, flick down for the score. Two fingers tapped together pause, and again to carry on.
@@ -52,3 +50,13 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - **Two players**: each has the half of the phone nearest to them. Two fingers pause only if one player used both.
 - **A soft knock** marks the middle of the court as you cross it. It is made in code, not a recording.
 - **VoiceOver and switches**: in play, pressing Left or Right starts the slide and pressing it again stops it. In the iPhone app, touches go straight to the game during play even with VoiceOver on. Safari does not allow that, and the page says so.
+
+**Version 2.4.0, 28 December.** You aim with the part of the paddle the ball hits, as in classic pong. Before, you held a direction as it landed.
+
+- The middle sends the ball straight back, and nearer an edge sends it further to that side. The same contact always gives the same angle. This applies to every mode, online and two-player matches included.
+- The sparkle that says you are lined up now sits where the ball will meet you, from your left edge to your right, a little lower on the left and higher on the right. The hit comes from the same place, and is brighter nearer an edge. In two-player matches, where each player has one ear, the sparkle's pitch says it.
+- In The Wall, halfway to an edge aims one column over and the edge aims two.
+- Two coach lines were recorded again to explain it, `t_place` and `t_spin`, and the sheep lesson plays the part of its line that is still true.
+- Opponents were not changed. In simulated matches they are about as hard as before.
+
+The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are records of that work. The build scripts among them expect folders from the computer they ran on, and some names in them refer to files that were not kept. `rights/audit-evidence/lines.json` lists the exact words and voice description used for each original line.

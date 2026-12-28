@@ -29,7 +29,9 @@ const url=process.env.URL||'http://127.0.0.1:8787/';
       for(const v of c.balls){const r=ears?.rolls.get(v); if(r&&!v.fake){const p=ears.spot(v.x,v.y);if(Math.abs(p.x-r.x)<.07&&Math.abs(p.z-r.z)<.07)out.actualPan++;}}
       if(ears?.focusBall?.fake)out.decoyGuide=true;
       if(ball){
-       const [v,a]=ball,err=a.x-c.p.x;
+       const [v,a]=ball,goal=c.f.gap?c.gap.x:-c.q.x||1;
+       // Lean, so that the ball meets the side of the paddle it should leave by.
+       const lean=c.steers?0:Math.max(-.6,Math.min(.6,(goal-a.x)/1.2))*c.pw,err=a.x-lean-c.p.x;
        if(a.time<.4&&c.freeze<=0){out.critical++;if(PB.getRallyPriority()>=.89)out.priorityHigh++;if(ss.some(s=>s.mode==='voice'&&s.bus!=='cue'))out.speechOverlap++;}
        const steer=Math.abs(err)<.055?0:Math.sign(err)*(c.f.flip?-1:1);
        if(steer<0){AP.release('R');AP.press('L');}else if(steer>0){AP.release('L');AP.press('R');}else{AP.release('L');AP.release('R');}

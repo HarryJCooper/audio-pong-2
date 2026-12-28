@@ -10,7 +10,7 @@ try{
 await p.goto('http://127.0.0.1:'+server.address().port+'/');await p.click('[data-mode-start=advancedSchool]');
 const start=Date.now(),seen=new Set();let live=0,smashes=0,banks=0,specials=0;
 while(Date.now()-start<120000){const q=await p.evaluate(()=>{const c=AP.C,b=c?.balls?.filter(x=>!x.fake&&x.vy<0)[0];return {live:c?.live,label:c?.label,mode:document.querySelector('#pad').dataset.m,ball:b?{x:c.land(b,0),y:b.y,vy:b.vy,p:c.p.x}:null,fury:c?.fury,src:[...PB.srcs].map(s=>s.n)};});
-if(q.live&&q.ball){live++;seen.add(q.label);await p.evaluate(({ball,fury})=>{const dx=ball.x-ball.p;if(dx>.045){AP.release('L');AP.press('R');}else if(dx<-.045){AP.release('R');AP.press('L');}else{AP.release('L');AP.release('R');}if(ball.y/-ball.vy<.145)AP.press('A');if(fury>=100)AP.press('U');},{ball:q.ball,fury:q.fury});}
+if(q.live&&q.ball){live++;seen.add(q.label);await p.evaluate(({ball,fury})=>{const c=AP.C,side=window.SIDE||1;const dx=ball.x-ball.p-(/sheep|Aim/.test(c.label||'')?.6*c.pw*side:0);if(dx>.045){AP.release('L');AP.press('R');}else if(dx<-.045){AP.release('R');AP.press('L');}else{AP.release('L');AP.release('R');}if(ball.y/-ball.vy<.145)AP.press('A');if(fury>=100)AP.press('U');},{ball:q.ball,fury:q.fury});}
 else await p.evaluate(()=>{AP.release('L');AP.release('R');});
 if(q.src.includes('smash'))smashes++;if(q.src.includes('wallk'))banks++;if(q.src.some(s=>s.startsWith('honk')))specials++;
 if(live&&q.mode==='menu'&&!q.label)break;await p.waitForTimeout(75);}

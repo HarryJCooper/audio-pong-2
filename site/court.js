@@ -5,13 +5,16 @@
 /* Swinging is off: the ball comes back when the paddle is in its way, as in classic pong.
    true brings back the timed swing, with its lessons, lines, shop item and trophy. */
 globalThis.PONG_SWING ??= false;
+/* Where the ball meets the paddle decides where it goes, as in classic pong: the middle sends it
+   straight, nearer an edge sends it further to that side. true aims by the direction held instead. */
+globalThis.PONG_STEER ??= false;
 {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r());
 class Court {
   /* o.f holds the silly rules in force: sheep butter turbo gear gap hush two frisk decoy flip drunk tiny fast lie horse */
   constructor(o) {
-    Object.assign(this, { T: 2, w: .24, spd: 1.7, to: 3, say() {}, rand: Math.random, f: {}, opp: {}, smashWin: .17, furyRate: 1, crates: true, assist: 'guide', phases: false, swings: PONG_SWING, topSpeed: 1.5 }, o);
+    Object.assign(this, { T: 2, w: .24, spd: 1.7, to: 3, say() {}, rand: Math.random, f: {}, opp: {}, smashWin: .17, furyRate: 1, crates: true, assist: 'guide', phases: false, swings: PONG_SWING, steers: PONG_STEER, topSpeed: 1.5 }, o);
     this.f = { ...this.f };
     this.ai = Object.assign({ w: .24, spd: 1.2, err: .16, smash: .08, mean: .5 }, o.opp);
     this.p = { x: 0, v: 0 }; this.q = { x: 0, to: 0 };
@@ -491,6 +494,8 @@ class Court {
     this.say('crate', c.k);
   }
   returnAngle(offset,steer,quality) {
+    // No chance in it: the same contact always gives the same angle.
+    if(!this.steers)return clamp(offset,-1,1)*1.15;
     return clamp(offset,-1,1)*.42+steer*(.62+.38*quality)+this.r(-.12,.12)*(1-quality*.6);
   }
   atYou(b) {
@@ -508,17 +513,17 @@ class Court {
     this.rally++; this.hits++;
     const arm = b.arm; b.arm = 0; b.y = 0; b.t = 0; b.mute = false; b.geared = 0; b.smash = false;
     const quality = nan ? 0 : clamp(1 - Math.abs(off) / pw, 0, 1);
-    const clean = !nan && arm !== 'early' && quality >= .42;
+    const clean = !nan && arm !== 'early' && quality >= (this.steers ? .42 : .15);
     this.cleanStreak = clean ? this.cleanStreak + 1 : 0;
     this.bestCleanStreak = Math.max(this.bestCleanStreak, this.cleanStreak);
     if (clean) this.gain(Math.min(5, 1 + this.cleanStreak));
-    const steer = nan ? 0 : this.dir * (this.f.flip ? -1 : 1);
+    const steer = nan || !this.steers ? 0 : this.dir * (this.f.flip ? -1 : 1);
     // Directional placement has tangible reward. A controlled centre return can
     // aim for a far corner; a late edge save is less reliable.
-    const aim = this.returnAngle(off/pw,steer,quality,arm==='smash');
+    const aim = this.returnAngle(nan&&!this.steers?0:off/pw,steer,quality,arm==='smash');
     b.vy = this.base * (arm === 'early' ? .72 : 1);
     if(this.localRules)b.sheep=false;
-    b.vx = aim * 1.05 * b.vy; b.placement = Math.abs(steer) * quality;
+    b.vx = aim * 1.05 * b.vy; b.placement = this.steers ? Math.abs(steer) * quality : nan ? 0 : Math.abs(off)/pw;
     if(this.trom&&(!this.localRules||!b.bonus)){
       // The bonus is free. Reserve paid power for a scoring ball, and
       // keep the player's chosen angle when giving it the extra speed.
@@ -551,7 +556,7 @@ class Court {
     // plan to that announced ruleset before the ball travels, never mid-flight.
     if (this.f !== rulesBeforeHit) { this.prepare(b); this.think(b); }
     if (clean) this.say('clean',{streak:this.cleanStreak,quality,grade:quality>=.78?'perfect':'clean'});
-    if (steer && quality > .35) this.say('placement', { x:this.predictIntercept(b,1).x, quality, risk:Math.abs(off/pw) });
+    if (this.steers ? steer && quality > .35 : b.placement > .5) this.say('placement', { x:this.predictIntercept(b,1).x, quality:this.steers?quality:b.placement, risk:Math.abs(off/pw) });
     if (arm === 'smash' && (!this.localRules || !nan)) this.power(b); else if (this.localRules || (!nan && arm !== 'early')) this.streak = 0;
     if (this.f.turbo && this.hits>(this.turboFrom||0) && (this.hits-(this.turboFrom||0))%3===0) { this.coin = true; this.say('coin'); }
     if (this.crates && !this.crate && this.rally > 2 && this.rand() < .3) { this.crate = { x: this.r(-.8, .8), k: ['wide', 'slow', 'goose', 'two', 'bis', 'bis', 'egg'][Math.floor(this.rand() * 7)] }; this.say('drop', this.crate); }

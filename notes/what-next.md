@@ -13,6 +13,10 @@
 
 Set `PONG_SWING` to `true` at the top of `site/court.js`. That restores the swing in every mode, with its button, lessons, spoken lines, cues, brick and trophy. `node tests/sim.js 150 swing` compares the balance, and the tests in `tests/play/` that expect no smashes will need changing back. Both players online must run the same setting.
 
+## Aiming by direction again
+
+Set `PONG_STEER` to `true` in `site/court.js`. The old recordings of `t_place` and `t_spin` are in version 2.3.0. `node tests/sim.js 150 steer` compares the balance.
+
 ## Ideas
 
 - Tilt control, which players of the first game asked for. The app is the best place for it.

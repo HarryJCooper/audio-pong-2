@@ -35,6 +35,13 @@ To play with the touch controls and nothing else, put `HANDS=touch` in front of 
 
 ## Results so far
 
+For 2.4.0, in Chrome:
+
+- `npm run check` passes. `court-prediction.cjs` now also checks that only the contact point decides the angle.
+- `full-roster.cjs` beat all eleven opponents by aiming with the paddle, two of them again by touch (`HANDS=touch`).
+- The lessons, the aiming drill, both headphone checks and a whole online match pass with no page errors. A bot played the Open, Quick match, Endless, The Wall and a two-player match.
+- Not checked by ear: whether the sparkle's position is clear enough to aim with.
+
 For 2.3.0, in Chrome:
 
 - With touch only: `full-roster.cjs` beat all eleven opponents, and a bot played the Open, Endless, The Wall, the vent, the advanced drills and the ending. The title, settings, pause, spoken menu, shop, quitting and a two-player match were driven with real browser touches at iPhone size, upright and sideways.

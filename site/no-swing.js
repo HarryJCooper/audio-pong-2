@@ -17,6 +17,7 @@ else{
     phase_sis_2:{spans:[[0,1.40]],words:'Settle on the landing.'},
     phase_cln_2:{from:'phase_cln_1',spans:[[1.24]],words:'Place your return.'}
   };
+  if(!PONG_STEER)cuts.t14={spans:[[3.92]],words:"I've put a sheep on one side. Hit it to the other side. Mind the sheep."};
   PB.cuts=cuts;
   for(const [id,c] of Object.entries(cuts))PB.lines[id]=[PB.lines[c.from||id][0],c.words];
   const rules={

@@ -42,8 +42,11 @@ for(const F of FOES){
 }
 const events=[],c=new Court({rand:rng(89),say:(e,d)=>events.push([e,d]),crates:false});
 c.serve(false);
-for(let i=0;i<3;i++){const b={x:.03,y:0,vy:-.4,vx:0,t:0,id:0};c.p.x=.03;c.dir=1;c.balls=[b];c.atYou(b);}
+for(let i=0;i<3;i++){const b={x:.03,y:0,vy:-.4,vx:0,t:0,id:0};c.p.x=.03-c.pw*.6;c.balls=[b];c.atYou(b);}
 assert.equal(c.cleanStreak,3);assert.equal(c.bestCleanStreak,3);assert(events.some(x=>x[0]==='placement'));assert(c.fury>21);
+// Where it meets the paddle is the only thing that aims it: not the direction held, and not chance.
+{const leave=(off,dir,f={})=>{const c=new Court({crates:false,f});c.serve(false);const b={x:0,y:0,vy:-.4,vx:.3,t:0,id:0};c.p.x=-off*c.pw;c.dir=dir;c.balls=[b];c.atYou(b);return b.vx/b.vy;};
+ assert.equal(Math.abs(leave(0,1)),0);let last=-9;for(const off of [-1,-.6,-.2,0,.2,.6,1]){const a=leave(off,-1);assert(a>last);last=a;assert.equal(a,leave(off,1));assert.equal(a,leave(off,1,{flip:1}));assert(Math.abs(a+leave(-off,0))<1e-9);}assert(last>1);}
 c.point(1,{x:0});assert.equal(c.cleanStreak,0);c.serve(false);c.fury=100;assert(c.special('nan'));
 c.atYou({x:.98,y:0,vy:-.4,vx:0,t:0,id:0});assert(c.live);assert(events.some(x=>x[0]==='nan'));
 const g=new Court({assist:'guide'}),full=new Court({assist:'full'});assert(full.pw>g.pw);

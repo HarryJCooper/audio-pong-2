@@ -294,7 +294,7 @@ async function practiceSession(kind='intro') {
   ];
   await warm([
     ...FX('practice'),'b_sch','a_sch',...lesson,'t5','t8g','t8b2','t9',
-    ...(PONG_SWING?['t12g','t12w','t12n']:['t_place','aim_ok']),...(!intro?['t18']:[])
+    ...(PONG_SWING?['t12g','t12w','t12n']:['t_place','t_spin','aim_ok']),...(!intro?['t18']:[])
   ],true);
   await calm(null,null,0);
   place('a_sch',.34);
@@ -310,7 +310,7 @@ async function practiceSession(kind='intro') {
   c.atThem=b=>{events.landing=b.x;c.live=false;};
   function on(e,d) {
     events[e]=d||true;
-    if(e==='hit')events.steered=!!c.dir;
+    if(e==='hit')events.steered=c.steers?!!c.dir:Math.abs(d.off)>.3;
     if(e==='point')events.missed=true;
     if(e==='special'){
       c.live=false;
@@ -415,8 +415,9 @@ async function practiceSession(kind='intro') {
           AP.coachLine=hint;
           await explain(hint);
         }else if(aim==='aim'){
-          AP.coachLine='t_place';
-          await explain('t_place');
+          const hint=!c.steers&&guided()?'t_spin':'t_place';
+          AP.coachLine=hint;
+          await explain(hint);
         }
       }
     }
@@ -449,6 +450,7 @@ async function practiceSession(kind='intro') {
     if(!PONG_SWING){
       topic('Aim your return','t_place');
       await explain('t_place');
+      if(!c.steers&&!intro&&guided())await explain('t_spin');
       await drill({x:c.p.x,T:2.5},'aim');
       return;
     }
@@ -458,7 +460,11 @@ async function practiceSession(kind='intro') {
     smash=await drill({x:c.p.x,T:2.35},'smash');
   }
   async function placement() {
-    topic('Steer the ball past the sheep','t14');
+    topic('Send the ball past the sheep','t14');
+    if(!c.steers){
+      await explain('t_place');
+      if(guided())await explain('t_spin');
+    }
     await explain('t14');
     for(const sheep of [-1,1]){
       const e=await feed({x:0,sheep});
@@ -555,7 +561,7 @@ async function schoolMenu(){
 // Keep ordinary movement, placement, banks and the full smash window.
 async function openCorner(){
   C=null;hud();mode('skip');
-  const rules=['t13','t_place'];
+  const rules=['t13','t_place',...(!PONG_STEER&&save.assist!=='off'?['t_spin']:[])];
   await warm([...FX('practice'),'a_sch','b_sch',...rules,'t8b2','t8g2','t15g','t_urgent'],true);
   await calm(null,null,0);
   place('a_sch',.34);
@@ -1286,6 +1292,8 @@ class Wall extends Court {
   returnAngle(offset,steer,quality,smash){
     // With no direction held the recovery rebound comes back square.
     // A deliberate nudge still moves about one column, two for a smash.
+    // By contact, halfway to an edge is one column over and the edge is two.
+    if(!this.steers)return clamp(offset,-1,1)*.80;
     if(this.dry<2&&!steer)return super.returnAngle(offset,steer,quality);
     return clamp(offset,-1,1)*.105+steer*(smash ? .76 : .38);
   }
@@ -1860,6 +1868,7 @@ class DuoGuide {
       this.last=-1;
       this.warning=false;
       this.sharp=false;
+      this.step=0;
     }
     this.sources=this.sources.filter(s=>!s.dead);
     if(this.side!==null&&side!==this.side){
@@ -1876,9 +1885,12 @@ class DuoGuide {
       return;
     }
     if(remaining<(PONG_SWING?.32:.16)||t-this.last<.115)return;
-    if(t>=this.next||this.side!==side){
+    // The part of the paddle under the ball, by the sparkle's pitch: low goes left, high goes right.
+    const part=PONG_STEER||!aligned?0:Math.max(-1,Math.min(1,error/c.w)),step=Math.round(part*2);
+    if(t>=this.next||this.side!==side||this.step!==step){
       this.sources.push(...duoTone(i,side));
-      if(aligned&&this.side!==0)this.sources.push(ear(i,'spark',{g:.41}));
+      if(aligned&&(this.side!==0||this.step!==step))this.sources.push(ear(i,'spark',{g:.41,rate:1+.25*part}));
+      this.step=step;
       this.last=t;
       this.side=side;
       this.next=t+.152+.17*Math.min(1,seconds/2);

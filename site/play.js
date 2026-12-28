@@ -460,6 +460,10 @@ class Ears {
     const wasAligned=state.aligned;
     state.aligned=accurate&&Math.abs(error)<c.pw*(wasAligned?.98:this.spark>1?.94:.84);
     const side=state.aligned?0:Math.sign(error);
+    // Which part of the paddle is under the ball, from -1 to 1. The ball will
+    // leave to that side, so the sparkle sits there too. Any change is news.
+    const part=c.steers||!state.aligned?0:clamp(error/c.pw,-1,1);
+    const step=Math.round(part*2);
     // If the listener steps across the landing line before a queued cue
     // starts, withdraw it. Never announce the wrong side of a crossing.
     if(state.pending?.at<=t)state.pending=null;
@@ -518,16 +522,17 @@ class Ears {
     if(delay&&remaining-delay<last)return;
     // An arrival in the return zone is actionable immediately. Do not
     // wait for the previous horizontal click's half-second timer.
-    if((t>=state.next||side!==state.side)&&t-this.lastGuideAt>.10){
+    if((t>=state.next||side!==state.side||step!==state.step)&&t-this.lastGuideAt>.10){
       const full=assist==='full'||this.spark>1;
       state.next=t+delay+(full?.24:state.aligned?.45:.38);
       this.lastGuideAt=t+delay;
       state.side=side;
+      state.step=step;
       const sound=state.aligned
-        ?fx('spark',{x:0,z:-1.1,g:full?.44:.35,rate:1.05,wet:.025,cue:true,at:t+delay})
+        ?fx('spark',{x:Math.sin(part)*1.1,z:-Math.cos(part)*1.1,g:full?.44:.35,rate:1.05*(1+.14*part),wet:.025,cue:true,at:t+delay})
         :fx('move',{...target,g:full?.41:.34,rate:error<0?.75:1.2,wet:.02,cue:true,at:t+delay});
       if(delay)state.pending=sound;
-      this.pulse(sound,state.aligned?'Lined up':error<0?'Left':'Right');
+      this.pulse(sound,state.aligned?'Lined up'+(step?step<0?', left side':', right side':''):error<0?'Left':'Right');
     }
   }
   // Plant on travelled court distance, independently of display rate.
@@ -795,7 +800,10 @@ class Ears {
           at:[x,.91,.07],g:1.32,earliest:now()+.19,validFor:.42});
       }else if(!d.smashing){
         const s=fx(d.early?'sock':pick(['thud0','thud1','thud2']),{
-          x:d.off*.64,z:-.72,y:-.11,g:.84,wet:.09,rate:1-.11*Math.abs(d.off)
+          // You must hear which part of you it hit: that is where it is going.
+          ...(c.steers?{x:d.off*.64,z:-.72,rate:1-.11*Math.abs(d.off)}
+            :{x:Math.sin(d.off*1.15)*.85,z:-Math.cos(d.off*1.15)*.85,rate:.94+.3*Math.abs(d.off)}),
+          y:-.11,g:.84,wet:.09
         });
         if(!s.dead)this.struck.add(d.b);
       }
@@ -976,7 +984,7 @@ function pointReply(id,d,play) {
 // Only teach cues the listener can actually hear. The raw ball retains
 // its position, pitch and pulse even when the projected guide is off.
 const byEar={
-  t_quick:'t5',t6:'t5',t_guide:'t5',t_urgent:PONG_SWING?'t9':'t7b',dir_h:'phase_dir_0',
+  t_quick:'t5',t6:'t5',t_spin:'t_place',t_guide:'t5',t_urgent:PONG_SWING?'t9':'t7b',dir_h:'phase_dir_0',
   phase_far_1:'t7b',phase_sis_0:'h_hush',phase_don_2:'t7b',...(PONG_SWING?{phase_cln_2:'t9'}:{})
 };
 function instruction(line,assist=save.assist){

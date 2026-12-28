@@ -290,9 +290,14 @@
      [.68,'squeak',{x:-.18,y:-.8,z:-.42,g:.31}],
      ...[1.08,1.37,1.66,1.98].map((dt,i)=>[dt,'wood',{x:i*1.15-1.65,z:-3.2,y:-.86,g:.65}])
    ]],
-   hits:[PONG_SWING?'Your return, their reply, then your smash.':'Your return, then their reply.',()=>[
-     [0,'thud0',{x:-.24,z:-.72,y:-.11,g:.84}],
-     [.6,'twack',{x:1.65,z:-3.1,g:1.08}],
+   hits:[PONG_SWING?'Your return, their reply, then your smash.':'The middle of the paddle, then its left side, then its right. The ball leaves the same way.',()=>[
+     ...(PONG_SWING?[
+       [0,'thud0',{x:-.24,z:-.72,y:-.11,g:.84}],
+       [.6,'twack',{x:1.65,z:-3.1,g:1.08}]
+     ]:[0,-.85,.85].flatMap((off,i)=>[
+       [i*1.3,'thud0',{x:Math.sin(off*1.15)*.85,z:-Math.cos(off*1.15)*.85,y:-.11,g:.84,rate:.94+.3*Math.abs(off)}],
+       ...[.25,.55].map(dt=>[i*1.3+dt,'b_sch',{x:off*dt*2.6,z:-1-dt*2,g:.4,rate:.72}])
+     ])),
      ...(PONG_SWING?[
        [1.13,'swoosh',{x:.23,z:-.45,g:.56}],
        [1.24,'smash',{x:.2,z:-.78,y:-.09,g:1.10}]

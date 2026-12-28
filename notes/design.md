@@ -18,7 +18,7 @@ Worked out from its trailer, developer videos, a playthrough and a players' foru
 - Each opponent has three stages that ask for something new, announced between points.
 - **Paddle School**, **Endless**, **The Wall** (the solo mode players wanted), **Be the ball**, **Silly rules**, two players on one pair of headphones, and online matches.
 - **Nan's shop** and 15 trophies (16 with the swing). An old-rules setting brings back "lose and start again".
-- The basic game is getting in the way, as in classic pong. Be in line and the ball comes back. Hold left or right as it hits you to aim it. Up spends your fury on a special.
+- The basic game is getting in the way, as in classic pong. Be in line and the ball comes back. Where it hits you decides where it goes: the middle sends it straight, nearer an edge sends it further to that side. You hear it coming, because the sparkle sits on the side of you the ball will hit, and so does the hit. Up spends your fury on a special.
 - There was a timed swing that smashed the ball. It is switched off for now: see [what-next.md](what-next.md).
 
 ## Story choices

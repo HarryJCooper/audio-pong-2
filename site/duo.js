@@ -75,7 +75,7 @@ class Duo {
         return;
       }
       this.n++;
-      const slope=view(i,off/this.w*.5+p.d*.7+(this.random()-.5)*.4);
+      const slope=view(i,globalThis.PONG_STEER?off/this.w*.5+p.d*.7+(this.random()-.5)*.4:off/this.w*1.1);
       const target=view(1-i,reflect(b.x+slope));
       const distance=Math.abs(target-this.p[1-i].x);
       const normal=this.T/Math.min(2.3,1+this.n*.06)/(smash?1.4:1);

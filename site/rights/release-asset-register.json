@@ -72251,17 +72251,14 @@
   "sha256": "fab0e4d5a63545acb34cfff1f1ce8f4661e82be722a4f08ac480767d28bed787"
  },
  "t_spin": {
-  "source_manifest": "guideplus-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Hold left or right as the ball reaches you to put spin on it. Aim into the empty half of the court.",
   "id": "t_spin",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/guideplus.mp3",
+  "role": "coa",
+  "text": "Listen to the sparkle. On your left, the ball will go left. On your right, it'll go right. Shuffle across to choose.",
   "offset": 117456,
-  "bytes": 29712,
-  "sha256": "adc086b0d49d6f169aff1ee9ec0d729d80927e9f74d16e1c2016e8b285739aa1"
+  "bytes": 38712,
+  "sha256": "8572a71b4e824b38a21f02904d56dadf3bb47bb877dc95e41847f978c9edb7c4"
  },
  "t_quick": {
   "source_manifest": "guideplus-manifest.json",
@@ -72272,7 +72269,7 @@
   "text": "Slide towards the ball until it sparkles. It returns automatically. Swing just as it reaches you.",
   "id": "t_quick",
   "pack": "audio/guideplus.mp3",
-  "offset": 147168,
+  "offset": 156168,
   "bytes": 36432,
   "sha256": "3dfd5e2427cd7ec4572f06932c82aa9c3c9bc39b6b0e0c25b0e4277e39584c0c"
  },
@@ -72285,7 +72282,7 @@
   "text": "Which side did that sound come from? Left or right.",
   "id": "cal_pick",
   "pack": "audio/guideplus.mp3",
-  "offset": 183600,
+  "offset": 192600,
   "bytes": 21312,
   "sha256": "baae2a562c3d3167a93946be687072bace197ef998b0603faefd9f738915b817"
  },
@@ -72298,7 +72295,7 @@
   "text": "Correct. Both sides are working.",
   "id": "cal_good",
   "pack": "audio/guideplus.mp3",
-  "offset": 204912,
+  "offset": 213912,
   "bytes": 14472,
   "sha256": "103f8efed6cf6cfaf86b211270e5bd70fba91292098d54ad0b0a34786a995b66"
  },
@@ -72311,7 +72308,7 @@
   "text": "That was the other side. Check your headphones and try again.",
   "id": "cal_bad",
   "pack": "audio/guideplus.mp3",
-  "offset": 219384,
+  "offset": 228384,
   "bytes": 20472,
   "sha256": "6cf78e152183c5994c9d2d7cedf30e4806d4147a0ef80b63d033f414fd6ffcd5"
  },
@@ -72324,7 +72321,7 @@
   "text": "Each player will hear low, high, and lined-up sounds in their own ear. Player one first, then player two. Press your swing button when you hear the sparkle.",
   "id": "cal_two",
   "pack": "audio/guideplus.mp3",
-  "offset": 239856,
+  "offset": 248856,
   "bytes": 52032,
   "sha256": "4ab58532ad056b6320046a433c1adaf18aae2c97a33e1aba39d49b8b8107dece"
  },
@@ -72337,7 +72334,7 @@
   "text": "Try that ear again.",
   "id": "cal_try",
   "pack": "audio/guideplus.mp3",
-  "offset": 291888,
+  "offset": 300888,
   "bytes": 6912,
   "sha256": "784351cd7d9158404b81d126267a5c5da747a6133b1d5bd5e8c27e82ff099edc"
  },
@@ -72350,7 +72347,7 @@
   "text": "Both players confirmed their own ear. Ready to serve.",
   "id": "cal_done",
   "pack": "audio/guideplus.mp3",
-  "offset": 298800,
+  "offset": 307800,
   "bytes": 19632,
   "sha256": "0cb73c844d304ac93e026e027b7becfdd3d1a8046f6106dfb28f561b2d878083"
  },
@@ -72363,7 +72360,7 @@
   "text": "Quick play. Straight into a match.",
   "id": "m_quick",
   "pack": "audio/guideplus.mp3",
-  "offset": 318432,
+  "offset": 327432,
   "bytes": 11712,
   "sha256": "961edc8738769c7176d426416ce22fac0c65819694d3561e9e7f5416c0580fee"
  },
@@ -72376,7 +72373,7 @@
   "text": "Practice. Learn and improve without a tournament.",
   "id": "m_practice",
   "pack": "audio/guideplus.mp3",
-  "offset": 330144,
+  "offset": 339144,
   "bytes": 17232,
   "sha256": "28041b1fb49774c3cbe614af2a78f3d903814300821643738052c32935faff7c"
  },
@@ -72389,7 +72386,7 @@
   "text": "Advanced paddle school.",
   "id": "m_advanced",
   "pack": "audio/guideplus.mp3",
-  "offset": 347376,
+  "offset": 356376,
   "bytes": 8472,
   "sha256": "ddbf03e0a52af4ca25af1344944d678372d5b74962bf05285b6cbc92da46a15a"
  },
@@ -72402,7 +72399,7 @@
   "text": "Headphone and two player calibration.",
   "id": "m_cal",
   "pack": "audio/guideplus.mp3",
-  "offset": 355848,
+  "offset": 364848,
   "bytes": 13272,
   "sha256": "731eecef6d2ce5f9ee4b594712c33ae6bda6d26caf47cf4b92947a157f356fd7"
  },
@@ -72415,7 +72412,7 @@
   "text": "We're out! I can smell chips! We did it! I'd hug you, but I've no arms. Yet.",
   "id": "b_end_dialogue",
   "pack": "audio/guideplus.mp3",
-  "offset": 369120,
+  "offset": 378120,
   "bytes": 37272,
   "sha256": "55f590ff6c38613cfd9e23f63436be6a9857642466c2ed8e05ca794d8bcabc34"
  },
@@ -75960,19 +75957,13 @@
  },
  "t_place": {
   "id": "t_place",
-  "has_dialogue": true,
-  "speaker": "coa",
-  "spoken_text": "Hold left or right as the ball hits you, and it goes that way.",
-  "duration_seconds": 3.841958,
-  "source_id": "t14",
-  "source_sha256": "0e5f541740f6c0f4a4d65e45911341c1c4d35ab62cf03d9938f56a733936d304",
-  "start_seconds": 0,
-  "class": "First sentence of original Qwen VoiceDesign instruction, lossless excerpt",
-  "source_manifest": "rights/release-asset-register.json#t14",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/games.mp3",
+  "role": "coa",
+  "text": "It's where the ball hits you that counts. In the middle, it goes straight back. On your left side, it goes left. On your right side, it goes right.",
   "offset": 769152,
-  "bytes": 19632,
-  "sha256": "e1e151b8e7b923acd00f1a15031e7b622bd26622d1d68d8e9da229080e294a3f"
+  "bytes": 45432,
+  "sha256": "1a08357c7aecd1848c5045cee80d7dba1d02545559e119c95bb9e7be8bd74192"
  },
  "status_two": {
   "id": "status_two",
