@@ -98,11 +98,13 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - On the iPhone, the sound starts again by itself when iOS stops the game's audio clock.
 - Checked on a recording of a full match: no arena's echo is brighter than a real room's, none flutters, and 7 of 191 stretches of speech are hard to hear, from 19 of 224. Nobody has listened to it yet.
 
-**Next version, not released yet.** The game moves into the shared acoustic engine.
+**Version 2.10.0, 29 December.** The game moves into the shared acoustic engine.
 
-- Harry: "The ball should be part of the simulation." The ball, its bounces and hits, feet, voices and a friend's microphone are now sources in the engine our other games use (version 2.7), so each new version of it can improve this game too. The arenas keep their odd features.
+- Harry: "The ball should be part of the simulation." The ball, its bounces and hits, feet, voices and a friend's microphone are now sources in the engine our other games use (version 2.9), so each new version of it can improve this game too. The arenas keep their odd features.
 - A ball that is only true to life was hard to place, because echo comes back from every side. So inside the engine the far ear gets less of it, it grows a little more as it comes, and it keeps about a third of its own echo. Hits and bounces keep all of theirs.
 - You now walk from wall to wall as you cross the court, and the echo of the nearer wall comes sooner.
 - The Farmer's barn has wind in its boards, because a check found it the easiest to confuse with your mother's bedroom, and the bedroom has a stronger echo of its own.
 - Each arena's background comes from places in the room, such as the kettle on the counter and the fire in the throne room, and stays put while you walk. Crowds are behind you, except at your mother's, where they are at the door.
 - The sound of 2.9.0 is still there underneath. It takes over by itself if the engine can't run, and `?oldsound` in the address asks for it.
+- Every echo has 3 dB less at the top, and the café's less still, because Harry found the echoes too bright.
+- Played by bots against all eleven, twice online with voices, a pause and a dropped line: no errors, and 8 of 128 stretches of speech hard to hear. On test rallies the ball leans at least as far to each side as in 2.9.0 in every arena. Nobody has listened to it yet, and it has not been tried on an iPhone.
