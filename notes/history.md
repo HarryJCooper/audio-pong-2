@@ -164,3 +164,4 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 
 - Four sounds were heard as something else by a sound recogniser (LAION CLAP, a tool only, nothing of it is in the game) and are now real recordings, all CC0: Nan's till, which passed for breaking glass, the goose's wings, the officers searching you, and the Director's consultants arriving. They are listed in `rights/field-recordings.json`. Nobody has judged them by ear yet.
 - Three instructions that read like a manual have new words, recorded in the same voices: the shot off the wall in practice, and the two players' ear check, which also got shorter.
+- The announcer's opening line was up to 5 dB quieter in the big rooms than in the small ones, and half lost in the throne room. Six arenas now lift it (`hall` in `play.js`). Whole matches in five of them then had no stretch of speech that was hard to hear, out of 59.
