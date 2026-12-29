@@ -38,7 +38,7 @@ function rooms() {
   [...ids, PLAIN].forEach((id, i) => {
     const s = PB.spaces.all[id] || { size: [6, 3, 8], you: 3, side: 'plaster', roof: 'plaster', floor: 'carpet', secs: [0, 0, 0, .45] }, [w, h, d] = s.size, z = i * APART;
     all[id] = { x: [-w / 2, w / 2], z: [z + s.you - d, z + s.you], high: h, wall: made(s.side), floor: made(s.floor), roof: made(s.roof), longest: 5, home: z,
-      ...(s.dead ? { dead: true } : {}), ...(s.side === 'open' ? { open: true } : { secs: ask(PB.spaces.all[id] ? PB.spaces.seconds({ ...s, ...s.engine })[3] : s.secs[3]) }) };
+      ...(s.dead ? { dead: true } : {}), ...(s.engine?.street ? { open: 'street', high: s.engine.street, wall: 'concrete' } : s.side === 'open' ? { open: true } : { secs: ask(PB.spaces.all[id] ? PB.spaces.seconds({ ...s, ...s.engine })[3] : s.secs[3]) }) };
   });
   return all;
 }
@@ -132,7 +132,7 @@ class Arena extends PBWorld.World {
     if (r.id === PLAIN || !v.conv.buffer) return;
     const s = PB.spaces.all[r.id]; if (s.dead) return;
     const b = v.conv.buffer, sr = this.ctx.sampleRate;
-    const [l, q] = PB.spaces.build(r.id, 'near', sr, r.open ? null : [b.getChannelData(0), b.getChannelData(1)]);
+    const [l, q] = PB.spaces.build(r.id, 'near', sr, r.open === true ? null : [b.getChannelData(0), b.getChannelData(1)]);
     const n = this.ctx.createBuffer(2, l.length, sr); n.copyToChannel(l, 0); n.copyToChannel(q, 1); v.conv.buffer = n;
   }
   #few(now) {

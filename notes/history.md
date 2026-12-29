@@ -126,3 +126,8 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The crowd falls further away, with a short gap, before the opponent's last line.
 - Engine 2.12.
 - The music drops further while anybody speaks.
+
+**Next version, not released yet.** Engine 2.13, and a street.
+
+- Officers Nine and Nine's road is one of the engine's streets now, so its two blast walls answer from the side each one is on. The three far-off slaps are still added on top.
+- The Lantern House keeps more of its background and its organ note during a rally, where it was taken for the Director's silent boardroom.
