@@ -1,8 +1,8 @@
-Purple Jam Audio Machine 2.26.1
+Purple Jam Audio Machine 2.34
 Taken with take.cjs. Fix faults in that repository, not here.
 cfc7749b96f63bd3  LICENSE-SADIE.txt
 fbb33e0b8bb6c23c  NOTICE.txt
-a8cbad5522752687  WORLD.md
+0263812fc9bb05f8  WORLD.md
 3a914b0733078dbf  ears.js
 5087c4e6b293c3fa  heads/D1.bin
 dd70398fc48152a6  heads/D2.bin
@@ -16,7 +16,7 @@ d2afc9d065868440  heads/H12.bin
 1c4585afac78dae5  heads/H7.bin
 46685bbebbb959cd  pb3d-worklet.js
 a8ffc040175b5ec7  pb3d.js
-b233ee253dd5747b  pb3d.wasm
+1337bec817a1052d  pb3d.wasm
 ca00f4c4fa4b385d  rain.js
 3188c3de49a23abf  world-worklet.js
-0561eb65ba781168  world.js
+c7192a7977d27614  world.js

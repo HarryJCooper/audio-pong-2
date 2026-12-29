@@ -85,13 +85,17 @@ class Arena extends PBWorld.World {
   constructor(ctx, { outs, out }) {
     super(ctx, { out, push: 1 });
     this.outs = outs; this.gates = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
-    this.home = 0; this.walk = 0; this.seats = new Set(); this.loading = true;
-    this.load({ rooms: rooms() });
-    this.loading = false;
-    this.listener(0, 0, 0);
-    this.made = new Map();
+    this.home = 0; this.walk = 0; this.seats = new Set(); this.made = new Map();
     // pb3d keeps the echoes of the first four ways out apart, so they have to be these.
     for (const to of Object.values(outs).slice(0, 4)) { const n = PB3D.create(ctx); n.connect(to); n.disconnect(); }
+  }
+  // The engine works the rooms out one at a time with a breath between, so that nothing on the title page stops for them.
+  async open() {
+    const map = { rooms: rooms() };
+    await super.prepare(map);
+    this.loading = true; this.load(map); this.loading = false;
+    this.listener(0, 0, 0);
+    return this;
   }
   /* what is always sounding in a place, for as long as its background plays */
   fittings(id, g) {
@@ -150,6 +154,8 @@ class Arena extends PBWorld.World {
   #few(now) {
     for (const [r, v] of this.rooms) { if (this.rooms.size <= 6) break; if (r === now || r === this.here || v.on || [...this.sources].some(s => s.sends.has(r))) continue; v.end(); this.rooms.delete(r); this.gates.delete(r); }
   }
+  /* The first step into a place costs the most, up to a few frames. Take it now, in places a match will move to later. */
+  visit(ids) { const { home, walk } = this; for (const id of ids) { this.home = this.prepare(id).home; this.stand(0); } this.home = home; this.stand(walk); }
   prepare(id) { const kind = this.kind; this.kind = null; const r = this.space.byId[id]; this.room(r); this.kind = kind; return r; }
   /* go into a place. What is playing comes along, and the last place's echo fades as this one's begins */
   enter(id) { const r = this.prepare(id); this.home = r.home; this.box = null; this.stand(); this.clear = PB.spaces.all[id]?.engine?.clear ?? CLEAR; this.spot = id; for (const q of this.seats) q.move(); return r; }
@@ -228,7 +234,7 @@ async function open(ctx, o) {
   if (off || !globalThis.PBWorld || !ctx.audioWorklet || !globalThis.WebAssembly) return null;
   const nowhere = ctx.createGain();
   await PBWorld.create(ctx, { out: nowhere, fit: { profile: o.profile } });   // loads the engine
-  return new Arena(ctx, o);
+  return new Arena(ctx, o).open();
 }
 PB.arenas = { open, rooms, version: globalThis.PBWorld?.version };
 }

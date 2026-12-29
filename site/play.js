@@ -1023,8 +1023,8 @@ async function match(i, o = {}) {
     ...lines,...yelps,...scores,...(to===5?seq('n0',6,0):[]),
     'k_fury','k_streak','a_win','a_lose'
   ],true);
+  if(id==='cln')PB.visit(['far','sla','sis','don']);
   PB.setSpace(id);
-  if(id==='cln')for(const k of ['far','sla','sis','don'])PB.prepare(k);
   place('a_' + id, {far:.58,mum:.9,sis:.6}[id]||.83);
   const familiar=o.tournament&&!again&&save.met[id]&&save.best>i;
   PB.places?.arrive(id,{again:again||familiar,quick:o.quick,house:o.house});
