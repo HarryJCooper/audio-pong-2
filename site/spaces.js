@@ -40,7 +40,7 @@ const SOAK = {
 const SPACES = {
   far: { name: 'a timber barn full of hay, with its big doors open on to a valley',
     size: [11, 6.5, 19], you: 5, gap: 7, side: 'boards', roof: 'boards', floor: 'hay', back: 'hay', front: 'open', full: 45,
-    near: -8.5, far: -7.5, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]], engine: { bed: [[-4.5, .2, -8], [4.6, -.6, 2.5]], crowd: [2.5, .4, 4], up: -2, sounds: [['wind', -3.6, 1.8, -5, .8, 262], ['wind', 4.4, 2.2, 1.5, .5, 349]] } },
+    near: -8.5, far: -7.5, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]], engine: { slaps: [-5, [.55, 0, -.5, 1500], [.86, -9, .6, 900]], bed: [[-4.5, .2, -8], [4.6, -.6, 2.5]], crowd: [2.5, .4, 4], up: -2, sounds: [['wind', -3.6, 1.8, -5, .8, 262], ['wind', 4.4, 2.2, 1.5, .5, 349]] } },
   mau: { name: 'a tiny tiled café where every shelf is stacked with cups',
     size: [5, 2.5, 7.5], you: 2, gap: 4, side: 'tile', roof: 'plaster', floor: 'tile', back: 'tile', front: 'tile', full: 12, secs: [.5, .7, .9, 1.05, 1, .8, .5],
     near: -5, far: -3, talk: -4, cups: -5, engine: { bed: [[2.1, -.2, -1.4], [-2, -.5, 1.1]], crowd: [-1, .2, 1.6], up: 3, clear: .2, cups: -11, dull: .4, secs: [.35, .45, .58, .72, .66, .45, .26] } },
@@ -69,7 +69,7 @@ const SPACES = {
     near: -5, far: -2.5, talk: -12, slaps: [3, [.38, 0, 0, 5500], [.76, -5, 0, 2500], [1.14, -10, 0, 1400], [1.52, -15, 0, 900]], stairs: [-1, .2], engine: { bed: [[13, -.8, -4], [-12, 0, 4]], crowd: [0, 1, 7], up: -3, clear: .25, slaps: [1, [.38, 0, 0, 2000], [.76, -5, 0, 1000], [1.14, -10, 0, 600], [1.52, -15, 0, 450]], stairs: [-9, .2] } },
   cln: { name: 'the inside of a giant rubber ball',
     size: [9, 9, 9], you: 2.5, gap: 5, side: 'rubber', roof: 'rubber', floor: 'rubber', back: 'rubber', front: 'rubber', full: 0, secs: [1.3, 1.2, .95, .65, .42, .26, .13],
-    near: -9, far: -6, talk: -7, whirl: [1, 9, .6], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]], engine: { bed: [[-4, 1.5, 1], [4, .5, -2]], crowd: [0, 1.5, 2], up: 5, clear: .15, talk: -9, secs: [2.4, 2.2, 1.8, 1.35, .72, .36, .15], whirl: [0, 9, .66] } },
+    near: -9, far: -6, talk: -7, whirl: [1, 9, .6], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]], engine: { bed: [[-4, 1.5, 1], [4, .5, -2]], crowd: [0, 1.5, 2], up: 5, clear: .15, talk: -11, secs: [2.5, 2.3, 1.9, 1.44, .75, .36, .15], whirl: [2, 9, .66] } },
   wal: { name: 'a bare concrete squash court',
     size: [6.4, 5.8, 9.8], you: 3, gap: 5, side: 'concrete', roof: 'concrete', floor: 'boards', back: 'concrete', front: 'concrete', full: 40, secs: [1.2, 1.2, 1.2, 1.15, 1, .8, .5], near: -4, far: -3, flutter: [-5, 9.8, .65] },
   end: { name: 'an underpass, with the traffic going over',

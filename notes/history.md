@@ -108,3 +108,8 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The sound of 2.9.0 is still there underneath. It takes over by itself if the engine can't run, and `?oldsound` in the address asks for it.
 - Every echo has 3 dB less at the top, and the café's less still, because Harry found the echoes too bright.
 - Played by bots against all eleven, twice online with voices, a pause and a dropped line: no errors, and 8 of 128 stretches of speech hard to hear. On test rallies the ball leans at least as far to each side as in 2.9.0 in every arena. Nobody has listened to it yet, and it has not been tried on an iPhone.
+
+**Next version, not released yet.** Engine 2.10.
+
+- Walls throw back slightly different echoes along their length, as real ones do, and big arenas keep the treble of a real room their size. The ball still leans at least as far to each side as in 2.9.0 in every arena.
+- The rubber ball rings a little longer, because the new engine brought it close to the café. They are still the two arenas easiest to confuse by echo alone.
