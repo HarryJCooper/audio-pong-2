@@ -146,15 +146,16 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The crowd gasps at a good comeback before the reply to it, not over it.
 - An independent check told the lanes apart 98 to 100% of the time in all 15 places, and recognised places 77% of the time over a match and 94% in rallies. 7 of 219 stretches of speech were close to the background, three of them on the police road.
 
-**Next version, not released yet.**
+**Version 2.15.0, 29 December.** Find your ears, a coach who talks like one, and engine 2.26.1.
 
 - The rain is about 2 dB quieter, so that the officers stand clear of it.
 - Officers Nine and Nine speak about 1.6 dB louder. Their voices were always meant to be raised a little, but the setting had the wrong name and never reached them.
 - The coach's 33 stage tips and the two lines about the guide sounds are new. The old ones read like a manual ("Attend to the nearer landing"), and some asked for a swing. Now he says what a coach would ("Two balls. Get the nearest one first"). The recordings are four takes each from the full Qwen voice model, picked by a speech recogniser and by likeness to his older lines. Nobody has listened to them yet.
 - Three rooms have more of their own sound: drips that ring down the sewer, a louder fan in the bedroom, and a strip light buzzing in the Director's boardroom, where nothing else ever makes a noise.
-- Three sounds are now real recordings, all CC0: Colin's coin, the bunch of keys, and the door you shoulder open at the end. They are as loud as the ones they replace, and listed in `rights/field-recordings.json`. Nobody has judged them by ear yet.
+- Three sounds are now real recordings, all CC0: Slater's coin, the bunch of keys, and the door you shoulder open at the end. They are as loud as the ones they replace, and listed in `rights/field-recordings.json`. Nobody has judged them by ear yet.
 - Volumes no longer jump in Safari, which every iPhone uses. It forgets what is written on a volume unless something points to it, so `arena.js` and the mixer in `engine.js` now do. The fault was found in the shared engine first, and this fix hasn't been tried on a phone yet.
 - "Find your ears", in the menu and on the title page. Footsteps walk round you and over your head, heard through two of three measured pairs of ears at a time, and the pair you pick most is worn in every match. The engine's `ears.js` runs the test and the menu's voice explains it, so it needs no screen. It fetches two more heads, 1.4 MB, only when it is used. Nobody has tried it yet.
 - `tools/clips.py add` puts a new spoken line into a pack.
 - The shared engine is 2.26.1. The ball is as easy to place with it, and it costs less to run.
+- An independent check told the lanes apart 98 to 100% of the time in all 15 places. It recognised places 92% of the time in rallies and 67% over a match, down from 77%, with Slater's arcade the weakest, mostly taken for Colin's. 9 of 191 stretches of speech were hard to hear.
 - `tools/clips.py replace` lost the touch and pause lines, because it dropped everything written after its own part of `data.js`. It keeps them now.
