@@ -140,7 +140,8 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The jingle comes just before an insult instead of over it, and a new rule waits for its stamp and the crowd to finish. The crowd's laugh stops before the next rule.
 - An independent check found left and right as clear as before in all 15 places, and recognised places 78% of the time over a match (82% in 2.12.0) and 95% in rallies.
 
-**Next version, not released yet.** Engine 2.18.1, and rain.
+**Version 2.14.0, 29 December.** Engine 2.18.1, and rain.
 
 - Light rain falls on Officers Nine and Nine's road. It patters on the tarmac and drums on the roof of their car, off to your right.
 - The crowd gasps at a good comeback before the reply to it, not over it.
+- An independent check told the lanes apart 98 to 100% of the time in all 15 places, and recognised places 77% of the time over a match and 94% in rallies. 7 of 219 stretches of speech were close to the background, three of them on the police road.
