@@ -25,7 +25,7 @@ Everything with a place on the court is a source in the Purple Jam Audio Machine
 - What is pushed past real life so the ball is easy to follow is at the top of `arena.js`: `LOUD`, `LEAN`, `CURVE`, `ASIDE`, `PASS` and `CLEAR`. Change those rather than taking the ball out of the engine.
 - Each kind of sound leaves the engine by its own way out, so the volume settings and the ducking work as before. pb3d keeps only four of those apart.
 - If the engine can't start, stops, or the phone can't keep up, the older sound described in the next section takes over by itself, in the middle of a rally if need be. `?oldsound` in the address asks for it, which is how to compare the two.
-- To take a newer engine, run `node take.cjs GAME/site/pb3d VERSION` in the engine's repository, then `npm run check` and the recordings in [testing.md](testing.md). Don't edit the files in `site/pb3d/`: `ENGINE.txt` lists what they should be, and the check compares them.
+- To take a newer engine, run `node take.cjs GAME/site/pb3d VERSION` in the engine's repository, then `npm run check` and the recordings in [testing.md](testing.md). Don't edit the files in `site/pb3d/`: `ENGINE.txt` lists what they should be, and the check compares them. The game carries only the three measured heads it uses (D1, D2 and H3), so delete the others from `site/pb3d/heads/`.
 
 ## The places (`spaces.js`)
 

@@ -7,7 +7,7 @@
    master:'Master volume',speech:'Speech & commentary',music:'Music',
    environment:'Environment & crowd',effects:'Game effects',echo:'Room echo'
  };
- const titles={native:'Standard',D1:'Measured Neumann KU100',D2:'Measured KEMAR'};
+ const titles={native:'Standard',D1:'Measured Neumann KU100, as Standard was until version 2.12',D2:'Measured KEMAR'};
  const PROFILE_KEY='audio-pong-2-improved.profile';
  const PHONE_KEY='audio-pong-2-improved.phone';
  const canVibrate=typeof navigator.vibrate==='function';

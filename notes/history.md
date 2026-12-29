@@ -132,7 +132,9 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The Lantern House keeps more of its background and its organ note during a rally, where it was taken for the Director's silent boardroom.
 - An independent check recognised places 82% of the time over a match (74% in 2.11.0) and 95% in rallies (91%).
 
-**Next version, not released yet.** Words with more room round them.
+**Next version, not released yet.** Engine 2.16, a real person's head, and words with more room round them.
 
+- The engine now uses the measured head of a real person instead of a dummy. In a model of 136 people it mixes up front and behind less often. The old head is still in the headphone profile menu, as Measured Neumann KU100, and anyone who had chosen a profile keeps it.
+- Officers Nine and Nine's road is one of the engine's streets, and its two blast walls answer.
 - Voices ring less in the throne room and in the rubber ball.
 - The jingle comes just before an insult instead of over it, and a new rule waits for its stamp and the crowd to finish. The crowd's laugh stops before the next rule.

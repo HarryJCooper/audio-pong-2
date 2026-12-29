@@ -946,8 +946,8 @@ function liveVoice(node){
   one.join();liveOnes.add(one);
   return {place(a,b){x=a;z=b;one.place();},gain:g.gain,end(){liveOnes.delete(one);at?.end();for(const n of [g,p,send,v])n?.disconnect();}};
 }
-// The chosen headphone profile, in the shared engine: one of its two measured heads.
-const headNow=()=>typeof PBHRTF!=='undefined'&&PBHRTF.selected==='D2'?1:0;
+// The chosen headphone profile, in the shared engine: a real person's head, or one of the two dummy heads if a player has picked it.
+const headNow=()=>({D1:0,D2:1})[typeof PBHRTF==='undefined'?'':PBHRTF.selected]??8;
 const fitHead=()=>{if(world)PB3D.fit(ctx,{profile:headNow()}).catch(()=>{});};
 Object.assign(PB, { fitHead, liveVoice, start, resumeAudio, freezeGame, thawGame, isFrozen, setRoom, setSpace, prepare, door, stir, where:()=>placed.id, walk:x=>{if(world)try{world.stand(x);}catch(e){dropWorld(e);}}, inEngine:()=>!!world, getPack: p => ours(getPack(p)), get: n => ours(get(n)), warm: (n, h) => ours(warm(n, h)), more: n => ours(more(n)), play, wait, until, cancel, Stop, clamp, rnd, pick, ticks, srcs, now, raw, frame, has: n => buf.has(n),
   SoundFailure,trimIdleCompressed, cacheInfo, setMix, getMix:()=>({...mix}), wavBlob, audioDecodeStats:()=>({...decodeStats}), setRallyPriority, getRallyPriority:()=>rallyPriority, busFor,
