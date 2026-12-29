@@ -145,3 +145,8 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Light rain falls on Officers Nine and Nine's road. It patters on the tarmac and drums on the roof of their car, off to your right.
 - The crowd gasps at a good comeback before the reply to it, not over it.
 - An independent check told the lanes apart 98 to 100% of the time in all 15 places, and recognised places 77% of the time over a match and 94% in rallies. 7 of 219 stretches of speech were close to the background, three of them on the police road.
+
+**Next version, not released yet.**
+
+- The rain is about 2 dB quieter, so that the officers stand clear of it.
+- Officers Nine and Nine speak about 1.6 dB louder. Their voices were always meant to be raised a little, but the setting had the wrong name and never reached them.

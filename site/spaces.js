@@ -59,7 +59,7 @@ const SPACES = {
     near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { clear: .6, sounds: [['organ', 5, 3, -13, 7, 146.8]], dip: .2, talk: -17, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9], up: 1 } },
   off: { name: 'a wet road between two blast walls, with nothing overhead',
     size: [30, 40, 90], you: 40, gap: 8, side: 'open', roof: 'open', floor: 'concrete', back: 'open', front: 'open', full: 0, secs: [.25, .25, .25, .2, .2, .15, .1],
-    near: -8, far: -8, talk: -10, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]], engine: { street: 9, sounds: [['rain', 5.5, -.4, -4.5, 2.2, 'metal'], ['rain', -4, -1.5, -1.5, 1.1, 'concrete'], ['rain', 1.5, -1.5, 3, .8, 'concrete']], bed: [[-3, 1.6, 1], [12, -1, -5]], crowd: [2, .3, 6] } },
+    near: -8, far: -8, talk: -10, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]], engine: { street: 9, sounds: [['rain', 5.5, -.4, -4.5, 1.75, 'metal'], ['rain', -4, -1.5, -1.5, .87, 'concrete'], ['rain', 1.5, -1.5, 3, .64, 'concrete']], bed: [[-3, 1.6, 1], [12, -1, -5]], crowd: [2, .3, 6] } },
   dir: { name: 'a boardroom so padded that nothing comes back at all',
     size: [9, 3, 14], you: 4, gap: 6, side: 'wedges', roof: 'wedges', floor: 'wedges', back: 'wedges', front: 'wedges', full: 60, dead: 1, near: 0, far: 0, engine: { dip: .5, bed: [[-4, -.6, -2.5], [3.8, -.6, 2]], crowd: [0, .1, 3] } },
   mum: { name: 'a little bedroom, with everybody else on the other side of the door',

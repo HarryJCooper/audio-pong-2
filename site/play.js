@@ -136,7 +136,7 @@ const AT = { coa: [-.28, -1.15], cli: [-2.2, 1.6, .8], pam: [2.2, 1.6, .8], nan:
 // Relative to the existing close voices. Mum is behind the listener,
 // where the head model naturally loses presence. The announcer is high
 // above the court. The Director and Gerald speak quietly at the far end.
-const voiceGain={mum:1.42,ann:1.17,dir:1.18,meg:1.09,sis:1.2,off:1.1,don:1.1,emp:1.12};
+const voiceGain={mum:1.42,ann:1.17,dir:1.18,meg:1.09,sis:1.2,n1:1.2,n2:1.2,don:1.1,emp:1.12};
 const FOE = ['far', 'mau', 'sla', 'don', 'meg', 'sis', 'n1', 'n2', 'dir', 'mum', 'emp'];
 let cur = null, lastAsk = null, talking = 0;
 function where(who) { if (AT[who]) return AT[who]; if (who === 'mum') return [.5, 1.2]; const q = C ? (C.q.x - C.p.x) * (C.live ? .9 : .15) : 0; return [who === 'n2' ? q + 1.6 : who === 'n1' ? q - 1.6 : q, -3.2]; }
