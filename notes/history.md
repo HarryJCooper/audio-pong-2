@@ -168,3 +168,8 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The shared engine is 2.34. On this game's rooms it gives the same levels as 2.26.3.
 - The engine works the rooms out one at a time while the title page is up, and before Colin's match it steps once into the four places he borrows, so nothing has to be worked out while the ball is in play. `tests/hitches.cjs` measures it: in all eleven arenas no task of 50 ms or more fell in a rally, and the engine's longest step was 10 ms.
 - An independent check told the lanes apart 98 to 100% of the time in all 15 settings. It recognised places 97% of the time in rallies and 70% over a match. 8 of 192 stretches of speech were flagged as hard to hear. The consultants arriving is still the least clear of the four new sounds.
+
+**Next version, 29 December.** The shared engine is 2.37: a voice straight ahead is doubled less between matching walls, loudness no longer steps at a doorway, and moving about costs it about a third of what it did.
+
+- Its walls are now a few per cent uneven, so the ball was measured again. Neighbouring lanes are at least 3.6 dB further apart than in 2.9.0 in all eleven arenas, and a ball straight ahead stays within 1.1 dB of the middle.
+- In whole matches 2 of 137 stretches of speech were hard to hear. In rallies the engine's longest step was 3.2 ms, and no task took 50 ms or more.
