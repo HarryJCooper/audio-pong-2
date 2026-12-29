@@ -131,3 +131,8 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 
 - The Lantern House keeps more of its background and its organ note during a rally, where it was taken for the Director's silent boardroom.
 - An independent check recognised places 82% of the time over a match (74% in 2.11.0) and 95% in rallies (91%).
+
+**Next version, not released yet.** Words with more room round them.
+
+- Voices ring less in the throne room and in the rubber ball.
+- The jingle comes just before an insult instead of over it, and a new rule waits for its stamp and the crowd to finish. The crowd's laugh stops before the next rule.

@@ -1273,6 +1273,8 @@ async function match(i, o = {}) {
     PB.musVol(.25);
     mode('skip');
     fx('jins',{g:.4});
+    // The jingle opens the insult. It doesn't play over it.
+    await wait(.55);
     await say(id+'_ins');
     if(!save.met.ins){await say('k_choose');save.met.ins=1;store();}
     const good=Math.random()<.5?'L':'R';
@@ -1305,7 +1307,9 @@ async function match(i, o = {}) {
       fx('c_ooh',{mode:'bed',g:.5});
       await say(...[id+'_rg',id+'_rg2'].filter(k=>L[k]));
     }else await say(id+'_rb');
-    fx('c_laugh',{mode:'bed',g:.35});
+    const laugh=fx('c_laugh',{mode:'bed',g:.35});
+    await wait(.7);
+    laugh.fade(.03,.4);
     c.mood=mood;
     if(mood>1.1)c.fury=Math.max(c.fury,50);
     await wait(.3);
@@ -1322,6 +1326,8 @@ async function match(i, o = {}) {
     line=instruction(line,c.assist);
     AP.coachLine=line;
     mode('skip');
+    // Let the stamp and the last of the crowd go first.
+    await wait(.35);
     await say(line,{gap:.1});
   };
   try {
