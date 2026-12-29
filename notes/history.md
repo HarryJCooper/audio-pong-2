@@ -160,10 +160,11 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - An independent check told the lanes apart 98 to 100% of the time in all 15 places. It recognised places 92% of the time in rallies and 67% over a match, down from 77%. Part of that drop came from how the check cut up its recording. 9 of 191 stretches of speech were hard to hear.
 - `tools/clips.py replace` lost the touch and pause lines, because it dropped everything written after its own part of `data.js`. It keeps them now.
 
-**Next version, 29 December.** Everything in the game was checked against what its listener has asked for: words somebody would really say, sounds that are what they claim to be.
+**Version 2.16.0, 29 December.** Everything in the game was checked against what its listener has asked for: words somebody would really say, sounds that are what they claim to be.
 
 - Four sounds were heard as something else by a sound recogniser (LAION CLAP, a tool only, nothing of it is in the game) and are now real recordings, all CC0: Nan's till, which passed for breaking glass, the goose's wings, the officers searching you, and the Director's consultants arriving. They are listed in `rights/field-recordings.json`. Nobody has judged them by ear yet.
 - Three instructions that read like a manual have new words, recorded in the same voices: the shot off the wall in practice, and the two players' ear check, which also got shorter.
 - The announcer's opening line was up to 5 dB quieter in the big rooms than in the small ones, and half lost in the throne room. Six arenas now lift it (`hall` in `play.js`). Whole matches in five of them then had no stretch of speech that was hard to hear, out of 59.
 - The shared engine is 2.34. On this game's rooms it gives the same levels as 2.26.3.
 - The engine works the rooms out one at a time while the title page is up, and before Colin's match it steps once into the four places he borrows, so nothing has to be worked out while the ball is in play. `tests/hitches.cjs` measures it: in all eleven arenas no task of 50 ms or more fell in a rally, and the engine's longest step was 10 ms.
+- An independent check told the lanes apart 98 to 100% of the time in all 15 settings. It recognised places 97% of the time in rallies and 70% over a match. 8 of 192 stretches of speech were flagged as hard to hear. The consultants arriving is still the least clear of the four new sounds.
