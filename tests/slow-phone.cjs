@@ -1,0 +1,12 @@
+// a phone that can't keep up: the page's process only gets RUN ms in every RUN+STOP. slowcpu.cjs URL RUN STOP arena
+const pw=require(process.env.PLAYWRIGHT_MODULE),fs=require('fs');const [,,url,RUN,STOP,id='sis']=process.argv;
+(async()=>{const s=await pw.chromium.launchServer({args:['--autoplay-policy=no-user-gesture-required']}),b=await pw.chromium.connect(s.wsEndpoint()),root=s.process().pid;const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='warning'&&console.log('warn',m.text().split('\n')[0]));
+await p.goto(url);await p.evaluate(()=>{const met=Object.fromEntries(FOES.map(f=>[f.id,1]));localStorage.setItem('pitch-black-audio-pong-2-improved',JSON.stringify({seen:1,school:1,met}))});await p.reload();
+await p.click('#begin');await p.waitForFunction(()=>window.AP&&PB.ctx?.state==='running'&&AP.onTap&&document.querySelector('#pad').dataset.m==='menu',{},{timeout:60000});
+await p.evaluate(id=>{const f=PB3D.echoes;window.SLOWED=[];PB3D.echoes=function(c,n){SLOWED.push([+PB.now().toFixed(1),n]);return f.apply(this,arguments)};AP.go(async()=>{await AP.modes.match(FOES.findIndex(f=>f.id===id),{quick:true,again:true,mute:1,to:9})});setInterval(()=>{const c=AP.C;const v=c?.live&&c.balls?.find(v=>v.vy<0);if(v)c.p.x=Math.max(-1,Math.min(1,c.aimInfo(v).x))},30)},id);
+await p.waitForFunction(()=>AP.C?.live,{},{timeout:90000});
+const mine=[];const kids=pid=>{for(const d of fs.readdirSync('/proc'))if(/^\d+$/.test(d))try{const st=fs.readFileSync(`/proc/${d}/stat`,'utf8');if(+st.slice(st.lastIndexOf(')')+2).split(' ')[1]===pid){if(fs.readFileSync(`/proc/${d}/cmdline`,'utf8').includes('--type=renderer'))mine.push(+d);kids(+d)}}catch{}};kids(root);console.log('slowing',mine.length,'renderer(s)');
+let on=true,quit=false;const kill=k=>{for(const q of mine)try{process.kill(q,k)}catch{}};(async()=>{while(!quit){kill('SIGSTOP');await new Promise(r=>setTimeout(r,+STOP));kill('SIGCONT');await new Promise(r=>setTimeout(r,+RUN))}kill('SIGCONT')})();
+const st=()=>p.evaluate(()=>({engine:PB.inEngine(),why:PB.arenaFailed||'',light:SLOWED,game:+PB.now().toFixed(1),real:+(performance.now()/1000).toFixed(1),live:!!AP.C?.live,score:AP.C?.score,sounds:[...PB.srcs].map(s=>s.n).join(' ')}));
+for(let i=0;i<7;i++){await new Promise(r=>setTimeout(r,5000));console.log(JSON.stringify(await st()))}
+quit=true;await new Promise(r=>setTimeout(r,4000));console.log('full speed again',JSON.stringify(await st()));await b.close();await s.close()})().catch(e=>{console.error(e.message);process.exit(1)})
