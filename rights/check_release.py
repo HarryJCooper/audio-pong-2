@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,subprocess,concurrent.futures,collections
 root=Path(__file__).resolve().parent.parent/'site';rights=root/'rights';reg=json.load(open(rights/'release-asset-register.json'))
-state=json.loads(subprocess.check_output(['node','-e',"const vm=require('vm'),fs=require('fs'),x={};vm.createContext(x);vm.runInContext(fs.readFileSync('data.js','utf8'),x); console.log(JSON.stringify({index:x.PB.index,lines:x.PB.lines}));"],cwd=root));idx=state['index'];lines=state['lines'];more=len(idx.get('reader',{}));assert len(reg)==920+more and len(lines)==685+more
+state=json.loads(subprocess.check_output(['node','-e',"const vm=require('vm'),fs=require('fs'),x={};vm.createContext(x);vm.runInContext(fs.readFileSync('data.js','utf8'),x); console.log(JSON.stringify({index:x.PB.index,lines:x.PB.lines}));"],cwd=root));idx=state['index'];lines=state['lines'];more=len(idx.get('reader',{}));assert len(reg)==926+more and len(lines)==691+more
 counts=collections.Counter();decode=[];seen=set()
 for p,entries in idx.items():
  data=(root/'audio'/f'{p}.mp3').read_bytes();off=0
@@ -16,7 +16,7 @@ for profile,row in json.load(open(root/'hrtf/manifest.json'))['profiles'].items(
 for p,h in [('mp3-decoder/decoder.opt.wasm','3fea18c86778b24306c9f184cba41df3c7dd0ab8e49e70416ba21ae6e696e55c'),('mp3-decoder/minimp3-wasm.js','54e5c1a065e40a5b240a989829a5c3f07dd479ec1fc458c9f325cfc91d384cb7')]:assert hashlib.sha256((root/p).read_bytes()).hexdigest()==h
 for p in ['rights/CC0-1.0.txt','rights/Apache-2.0.txt','rights/AtkinsonHyperlegible-OFL.txt','rights/BowlbyOne-OFL.txt','mp3-decoder/LICENSE-Apache-2.0.txt','mp3-decoder/LICENSE-CC0-1.0.txt','hrtf/LICENSE.txt','hrtf/NOTICE.txt']:assert (root/p).stat().st_size>0
 # The game doesn't use these measured heads, so it doesn't carry them. Nothing else may be missing.
-unused={'heads/H%d.bin'%n for n in (5,7,10,12,13,15,20)}
+unused={'heads/H%d.bin'%n for n in (7,10,13,15,20)}
 assert not any((root/'pb3d'/f).exists() for f in unused)
 for line in (root/'pb3d/ENGINE.txt').read_text().strip().split('\n')[2:]:
  h,f=line.split('  ')

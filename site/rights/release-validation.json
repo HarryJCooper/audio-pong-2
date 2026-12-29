@@ -1,6 +1,6 @@
 {
-  "assets": 971,
-  "dialogue": 736,
+  "assets": 977,
+  "dialogue": 742,
   "packs": 30,
   "classifications": {
     "RETAIN_BESPOKE_QWEN": 594,
@@ -13,7 +13,7 @@
     "CC0 exact-source ambience and original synthesis": 17,
     "Edited CC0 court effects": 28,
     "Short excerpts of original Qwen VoiceDesign lines": 8,
-    "original Qwen VoiceDesign dialogue": 134,
+    "original Qwen VoiceDesign dialogue": 140,
     "Edited CC0 location effects": 44
   },
   "unindexedBytes": 0,

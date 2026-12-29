@@ -154,4 +154,7 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Three rooms have more of their own sound: drips that ring down the sewer, a louder fan in the bedroom, and a strip light buzzing in the Director's boardroom, where nothing else ever makes a noise.
 - Three sounds are now real recordings, all CC0: Colin's coin, the bunch of keys, and the door you shoulder open at the end. They are as loud as the ones they replace, and listed in `rights/field-recordings.json`. Nobody has judged them by ear yet.
 - Volumes no longer jump in Safari, which every iPhone uses. It forgets what is written on a volume unless something points to it, so `arena.js` and the mixer in `engine.js` now do. The fault was found in the shared engine first, and this fix hasn't been tried on a phone yet.
+- "Find your ears", in the menu and on the title page. Footsteps walk round you and over your head, heard through two of three measured pairs of ears at a time, and the pair you pick most is worn in every match. The engine's `ears.js` runs the test and the menu's voice explains it, so it needs no screen. It fetches two more heads, 1.4 MB, only when it is used. Nobody has tried it yet.
+- `tools/clips.py add` puts a new spoken line into a pack.
+- The shared engine is 2.26.1. The ball is as easy to place with it, and it costs less to run.
 - `tools/clips.py replace` lost the touch and pause lines, because it dropped everything written after its own part of `data.js`. It keeps them now.

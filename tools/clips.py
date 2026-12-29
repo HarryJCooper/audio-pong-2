@@ -4,6 +4,9 @@
   clips.py unpack [folder]        writes every sound as its own mp3, sorted by pack (default: work/clips)
   clips.py replace NAME FILE NOTE puts a new recording in place of NAME. NOTE says where it came from.
 
+  clips.py add PACK NAME SPEAKER WORDS FILE NOTE
+                                  puts a new spoken line at the end of a pack, for good
+
 A pack is several complete mp3s joined together, and site/data.js says where each one starts. replace rewrites
 the pack, the index and the rights register, so rights/check_release.py keeps passing."""
 import sys, os, json, re, csv, hashlib, subprocess
@@ -33,6 +36,16 @@ def unpack(folder=os.path.join(ROOT, 'work', 'clips')):
         for n, (start, size) in sounds.items():
             open(os.path.join(folder, p, n + '.mp3'), 'wb').write(b[start:start + size]); count += 1
     print(count, 'sounds in', folder)
+
+def add(p, name, speaker, words, source, note):
+    index, lines = read()
+    if name in lines or any(name in s for s in index.values()): sys.exit(f'{name} is there already. Use replace.')
+    if p not in index: sys.exit(f'No pack is called {p}.')
+    s = open(DATA).read(); a, b = s.split(MARK); index[p][name] = [os.path.getsize(pack(p)), 0]
+    open(DATA, 'w').write(a.rstrip('\n') + '\nPB.lines.' + name + ' = ' + json.dumps([speaker, words]) + ';\n' + MARK + 'PB.index = ' + json.dumps(index) + ';\n' + b.split('\n', 1)[1])
+    reg = os.path.join(SITE, 'rights', 'release-asset-register'); r = json.load(open(reg + '.json')); r[name] = {'id': name}
+    json.dump(r, open(reg + '.json', 'w'), indent=1); open(reg + '.csv', 'a').write(f'{name},audio/{p}.mp3,0,0,,,\n')
+    replace(name, source, note)
 
 def replace(name, source, note):
     index, lines = read()
@@ -68,6 +81,6 @@ def replace(name, source, note):
 
 if __name__ == '__main__':
     cmd, *rest = sys.argv[1:] or ['help']
-    run = {'list': show, 'unpack': unpack, 'replace': replace}.get(cmd)
-    if not run or (cmd == 'replace' and len(rest) != 3): sys.exit(__doc__)
+    run = {'list': show, 'unpack': unpack, 'replace': replace, 'add': add}.get(cmd)
+    if not run or (cmd == 'replace' and len(rest) != 3) or (cmd == 'add' and len(rest) != 6): sys.exit(__doc__)
     run(*rest)

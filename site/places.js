@@ -196,7 +196,7 @@
       case 'dir_rb':detail('pass',.64,-1.54,-2.1,.27);break;
       case 'dir_lose':detail('stamp',1.23,-1.45,-2.2,.28);break;
       case 'dir_win':detail('flame',1.92,-1.58,-2.1,.23);break;
-      case 'mum_in':detail('boards',1.75,1.1,1.8,.37,{y:-1.06});break;
+      case 'mum_in':detail('boards',1.75,1.1,1.8,.22,{y:-1.06});break;
       case 'mum_hi':detail('fabric',.77,.53,1.24,.32);break;
       case 'mum_rg':detail('paper',1.13,.47,1.1,.36,{to:[.82,.5]});break;
       case 'mum_win':detail('bowl',2.04,.78,1.23,.37,{to:[.86,.24]});break;

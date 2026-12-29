@@ -7,7 +7,7 @@
  "takes": 4,
  "chosen": "by a speech recogniser (every word right) and likeness to the coach lines already in the game",
  "replaces": "the 33 lines of phasecoach-manifest.json, and t_guide and t_quick of guideplus-manifest.json",
- "count": 35,
+ "count": 41,
  "lines": {
   "phase_far_0": {
    "speaker": "coa",
@@ -183,6 +183,37 @@
    "speaker": "coa",
    "words": "Slide towards the ball until it sparkles. It'll bounce off you by itself.",
    "sha256": "471d35c007176a42df08d5fe8497d77dd27f7576b2340546c07a2e9112637199"
+  },
+  "m_ears": {
+   "speaker": "men",
+   "words": "Find your ears. Everybody's are a different shape.",
+   "sha256": "5f552ee7af3549dd3aca41d1390024c1819d6626ca96c1737692139ca79f2ed8"
+  },
+  "ears_how": {
+   "speaker": "men",
+   "words": "You'll hear footsteps walk round you, then over your head. Left and right are two different pairs of ears. Try both. When one sounds as if it's really in the room with you, press the middle.",
+   "sha256": "8429f05b31b2cc5ffb2b53388043e13516fed74ce8f4a1a9d369fa88aff4c1d5"
+  },
+  "ears_next": {
+   "speaker": "men",
+   "words": "Good. Another two.",
+   "sha256": "24b9e1bef44c63ab0fa4cd7871703d191681c56fb2d451338f394278f20c057e"
+  },
+  "ears_last": {
+   "speaker": "men",
+   "words": "Last two. Then you can have your own head back.",
+   "sha256": "ac26d4ae7ebf9ddc9dc5479b1c9ba4cb9941219edf7832219f8f9c5adb3929ba"
+  },
+  "ears_done": {
+   "speaker": "men",
+   "words": "Those are your ears now. You'll wear them in every match.",
+   "sha256": "46c5ed156a0fc28812b14d6c48c8a6c4b7a81083941ec6932735ea5892d73a0f"
+  },
+  "ears_none": {
+   "speaker": "men",
+   "words": "The ears didn't arrive. You'll have to use the ones you came in with.",
+   "sha256": "589ac93110e075891f62ba1ce29aff773f8c9eb40aa883825198726746429d5b"
   }
- }
+ },
+ "also": "The six ears lines are the menu voice, five takes each, for Find your ears."
 }

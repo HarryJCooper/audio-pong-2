@@ -76813,5 +76813,83 @@
   "offset": 613560,
   "bytes": 21120,
   "sha256": "68b3323ef95b4bd7903f37feb1fbab9753bc58aa2a05fe1f28904c188956620f"
+ },
+ "m_ears": {
+  "id": "m_ears",
+  "class": "original Qwen VoiceDesign dialogue",
+  "pack": "audio/guideplus.mp3",
+  "role": "men",
+  "text": "Find your ears. Everybody's are a different shape.",
+  "offset": 381312,
+  "bytes": 20712,
+  "sha256": "5f552ee7af3549dd3aca41d1390024c1819d6626ca96c1737692139ca79f2ed8",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
+ },
+ "ears_how": {
+  "id": "ears_how",
+  "class": "original Qwen VoiceDesign dialogue",
+  "pack": "audio/guideplus.mp3",
+  "role": "men",
+  "text": "You'll hear footsteps walk round you, then over your head. Left and right are two different pairs of ears. Try both. When one sounds as if it's really in the room with you, press the middle.",
+  "offset": 402024,
+  "bytes": 51552,
+  "sha256": "8429f05b31b2cc5ffb2b53388043e13516fed74ce8f4a1a9d369fa88aff4c1d5",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
+ },
+ "ears_next": {
+  "id": "ears_next",
+  "class": "original Qwen VoiceDesign dialogue",
+  "pack": "audio/guideplus.mp3",
+  "role": "men",
+  "text": "Good. Another two.",
+  "offset": 453576,
+  "bytes": 8712,
+  "sha256": "24b9e1bef44c63ab0fa4cd7871703d191681c56fb2d451338f394278f20c057e",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
+ },
+ "ears_last": {
+  "id": "ears_last",
+  "class": "original Qwen VoiceDesign dialogue",
+  "pack": "audio/guideplus.mp3",
+  "role": "men",
+  "text": "Last two. Then you can have your own head back.",
+  "offset": 462288,
+  "bytes": 13392,
+  "sha256": "ac26d4ae7ebf9ddc9dc5479b1c9ba4cb9941219edf7832219f8f9c5adb3929ba",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
+ },
+ "ears_done": {
+  "id": "ears_done",
+  "class": "original Qwen VoiceDesign dialogue",
+  "pack": "audio/guideplus.mp3",
+  "role": "men",
+  "text": "Those are your ears now. You'll wear them in every match.",
+  "offset": 475680,
+  "bytes": 18192,
+  "sha256": "46c5ed156a0fc28812b14d6c48c8a6c4b7a81083941ec6932735ea5892d73a0f",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
+ },
+ "ears_none": {
+  "id": "ears_none",
+  "class": "original Qwen VoiceDesign dialogue",
+  "pack": "audio/guideplus.mp3",
+  "role": "men",
+  "text": "The ears didn't arrive. You'll have to use the ones you came in with.",
+  "offset": 493872,
+  "bytes": 21432,
+  "sha256": "589ac93110e075891f62ba1ce29aff773f8c9eb40aa883825198726746429d5b",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  }
 }

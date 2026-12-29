@@ -229,6 +229,17 @@
      else caption.removeAttribute('aria-describedby');
    }
  }
+ // What the player found by listening is worn whenever Standard is chosen, so its name says so.
+ AP.woreEars=async()=>{
+   if(activeProfile!=='native')await profile('native');
+   nameEars();
+ };
+ function nameEars(){
+   const mine=globalThis.PBEars?.saved().profile;
+   titles.native=mine==null?'Standard':'The ears you found';
+   for(const g of groups)g.querySelector('[data-profile] option[value=native]').textContent=titles.native;
+   if(activeProfile==='native')setStatus(titles.native+' selected.');
+ }
  async function profile(id){
    if(pending||AP.opening)return;
    pending=true;
@@ -378,6 +389,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview();});
  window.addEventListener('pagehide',stopPreview);
  groups.forEach(controls);
+ nameEars();
  PB.onMix=refresh;
  $('caps').addEventListener('change',refresh);
  $('adjustSound').onclick=()=>{

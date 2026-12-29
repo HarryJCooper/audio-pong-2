@@ -69,10 +69,10 @@ async function mainMenu() {
   let at = 0;
   for (;;) {
     await calm(); const p = save.prog;
-    const [r,i]=await menu([[p?'m_cont':'m_tour','tour'],...(L.m_quick?[['m_quick','quick']]:[]),['m_school','school'],...(L.m_practice?[['m_practice','practice'],['m_advanced','advancedSchool'],['m_cal','calibrate']]:[]), ['m_end', 'endless'], ['m_wall', 'wall'], ['m_ball', 'ball'], ['m_house', 'house'], ...(AP.hasOnline&&L.m_online?[['m_online','online']]:[]), ['m_two', 'duo'], ['m_shop', 'shop'], ['m_cab', 'cab'], ['m_set', 'set']], { at, labels:['Left','Choose','Right','Title'] }); at = i;
+    const [r,i]=await menu([[p?'m_cont':'m_tour','tour'],...(L.m_quick?[['m_quick','quick']]:[]),['m_school','school'],...(L.m_practice?[['m_practice','practice'],['m_advanced','advancedSchool'],['m_cal','calibrate']]:[]),...(L.m_ears&&globalThis.PBEars&&PB.inEngine()?[['m_ears','ears']]:[]), ['m_end', 'endless'], ['m_wall', 'wall'], ['m_ball', 'ball'], ['m_house', 'house'], ...(AP.hasOnline&&L.m_online?[['m_online','online']]:[]), ['m_two', 'duo'], ['m_shop', 'shop'], ['m_cab', 'cab'], ['m_set', 'set']], { at, labels:['Left','Choose','Right','Title'] }); at = i;
     if (r === 'none') return showTitle();
     if(r==='online')return AP.openOnline();
-    if(r==='quick')await quick();if(r==='practice')await practice();if(r==='advancedSchool')await advancedSchool();if(r==='calibrate')await calibrate();if (r === 'tour') await tour(); if(r==='school')await schoolMenu(); if (r === 'endless') await endless(); if (r === 'wall') await wall(); if (r === 'ball') await vent(); if (r === 'house') await house(); if (r === 'duo') await duo(); if (r === 'shop') await shop(); if (r === 'cab') await cabinet(); if (r === 'set') await settings();
+    if(r==='quick')await quick();if(r==='practice')await practice();if(r==='advancedSchool')await advancedSchool();if(r==='calibrate')await calibrate();if(r==='ears')await findEars();if (r === 'tour') await tour(); if(r==='school')await schoolMenu(); if (r === 'endless') await endless(); if (r === 'wall') await wall(); if (r === 'ball') await vent(); if (r === 'house') await house(); if (r === 'duo') await duo(); if (r === 'shop') await shop(); if (r === 'cab') await cabinet(); if (r === 'set') await settings();
     await giveTrophies(); await warm(FX('menu').concat(V_OF('m_').filter(k=>k!=='m_drill'&&(k!=='m_online'||AP.hasOnline)),V_OF('s_'),'u_menu'), true);
   }
 }
@@ -1777,6 +1777,55 @@ async function calibrate(){
   }
 }
 
+// Everybody tells near from far, and front from behind, by the shape of their own ears. Three rounds, two
+// pairs of measured ears in each, and the pair that wins is worn in every match from then on.
+async function findEars(){
+  C=null;
+  hud();
+  mode('skip');
+  music(null);
+  place(null);
+  await warm([...FX('menu'),...V_OF('ears_')],true);
+  let test=null;
+  if(PB.inEngine()&&globalThis.PBEars)
+    try{test=await PBEars.find(PB.ctx,{out:PB.earOut()});}catch{test=null;}
+  if(!test){await say('ears_none',{gap:0});return false;}
+  AP.coachLine='ears_how';
+  try{
+    await say('ears_how',{gap:0});
+    while(!test.done){
+      const heard=new Set();
+      let on=0;
+      const wear=async i=>{on=i;heard.add(i);await test.play(i);};
+      mode('menu',['First ears','These ones','Second ears','Back']);
+      const again=()=>{wear(on);};
+      lastAsk=again;
+      try{
+        await wear(0);
+        for(;;){
+          const k=await ask(['L','R','A','U']);
+          if(k==='U')return false;
+          if(k!=='A')await wear(k==='R'?1:0);
+          // Nobody can choose between two pairs having heard one.
+          else if(heard.size<2)await wear(1-on);
+          else break;
+        }
+      }finally{if(lastAsk===again)lastAsk=null;test.stop();}
+      test.choose(on);
+      fx('ok',{g:.36});
+      mode('skip');
+      await wait(.34);
+      if(!test.done)await say(test.round===test.of?'ears_last':'ears_next',{gap:0});
+    }
+    await AP.woreEars?.();
+    await say('ears_done',{gap:0});
+    return true;
+  }finally{
+    if(!test.done){test.cancel();PB.fitHead();}
+    if(AP.coachLine==='ears_how')AP.coachLine=null;
+  }
+}
+
 // A single recording in both channels avoids one player having a louder
 // ball. The direction is legible through pitch and rhythm in one ear.
 const ear=(i,id,options)=>fx(id,{mode:'ear',pan:i?1:-1,...options});
@@ -2217,7 +2266,7 @@ PB.onStall=async()=>{
     if (!document.hidden && !AP.paused && scene===life && !quitting && PB.now()===at) pause('interrupted');
   } finally { recovering=false; }
 };
-Object.assign(AP, { go, pause, resume, quit, press, release, repeat, tellScore, scoreLine, duoPress, modes: { match, tour, school, quick, practice, advancedSchool, calibrate, duoCalibration, endless, wall, vent, house, duo, shop, ending, mainMenu, cabinet, settings } });
+Object.assign(AP, { go, pause, resume, quit, press, release, repeat, tellScore, scoreLine, duoPress, modes: { match, tour, school, quick, practice, advancedSchool, calibrate, findEars, duoCalibration, endless, wall, vent, house, duo, shop, ending, mainMenu, cabinet, settings } });
 Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, talking: { get: () => talking } });
 
 { // the page
@@ -2342,7 +2391,7 @@ Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, 
       return save.prog||save.met.openIntro?['tour',FOES[save.prog].id]:['tour'];
     }
     return ({
-      quick:['far','commentary'],calibrate:['school','guideplus'],
+      quick:['far','commentary'],calibrate:['school','guideplus'],ears:['guideplus'],
       duo:['school','duo','guideplus'],duoCalibration:['school','duo','guideplus'],
       mainMenu:['club']
     })[name]||[];
@@ -2393,7 +2442,7 @@ Object.defineProperties(AP, { C: { get: () => C }, onTap: { get: () => onTap }, 
     if(AP.opening!==job)return;
     finishOpening(false);
     $('ready').textContent='';$('home').hidden=true;$('game').hidden=false;PB.musOn(save.mus);$('game').focus({preventScroll:true});
-    const map={radio:()=>PB.fm.browse(true),quick,practice,advancedSchool,calibrate,duoCalibration,duo,tour,endless,wall,vent,house,school,mainMenu};
+    const map={radio:()=>PB.fm.browse(true),quick,practice,advancedSchool,calibrate,ears:findEars,duoCalibration,duo,tour,endless,wall,vent,house,school,mainMenu};
     go(async()=>{if(name==='intro'){if(!save.intro&&!save.seen)await practiceSession('intro');}else if(map[name])await map[name]();});
     if (document.hidden) holdBackground();
   }

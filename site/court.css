@@ -170,7 +170,7 @@ h1 span::after {
 .in { padding-block:0 max(50px,var(--safe-b)); }
 .training { padding:22px 0 8px;border-top:1px solid #723033; }
 .training h2 { font-size:clamp(19px,4.5vw,25px);margin-bottom:14px; }
-.training .quick-grid { grid-template-columns:repeat(3,1fr); }
+.training .quick-grid { grid-template-columns:repeat(2,1fr); }
 .training button { font-size:16px; }
 .instructions { border-top:1px solid #723033; }
 summary { cursor:pointer;line-height:1.2;min-height:48px;font-size:17px;font-weight:700;padding:15px 0; }
