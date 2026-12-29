@@ -42,5 +42,9 @@ for (const r of space.rooms) {
   const long = top(l, 48000); if (process.argv[2] === 'show') console.log('engine', r.id, 'peak', peak.toFixed(2), 'booms', worst.toFixed(1), 'at', at.toFixed(0), '8 kHz rings', long.toFixed(2), 's');
   assert(peak < .6, r.id + ' peaks in the engine at ' + peak); assert(worst < 11, r.id + ' booms in the engine by ' + worst.toFixed(1)); assert(long < 1.9, r.id + ' rings in the engine for ' + long.toFixed(2) + ' s at 8 kHz');
   assert(Math.abs(l[0]) < 1e-3 && Math.abs(l[l.length - 1]) < 1e-3, r.id + ' clicks in the engine');
+  // The engine decides how loud a room is. What we add may only be a trace: Harry found the heavier rooms too much.
+  const sum = (x, y) => { let e = 0; for (let i = 0; i < x.length; i++) e += x[i] ** 2 + y[i] ** 2; return 10 * Math.log10(e); }, more = sum(l, q) - sum(b.getChannelData(0), b.getChannelData(1));
+  if (process.argv[2] === 'show') console.log('engine', r.id, 'louder than the plain room by', more.toFixed(1), 'dB');
+  assert(more < 5.5, r.id + ' is ' + more.toFixed(1) + ' dB louder than the engine makes it');
 }
 console.log('spaces: ' + Object.keys(S.all).length + ' places, all in range');

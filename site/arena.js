@@ -144,12 +144,14 @@ class Arena extends PBWorld.World {
   /* the way into a place's echo for one kind of sound */
   way(kind, r) { const was = this.kind; this.kind = kind; try { return this.room(r).bus; } finally { this.kind = was; } }
   gate(kind, to) { const g = held(this.ctx.createGain()); g.gain.value = this.levels[kind] ?? 1; g.connect(to); return g; }
+  /* The engine hands a room's ring over to the browser the first time it is heard. Until then it waits in tail, so that is where the
+     place's own echoes go in. The buffer is shared with every room of the same shape, so it is copied, never written on. */
   furnish(r, v) {
-    if (r.id === PLAIN || !v.conv.buffer) return;
-    const s = PB.spaces.all[r.id]; if (s.dead) return;
-    const b = v.conv.buffer, sr = this.ctx.sampleRate;
-    const [l, q] = PB.spaces.build(r.id, 'near', sr, r.open === true ? null : [b.getChannelData(0), b.getChannelData(1)]);
-    const n = this.ctx.createBuffer(2, l.length, sr); n.copyToChannel(l, 0); n.copyToChannel(q, 1); v.conv.buffer = n;
+    const b = v.tail || v.conv.buffer, s = PB.spaces.all[r.id];
+    if (r.id === PLAIN || !b || s.dead) return;
+    const sr = this.ctx.sampleRate, [l, q] = PB.spaces.build(r.id, 'near', sr, r.open === true ? null : [b.getChannelData(0), b.getChannelData(1)]);
+    const n = this.ctx.createBuffer(2, l.length, sr); n.copyToChannel(l, 0); n.copyToChannel(q, 1);
+    if (v.tail) v.tail = n; else v.conv.buffer = n;
   }
   #few(now) {
     for (const [r, v] of this.rooms) { if (this.rooms.size <= 6) break; if (r === now || r === this.here || v.on || [...this.sources].some(s => s.sends.has(r))) continue; v.end(); this.rooms.delete(r); this.gates.delete(r); }

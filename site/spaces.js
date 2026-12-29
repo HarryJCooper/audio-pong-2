@@ -33,52 +33,52 @@ const SOAK = {
    gap: metres to the opponent. full: square metres of extra soft things. secs: how long each band rings,
    where we push it past what the walls would do. near, far: how loudly the place answers a sound at each end, in dB against the sound itself.
    talk: how much less of it speech gets, where the words would drown.
-   engine: what changes in the shared engine. up is how much louder the place rings there, in dB.
+   engine: what changes in the shared engine, which works out for itself how loud a place rings.
    dip: how far the background falls while the ball is in play, .78 if it isn't given.
-   clear: how much of its echo the ball keeps there. dull: how much of the top is left, for small hard places. bed: where the place's recording comes from, right, up and behind, and crowd: where the people are.
+   clear: how much of its echo the ball keeps there. bed: where the place's recording comes from, right, up and behind, and crowd: where the people are.
    sounds: things that are always there, each with where it is from your ears (right, up, behind), how loud, and its pitch.
    The rest are the odd things that a few of the places do, each with its level against the plain room. */
 const SPACES = {
   far: { name: 'a timber barn full of hay, with its big doors open on to a valley',
     size: [11, 6.5, 19], you: 5, gap: 7, side: 'boards', roof: 'boards', floor: 'hay', back: 'hay', front: 'open', full: 45,
-    near: -8.5, far: -7.5, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]], engine: { slaps: [-5, [.55, 0, -.5, 1500], [.86, -9, .6, 900]], bed: [[-4.5, .2, -8], [4.6, -.6, 2.5]], crowd: [2.5, .4, 4], up: -2, sounds: [['wind', -3.6, 1.8, -5, .8, 262], ['wind', 4.4, 2.2, 1.5, .5, 349]] } },
+    near: -8.5, far: -7.5, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]], engine: { ring: [], slaps: [-9, [.55, 0, -.5, 1500], [.86, -9, .6, 900]], bed: [[-4.5, .2, -8], [4.6, -.6, 2.5]], crowd: [2.5, .4, 4], sounds: [['wind', -3.6, 1.8, -5, .8, 262], ['wind', 4.4, 2.2, 1.5, .5, 349]] } },
   mau: { name: 'a tiny tiled café where every shelf is stacked with cups',
     size: [5, 2.5, 7.5], you: 2, gap: 4, side: 'tile', roof: 'plaster', floor: 'tile', back: 'tile', front: 'tile', full: 12, secs: [.5, .7, .9, 1.05, 1, .8, .5],
-    near: -5, far: -3, talk: -4, cups: -5, engine: { bed: [[2.1, -.2, -1.4], [-2, -.5, 1.1]], crowd: [-1, .2, 1.6], up: 3, clear: .2, cups: -11, dull: .4, secs: [.35, .45, .58, .72, .66, .45, .26] } },
+    near: -5, far: -3, talk: -4, cups: -5, engine: { bed: [[2.1, -.2, -1.4], [-2, -.5, 1.1]], crowd: [-1, .2, 1.6], clear: .2, cups: -14, secs: [.35, .45, .58, .72, .66, .45, .26] } },
   sla: { name: 'a low arcade of pinball machines, with their springs twanging',
     size: [10, 2.6, 16], you: 5, gap: 6, side: 'machines', roof: 'plaster', floor: 'carpet', back: 'machines', front: 'machines', full: 60, secs: [.32, .3, .26, .22, .18, .15, .12],
-    near: -9, far: -8, springs: 4, talk: -2, engine: { dip: .5, bed: [[-4.4, -.3, -3], [4.4, -.3, 2]], crowd: [0, .2, 3], up: 3 } },
+    near: -9, far: -8, springs: 4, talk: -2, engine: { dip: .5, springs: -4, bed: [[-4.4, -.3, -3], [4.4, -.3, 2]], crowd: [0, .2, 3] } },
   don: { name: 'a corrugated steel garage that rattles between its walls',
     size: [6.2, 4, 12], you: 3.5, gap: 6, side: 'steel', roof: 'steel', floor: 'concrete', back: 'steel', front: 'steel', full: 14, secs: [1.4, 1.7, 2, 2, 1.7, 1.2, .7],
-    near: -3.5, far: -1, talk: -4, flutter: [0, 6.2, .7], ring: [[331, 1.2, -1], [517, 1, -2], [874, .8, -3]], engine: { clear: .28, bed: [[-2.7, -.5, 1.5], [2.7, 0, -3.5]], crowd: [0, .2, 2.8], flutter: [-6, 6.2, .7] } },
+    near: -3.5, far: -1, talk: -4, flutter: [0, 6.2, .7], ring: [[331, 1.2, -1], [517, 1, -2], [874, .8, -3]], engine: { clear: .28, bed: [[-2.7, -.5, 1.5], [2.7, 0, -3.5]], crowd: [0, .2, 2.8], flutter: null } },
   meg: { name: 'a brick sewer pipe that goes on for ever',
     size: [3, 3, 120], you: 40, gap: 7, side: 'brick', roof: 'brick', floor: 'concrete', back: 'open', front: 'open', full: 3, secs: [4.2, 3.9, 3.4, 2.9, 2.2, 1.3, .7],
-    near: -10.5, far: -7.5, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]], engine: { dip: .5, sounds: [['stream', .6, -1.4, -2.2, 1.3], ['drip', -.9, -1.2, -4, 1.1, 0, 1]], bed: [[-1.2, 1.1, -7], [1.1, -1.4, 4]], crowd: [0, .4, 9] } },
+    near: -10.5, far: -7.5, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]], engine: { dip: .5, zing: [-8, 38, 3], ring: [[57, 1.6, 0], [115, 1.4, 0]], secs: [2.6, 2.4, 2.1, 1.8, 1.4, .9, .5], sounds: [['stream', .6, -1.4, -2.2, 1.3], ['drip', -.9, -1.2, -4, 1.1, 0, 1]], bed: [[-1.2, 1.1, -7], [1.1, -1.4, 4]], crowd: [0, .4, 9] } },
   sis: { name: 'a stone cathedral with a lantern tower',
     size: [24, 26, 62], you: 16, gap: 8, side: 'stone', roof: 'stone', floor: 'stone', back: 'stone', front: 'stone', full: 30, secs: [10, 9.5, 8.6, 7.2, 4.6, 2.3, 1],
-    near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { clear: .6, sounds: [['organ', 5, 3, -13, 7, 146.8]], dip: .2, talk: -17, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9], up: 1 } },
+    near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { clear: .6, sounds: [['organ', 5, 3, -13, 7, 146.8]], dip: .2, talk: -12, swell: 2.5, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9] } },
   off: { name: 'a wet road between two blast walls, with nothing overhead',
     size: [30, 40, 90], you: 40, gap: 8, side: 'open', roof: 'open', floor: 'concrete', back: 'open', front: 'open', full: 0, secs: [.25, .25, .25, .2, .2, .15, .1],
-    near: -8, far: -8, talk: -10, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]], engine: { street: 9, sounds: [['rain', 5.5, -.4, -4.5, 1.75, 'metal'], ['rain', -4, -1.5, -1.5, .87, 'concrete'], ['rain', 1.5, -1.5, 3, .64, 'concrete']], bed: [[-3, 1.6, 1], [12, -1, -5]], crowd: [2, .3, 6] } },
+    near: -8, far: -8, talk: -10, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]], engine: { street: 9, slaps: [1, [.235, 0, -.6, 5000], [.41, -3, .6, 3800], [.7, -8, -.7, 2600]], sounds: [['rain', 5.5, -.4, -4.5, 1.75, 'metal'], ['rain', -4, -1.5, -1.5, .87, 'concrete'], ['rain', 1.5, -1.5, 3, .64, 'concrete']], bed: [[-3, 1.6, 1], [12, -1, -5]], crowd: [2, .3, 6] } },
   dir: { name: 'a boardroom so padded that nothing comes back at all',
     size: [9, 3, 14], you: 4, gap: 6, side: 'wedges', roof: 'wedges', floor: 'wedges', back: 'wedges', front: 'wedges', full: 60, dead: 1, near: 0, far: 0, engine: { dip: .5, sounds: [['strip', -1.2, 1.3, -1.6, .5]], bed: [[-4, -.6, -2.5], [3.8, -.6, 2]], crowd: [0, .1, 3] } },
   mum: { name: 'a little bedroom, with everybody else on the other side of the door',
     size: [2.7, 2.3, 3.6], you: 1.1, gap: 2, side: 'plaster', roof: 'plaster', floor: 'carpet', back: 'bedding', front: 'boards', full: 6, secs: [.5, .5, .42, .3, .18, .12, .08],
-    near: -9, far: -9, talk: -5, ring: [[127, .5, 0], [191, .45, 2], [254, .4, 2], [318, .3, 1]], door: 420, engine: { dip: .5, sounds: [['fan', .9, .1, .7, .75]], bed: [[-1.1, .1, .6]], crowd: [1.1, 0, -2.2], up: 18, clear: .15, talk: -9, secs: [1.05, .95, .68, .47, .26, .15, .09] } },
+    near: -9, far: -9, talk: -5, ring: [[127, .5, 0], [191, .45, 2], [254, .4, 2], [318, .3, 1]], door: 420, engine: { dip: .5, sounds: [['fan', .9, .1, .7, .75]], bed: [[-1.1, .1, .6]], crowd: [1.1, 0, -2.2], clear: .15, talk: -4, ring: [], secs: [.6, .55, .45, .34, .22, .15, .09] } },
   emp: { name: 'a marble throne room, so long that everything you do comes back and bows',
     size: [34, 22, 76], you: 10, gap: 9, side: 'marble', roof: 'marble', floor: 'marble', back: 'marble', front: 'marble', full: 260, secs: [4.6, 5, 5.2, 5, 3.8, 2.3, 1.1],
-    near: -5, far: -2.5, talk: -12, slaps: [3, [.38, 0, 0, 5500], [.76, -5, 0, 2500], [1.14, -10, 0, 1400], [1.52, -15, 0, 900]], stairs: [-1, .2], engine: { dip: .5, talk: -17, bed: [[13, -.8, -4], [-12, 0, 4]], crowd: [0, 1, 7], up: -3, clear: .25, slaps: [1, [.38, 0, 0, 2000], [.76, -5, 0, 1000], [1.14, -10, 0, 600], [1.52, -15, 0, 450]], stairs: [-9, .2] } },
+    near: -5, far: -2.5, talk: -12, slaps: [3, [.38, 0, 0, 5500], [.76, -5, 0, 2500], [1.14, -10, 0, 1400], [1.52, -15, 0, 900]], stairs: [-1, .2], engine: { dip: .5, talk: -12, secs: [3.4, 3.7, 3.9, 3.8, 3, 1.9, 1], bed: [[13, -.8, -4], [-12, 0, 4]], crowd: [0, 1, 7], clear: .25, slaps: [-4, [.38, 0, 0, 2000], [.76, -5, 0, 1000], [1.14, -10, 0, 600], [1.52, -15, 0, 450]], stairs: [-13, .2] } },
   cln: { name: 'the inside of a giant rubber ball',
     size: [9, 9, 9], you: 2.5, gap: 5, side: 'rubber', roof: 'rubber', floor: 'rubber', back: 'rubber', front: 'rubber', full: 0, secs: [1.3, 1.2, .95, .65, .42, .26, .13],
-    near: -9, far: -6, talk: -7, whirl: [1, 9, .6], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]], engine: { dip: .5, sounds: [['pump', 1.5, .6, 2, 1.4]], bed: [[-4, 1.5, 1], [4, .5, -2]], crowd: [0, 1.5, 2], up: 5, clear: .15, talk: -15, secs: [2.5, 2.3, 1.9, 1.44, .75, .36, .15], whirl: [2, 9, .66] } },
+    near: -9, far: -6, talk: -7, whirl: [1, 9, .6], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]], engine: { dip: .5, sounds: [['pump', 1.5, .6, 2, 1.4]], bed: [[-4, 1.5, 1], [4, .5, -2]], crowd: [0, 1.5, 2], clear: .15, talk: -11, secs: [2.1, 1.9, 1.6, 1.2, .65, .33, .15], whirl: [-7, 9, .66] } },
   wal: { name: 'a bare concrete squash court',
-    size: [6.4, 5.8, 9.8], you: 3, gap: 5, side: 'concrete', roof: 'concrete', floor: 'boards', back: 'concrete', front: 'concrete', full: 40, secs: [1.2, 1.2, 1.2, 1.15, 1, .8, .5], near: -4, far: -3, flutter: [-5, 9.8, .65], engine: { dip: .5 } },
+    size: [6.4, 5.8, 9.8], you: 3, gap: 5, side: 'concrete', roof: 'concrete', floor: 'boards', back: 'concrete', front: 'concrete', full: 40, secs: [1.2, 1.2, 1.2, 1.15, 1, .8, .5], near: -4, far: -3, flutter: [-5, 9.8, .65], engine: { dip: .5, flutter: null } },
   end: { name: 'an underpass, with the traffic going over',
     size: [5, 3.2, 40], you: 14, gap: 7, side: 'concrete', roof: 'concrete', floor: 'concrete', back: 'open', front: 'open', full: 12, secs: [5, 4.8, 4.2, 3.2, 2.2, 1.3, .7],
-    near: -4, far: -2, ring: [[54, 3, 0], [107, 2.4, 0]] },
+    near: -4, far: -2, ring: [[54, 3, 0], [107, 2.4, 0]], engine: { ring: [], secs: [3.4, 3.2, 2.8, 2.2, 1.6, 1, .6] } },
   vent: { name: 'a thin metal air duct',
     size: [.9, .7, 30], you: 9, gap: 6, side: 'steel', roof: 'steel', floor: 'steel', back: 'open', front: 'open', full: .6, secs: [1.6, 1.6, 1.4, 1.2, 1, .8, .5],
-    near: -5, far: -3, zing: [-2, 21, .8], ring: [[190, .8, 2], [245, .7, 1], [381, .5, 0]] },
+    near: -5, far: -3, zing: [-2, 21, .8], ring: [[190, .8, 2], [245, .7, 1], [381, .5, 0]], engine: { zing: [-6, 21, .8], secs: [1.1, 1.1, .95, .8, .7, .55, .35] } },
   sch: { name: 'a school gym',
     size: [9, 4.5, 14], you: 4, gap: 7, side: 'plaster', roof: 'plaster', floor: 'boards', back: 'boards', front: 'boards', full: 45, secs: [.8, .95, 1.05, 1.05, .95, .75, .45], near: -9, far: -7 }
 };
@@ -107,14 +107,11 @@ function band(x, from, to, hz, sr) {
     const z = b0 * (y - y2) - a1 * z1 - a2 * z2; y2 = y1; y1 = y; z2 = z1; z1 = z; x[i] = z;
   }
 }
-/* In the shared engine a sound falls away with distance as it does in life while the room stays as loud, so the far end is
-   already the more echoing one. This sets the room under both ends. */
-const LATE = -9;
 /* What comes back from one short click, at both ears. where: 'near' (your end) or 'far' (theirs).
    Level 1 is as loud as the click itself. room: the plain room as the shared engine works it out, left and right. Then only the
    place's own oddities are added to it here. */
 function build(id, where, sr, room) {
-  const s = room === undefined ? SPACES[id] : { ...SPACES[id], ...SPACES[id].engine }, T = seconds(s), far = where === 'far', [w, h, d] = s.size, out = dB(room !== undefined ? (s.near + s.far) / 2 + LATE + (s.up || 0) : far ? s.far : s.near);
+  const s = room === undefined ? SPACES[id] : { ...SPACES[id], ...SPACES[id].engine }, T = seconds(s), far = where === 'far', [w, h, d] = s.size, out = far ? dB(s.far) : dB(s.near);
   const me = [w * .47, Math.min(1.6, h * .5), d - s.you], src = far ? [me[0], me[1], Math.max(.3, me[2] - s.gap)] : [me[0], me[1] - .1, me[2] - .75];
   const r0 = Math.hypot(src[0] - me[0], src[1] - me[1], src[2] - me[2]);
   const longest = Math.min(6, Math.max(.12, room ? room[0].length / sr : 0, ...(room ? [] : T.map(t => t * .95)), ...(s.slaps || []).slice(1).map(e => e[0] + .3), s.zing ? 1.5 : 0, s.springs ? .4 : 0));
@@ -156,6 +153,8 @@ function build(id, where, sr, room) {
   // Set the plain room to one level, so that the odd things can be weighed against it.
   const power = (l, r) => { let e = 0, p = 0, q = 0; for (let i = 1; i < N; i++) { p = l[i] - l[i - 1] * .97; q = r[i] - r[i - 1] * .97; e += (l[i] * l[i] + r[i] * r[i]) * .12 + p * p + q * q; } return e; };
   const level = (l, r, want) => { const e = power(l, r), g = e > 0 ? want / Math.sqrt(e) : 0; for (let i = 0; i < N; i++) { l[i] *= g; r[i] *= g; } };
+  // In the shared engine the room is already as loud as it should be, so remember that and go back to it.
+  const own = Math.sqrt(power(L, R));
   level(L, R, 1);
   let A = L, B = R;
   // A row of echoes adds up to a drone at the bottom. Take that out.
@@ -207,11 +206,9 @@ function build(id, where, sr, room) {
     const [, radius, keep] = s.whirl, lap = TAU * radius / AIR;
     for (let k = 1, g = 1; k * lap / 4 < longest && g > .01; k++, g *= keep) slap(k * lap / 4, g, [0, 1, 0, -1][k % 4], 2400 * .82 ** (k - 1), 90);
   });
-  // The engine's rooms are as bright as the brightest real ones. Ours are heard far more often, so the top comes down by 3 dB.
-  if (room !== undefined) for (const x of [L, R]) for (let i = 0, y = 0, a = 1 - Math.exp(-TAU * 3600 / sr); i < N; i++) { y += a * (x[i] - y); x[i] = y + (x[i] - y) * .66 * (s.dull ?? 1); }
-  if (!s.dead) level(L, R, out);
+  if (!s.dead) { if (room) for (const x of [L, R]) for (let i = 0; i < N; i++) x[i] *= own; else level(L, R, out); }
   // The notes a place hums. Their level is what a steady rumble at that pitch would get, or they would swallow the ball.
-  A = L; B = R; for (const [hz, secs, g] of s.ring || []) tone(hz, secs, dB(g) * 13.8 / (secs * sr));
+  A = L; B = R; for (const [hz, secs, g] of s.ring || []) tone(hz, secs, dB(g) * 13.8 / (secs * sr) * (room ? .15 : 1));
   // A short fade in and out.
   const tail = Math.round(.05 * sr);
   for (let i = 0; i < N; i++) { const g = Math.min(1, i / start) * Math.min(1, (N - i) / tail); L[i] *= g; R[i] *= g; }
