@@ -1304,7 +1304,9 @@ async function match(i, o = {}) {
     store();
     await wait(.1);
     if(chosen===good){
-      fx('c_ooh',{mode:'bed',g:.5});
+      const gasp=fx('c_ooh',{mode:'bed',g:.5});
+      await wait(.6);
+      gasp.fade(.03,.4);
       await say(...[id+'_rg',id+'_rg2'].filter(k=>L[k]));
     }else await say(id+'_rb');
     const laugh=fx('c_laugh',{mode:'bed',g:.35});

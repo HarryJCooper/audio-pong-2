@@ -62,6 +62,8 @@ const make = {
   pump(ctx) { return loop(ctx, 4.6, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 120, 700); let top = 0; for (const v of d) top += v * v; top = Math.sqrt(top / n);
     for (let i = 0; i < n; i++) { const t = i / n, a = t < .4 ? Math.sin(Math.PI * t / .4) ** 1.5 : .6 * Math.sin(Math.PI * (t - .4) / .6) ** 1.5; d[i] *= a / top; }
     let ph = 0; for (let i = Math.round(.36 * n), z = Math.round(.47 * n), a = i; i < z; i++) { const u = (i - a) / (z - a); ph += 2 * Math.PI * (210 + 130 * u + 25 * Math.sin(u * 40)) / sr; d[i] += .8 * Math.sin(Math.PI * u) * (Math.sin(ph) + .5 * Math.sin(2 * ph) + .3 * Math.sin(3 * ph)); } }); },
+  // rain on one kind of surface, from the engine
+  rain(ctx, what) { return PBRain.patter(ctx, what, 0).far; },
   wind(ctx, hz) {
     const b = PBWorld.wire(ctx, hz, 8.3, 14), d = b.getChannelData(0), n = d.length;
     for (let i = 0; i < n; i++) { const t = 2 * Math.PI * i / n; d[i] *= .45 + .3 * Math.sin(t + hz) + .25 * Math.sin(3 * t); }

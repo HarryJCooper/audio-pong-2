@@ -1,6 +1,6 @@
 # How it works
 
-The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `no-swing.js`, `hrtf-renderer.js`, `spaces.js`, `pb3d/pb3d.js`, `pb3d/world.js`, `arena.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`, `eyes-free.js`, `touch.js`, `streamer.js`, `light.js`, `stage.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
+The page loads its scripts in this order: `data.js`, `court.js`, `duo.js`, `foes.js`, `no-swing.js`, `hrtf-renderer.js`, `spaces.js`, `pb3d/pb3d.js`, `pb3d/world.js`, `pb3d/rain.js`, `arena.js`, `engine.js`, `radio.js`, `play.js`, `places.js`, `modes.js`, `audio-settings.js`, `online.js`, `progress.js`, `eyes-free.js`, `touch.js`, `streamer.js`, `light.js`, `stage.js`. Two globals hold nearly everything: `PB` is the sound engine and the script, and `AP` is the game.
 
 ## The court (`court.js`)
 
