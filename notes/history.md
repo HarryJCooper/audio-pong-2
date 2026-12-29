@@ -127,8 +127,7 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Engine 2.12.
 - The music drops further while anybody speaks.
 
-**Version 2.12.0, 29 December.** Engine 2.13, and a street.
+**Version 2.12.0, 29 December.** Engine 2.13, and places that are easier to tell apart.
 
-- Officers Nine and Nine's road is one of the engine's streets now. In this engine the street's own echo is almost silent, more than 50 dB under a click, so the three far-off slaps are still what you hear. A later engine brings it up.
 - The Lantern House keeps more of its background and its organ note during a rally, where it was taken for the Director's silent boardroom.
 - An independent check recognised places 82% of the time over a match (74% in 2.11.0) and 95% in rallies (91%).
