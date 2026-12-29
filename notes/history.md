@@ -112,4 +112,5 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 **Next version, not released yet.** Engine 2.10.
 
 - Walls throw back slightly different echoes along their length, as real ones do, and big arenas keep the treble of a real room their size. The ball still leans at least as far to each side as in 2.9.0 in every arena.
+- Voices in the cathedral set off less of its echo, so the first line on arrival is easier to follow.
 - The rubber ball rings a little longer, because the new engine brought it close to the café. They are still the two arenas easiest to confuse by echo alone.
