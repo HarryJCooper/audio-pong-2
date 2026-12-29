@@ -157,5 +157,5 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - "Find your ears", in the menu and on the title page. Footsteps walk round you and over your head, heard through two of three measured pairs of ears at a time, and the pair you pick most is worn in every match. The engine's `ears.js` runs the test and the menu's voice explains it, so it needs no screen. It fetches two more heads, 1.4 MB, only when it is used. Nobody has tried it yet.
 - `tools/clips.py add` puts a new spoken line into a pack.
 - The shared engine is 2.26.1. The ball is as easy to place with it, and it costs less to run.
-- An independent check told the lanes apart 98 to 100% of the time in all 15 places. It recognised places 92% of the time in rallies and 67% over a match, down from 77%, with Slater's arcade the weakest, mostly taken for Colin's. 9 of 191 stretches of speech were hard to hear.
+- An independent check told the lanes apart 98 to 100% of the time in all 15 places. It recognised places 92% of the time in rallies and 67% over a match, down from 77%. Part of that drop came from how the check cut up its recording. 9 of 191 stretches of speech were hard to hear.
 - `tools/clips.py replace` lost the touch and pause lines, because it dropped everything written after its own part of `data.js`. It keeps them now.
