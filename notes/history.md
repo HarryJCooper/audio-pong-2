@@ -114,3 +114,4 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Walls throw back slightly different echoes along their length, as real ones do, and big arenas keep the treble of a real room their size. The ball still leans at least as far to each side as in 2.9.0 in every arena.
 - Voices in the cathedral set off less of its echo, so the first line on arrival is easier to follow.
 - The rubber ball rings a little longer, because the new engine brought it close to the café. They are still the two arenas easiest to confuse by echo alone.
+- The sound check found the last step out to the far left and right narrower than in 2.9.0 in some arenas. Now the lean is saved mostly for that step, and the ball has less echo the further it is to one side. On test rallies every step between five lanes is wider than in 2.9.0, in all eleven arenas, the squash court and the underpass.

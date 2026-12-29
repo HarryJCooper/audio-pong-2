@@ -7,7 +7,9 @@
 
    A ball that is only true to life is hard to follow, so four things are pushed, all of them inside the engine:
      LOUD   how strongly a sound grows as it comes, on top of the engine's own fall with distance
-     LEAN   how much quieter a sound to one side gets in the other ear, in dB, on top of what the head itself does
+     LEAN   how much quieter a sound to one side gets in the other ear, in dB, on top of what the head itself does. That
+            hardly changes past 60 degrees, so CURVE saves most of the lean for the last step out to the side
+     ASIDE  how much less of its echo the ball has when it is right out to one side, where the echo would fill the far ear
      PASS   how much a moving sound's pitch bends
      CLEAR  how much of its own echo the ball keeps. Echo comes from every side, so with all of it the ball is hard to place.
             Hits and bounces keep all of theirs, and those say where you are. A small bright place can ask for less
@@ -20,7 +22,7 @@
 'use strict';
 {
 const PB = globalThis.PB || (globalThis.PB = {});
-const LOUD = .62, LEAN = 20, PASS = 2, CLEAR = .36, EAR = 1.6, APART = 400, BED = .75, CROWD = 1.2;
+const LOUD = .62, LEAN = 31, CURVE = 1.64, ASIDE = .75, PASS = 2, CLEAR = .36, EAR = 1.6, APART = 400, BED = .75, CROWD = 1.2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* What the engine calls the surfaces in spaces.js. The numbers are the share soaked up at 250 Hz, 1 kHz and 4 kHz. */
 const MADE = {
@@ -80,6 +82,8 @@ class Arena extends PBWorld.World {
       const v = c.createGain(), late = i ? c.createDelay(4) : null; v.gain.value = 0;
       if (late) { late.delayTime.value = 3.1; sound.connect(late); late.connect(v); } else sound.connect(v);
       one.parts.push({ v, late, at: this.add(v, 'fitting', { x: i ? 1 : -1, y: 0, z: 0, ref: 1, wet: 0, echo: 0, width: crowd ? .9 : .35 }) });
+      // With a lot going on the engine leaves out the quietest sounds. The place itself is not one to leave out.
+      Object.defineProperty(one.parts[i].at, 'cull', { get: () => false, set() {} });
     }
     one.move = (snap) => { if (!one.on) return; one.parts.forEach((p, i) => {
       const all = PB.spaces.all[this.spot] || {}, set = all.engine || {}, [w, , d] = all.size || [6, 3, 8], back = all.you || 3;
@@ -132,6 +136,7 @@ class Arena extends PBWorld.World {
     const lim = Math.min(o.x ? ((o.x > 0 ? r.x[1] - e.x : e.x - r.x[0]) - .15) * d / Math.abs(o.x) : 99, o.z ? ((o.z > 0 ? r.z[1] - e.z : e.z - r.z[0]) - .15) * d / Math.abs(o.z) : 99);
     const k = Math.min(1, Math.max(.3, lim) / d);
     s.x = e.x + o.x * k; s.z = e.z + (o.z || -.001) * k; s.y = EAR + (o.y || 0); s.lean = o.bal;
+    if (s.travel && o.bal !== undefined) { s.full ??= [s.wet, s.echo]; const k = 1 - ASIDE * Math.min(1, Math.abs(o.bal) / .65); s.wet = s.full[0] * k; s.echo = s.full[1] * k; }
     const len = d * k, near = Math.max(.45, .35 * s.ref, len), want = o.speech
       // Words fall away more gently than the ball does, or nobody would hear the announcer.
       ? s.ref / (s.ref + Math.max(0, d - 1))
@@ -169,7 +174,7 @@ class Arena extends PBWorld.World {
   drop(v, wait = 0) { super.drop(v, wait); if (v.lean) setTimeout(() => { for (const n of v.lean.all) n.disconnect(); }, wait + 260); }
   aim(v, at, g, loss, echo, first, y) { super.aim(v, at, g, loss, echo, first, y);
     if (!v.lean) return;
-    const q = this.leaning || 0; this.set(v.lean.l.gain, PBSpace.db(LEAN * Math.max(0, q)), first); this.set(v.lean.r.gain, PBSpace.db(LEAN * Math.max(0, -q)), first);
+    const q = this.leaning || 0, off = LEAN * Math.abs(q) ** CURVE; this.set(v.lean.l.gain, PBSpace.db(q > 0 ? off : 0), first); this.set(v.lean.r.gain, PBSpace.db(q < 0 ? off : 0), first);
   }
   /* the late sound's share for each kind of sound */
   level(kind, v, secs) { this.levels[kind] = v; for (const g of this.gates.values()) if (g[kind]) g[kind].gain.setTargetAtTime(v, this.ctx.currentTime, secs / 3); }
