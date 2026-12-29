@@ -71,7 +71,7 @@ function speechSpace(){
 const worldShare=id=>(mix[id]??mix.effects)*(id==='speech'?placed.talk*(1-.5*rallyPriority):id==='environment'?(1-.5*rallyPriority)*(speaking.size&&mix.speech>0?.4:1):1);
 function applyMix(snap=false,prior=0) {
   if(!ctx)return;
-  const target={speech:mix.speech*(1-.82*rallyPriority),music:mix.music*(1-.88*rallyPriority),environment:mix.environment*(1-.78*rallyPriority),effects:mix.effects*(1-.38*rallyPriority),cue:mix.effects};
+  const target={speech:mix.speech*(1-.82*rallyPriority),music:mix.music*(1-.88*rallyPriority),environment:mix.environment*(1-(world&&PB.spaces.all[placed.id]?.engine?.dip||.78)*rallyPriority),effects:mix.effects*(1-.38*rallyPriority),cue:mix.effects};
   const set=(p,v)=>{if(snap){p.value=v;mixTargets.set(p,v);}else smoothed(p,v,rallyPriority>=prior?.075:.18);};
   for(const id of busNames)set(routes[id].gain,target[id]);
   set(out.gain,.85*mix.master);

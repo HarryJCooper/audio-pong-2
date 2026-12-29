@@ -109,9 +109,10 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Every echo has 3 dB less at the top, and the café's less still, because Harry found the echoes too bright.
 - Played by bots against all eleven, twice online with voices, a pause and a dropped line: no errors, and 8 of 128 stretches of speech hard to hear. On test rallies the ball leans at least as far to each side as in 2.9.0 in every arena. Nobody has listened to it yet, and it has not been tried on an iPhone.
 
-**Next version, not released yet.** Engine 2.10.
+**Next version, not released yet.** Engine 2.11, and lanes that are easier to tell apart.
 
 - Walls throw back slightly different echoes along their length, as real ones do, and big arenas keep the treble of a real room their size. The ball still leans at least as far to each side as in 2.9.0 in every arena.
 - Voices in the cathedral set off less of its echo, so the first line on arrival is easier to follow.
 - The rubber ball rings a little longer, because the new engine brought it close to the café. They are still the two arenas easiest to confuse by echo alone.
 - The sound check found the last step out to the far left and right narrower than in 2.9.0 in some arenas. Now the lean is saved mostly for that step, and the ball has less echo the further it is to one side. On test rallies every step between five lanes is wider than in 2.9.0, in all eleven arenas, the squash court and the underpass.
+- During a rally the background falls by 6 dB rather than 13 in Slater's, the squash court, the Lantern House, Lambton Energy and the throne room, which had become hard to recognise in the middle of a match (`dip` in `spaces.js`).
