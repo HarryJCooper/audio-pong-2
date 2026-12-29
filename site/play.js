@@ -1410,10 +1410,10 @@ async function match(i, o = {}) {
   PB.musVol(.2,.22);
   const crowd=fx(win?'c_cheer':'c_boo',{mode:'bed',g:.34});
   await wait(.8);
-  crowd.fade(.02,.4);
+  crowd.fade(.008,.5);
   await wait(.7);
   await say(win?'a_win':'a_lose');
-  if(!o.quick)await say(id+(win?'_lose':'_win'));
+  if(!o.quick)await say(id+(win?'_lose':'_win'),{gap:.35});
   PB.places?.leave(id);
   hud();
   return win;

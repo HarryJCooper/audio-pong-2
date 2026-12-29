@@ -43,8 +43,25 @@ function rooms() {
   return all;
 }
 
-/* Things that are always there, made here rather than recorded: wind in the gaps between boards. */
+/* Things that are always there, made here rather than recorded, so that a place can be told by them alone. Each is a loop
+   with no seam: a filter goes round twice, and a note fits the loop a whole number of times. */
+const loop = (ctx, secs, fill) => { const sr = ctx.sampleRate, n = Math.round(secs * sr), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0); let q = 7; fill(d, n, sr, () => { q = (Math.imul(1664525, q) + 1013904223) >>> 0; return q / 2147483648 - 1; });
+  let e = 0; for (const v of d) e += v * v; e = .1 / Math.sqrt(e / n); for (let i = 0; i < n; i++) d[i] *= e; return b; };
+const hush = (d, n, sr, rnd, lo, hi) => { const w = Float32Array.from({ length: n }, rnd), a = 1 - Math.exp(-2 * Math.PI * hi / sr), c = 1 - Math.exp(-2 * Math.PI * lo / sr); let y = 0, z = 0, l = 0; for (let k = 0; k < 2 * n; k++) { const i = k % n; y += a * (w[i] - y); z += a * (y - z); l += c * (z - l); d[i] = z - l; } };
 const make = {
+  // an electric fan on a shelf, turning its head from side to side
+  fan(ctx) { return loop(ctx, 7.2, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 250, 1500); let top = 0; for (const v of d) top += v * v; top = Math.sqrt(top / n);
+    for (let i = 0; i < n; i++) { const t = i / n, face = .5 + .5 * Math.cos(2 * Math.PI * t), blade = 2 * Math.PI * 209 * t * 4; d[i] = d[i] / top * (.45 + .55 * face) * (1 + .3 * Math.sin(blade)) + .5 * Math.sin(blade) + .2 * Math.sin(2 * blade); } }); },
+  // water running along the bottom of a pipe: hundreds of small bubbles, each a note that rises as it closes
+  stream(ctx) { return loop(ctx, 9.1, (d, n, sr, rnd) => { for (let k = 0; k < 560; k++) { const at = Math.floor((rnd() + 1) / 2 * n), hz = 330 * 5 ** ((rnd() + 1) / 2), secs = 9 / hz + .012, g = (.3 + .7 * Math.abs(rnd())) * (500 / hz) ** .5, len = Math.min(n, Math.round(secs * 5 * sr)); let ph = 0;
+    for (let i = 0; i < len; i++) { const t = i / sr; ph += 2 * Math.PI * hz * (1 + .5 * t / secs / 5) / sr; d[(at + i) % n] += g * Math.sin(ph) * Math.exp(-t / secs) * Math.min(1, i / 40); } } }); },
+  // one pipe of an organ and the fifth above it, left sounding by a weight on the key
+  organ(ctx, hz) { return loop(ctx, 8, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 400, 1600); for (let i = 0; i < n; i++) d[i] *= .15;
+    for (const [m, g] of [[1, 1], [1.5, .55], [2, .45], [3, .22], [4, .1]]) for (const off of [0, 3]) { const turns = Math.round(hz * m * 8) + off; for (let i = 0; i < n; i++) d[i] += g * .5 * Math.sin(2 * Math.PI * turns * i / n + off); } }); },
+  // a pump keeping the rubber ball up: a slow breath in, a slower one out, and the skin creaking at the top
+  pump(ctx) { return loop(ctx, 4.6, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 120, 700); let top = 0; for (const v of d) top += v * v; top = Math.sqrt(top / n);
+    for (let i = 0; i < n; i++) { const t = i / n, a = t < .4 ? Math.sin(Math.PI * t / .4) ** 1.5 : .6 * Math.sin(Math.PI * (t - .4) / .6) ** 1.5; d[i] *= a / top; }
+    let ph = 0; for (let i = Math.round(.36 * n), z = Math.round(.47 * n), a = i; i < z; i++) { const u = (i - a) / (z - a); ph += 2 * Math.PI * (210 + 130 * u + 25 * Math.sin(u * 40)) / sr; d[i] += .8 * Math.sin(Math.PI * u) * (Math.sin(ph) + .5 * Math.sin(2 * ph) + .3 * Math.sin(3 * ph)); } }); },
   wind(ctx, hz) {
     const b = PBWorld.wire(ctx, hz, 8.3, 14), d = b.getChannelData(0), n = d.length;
     for (let i = 0; i < n; i++) { const t = 2 * Math.PI * i / n; d[i] *= .45 + .3 * Math.sin(t + hz) + .25 * Math.sin(3 * t); }
@@ -70,6 +87,7 @@ class Arena extends PBWorld.World {
       const key = what + hz; if (!this.made.has(key)) this.made.set(key, make[what](this.ctx, hz));
       const n = this.ctx.createBufferSource(), v = this.ctx.createGain(); n.buffer = this.made.get(key); n.loop = true;
       const at = this.add(v, 'fitting', { x, y, z, ref: 1, wet: 0, echo: 0 });
+      Object.defineProperty(at, 'cull', { get: () => false, set() {} });
       n.connect(v); v.gain.value = g * loud; n.start();
       return { stop: f => { const t = this.ctx.currentTime; v.gain.setTargetAtTime(0, t, f / 3); n.stop(t + f * 1.6); n.onended = () => at.end(); }, g: q => v.gain.setTargetAtTime(q * loud, this.ctx.currentTime, .1) };
     });

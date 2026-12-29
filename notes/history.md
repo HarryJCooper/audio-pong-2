@@ -118,3 +118,10 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - During a rally the background falls by 6 dB rather than 13 in Slater's, the squash court, the Lantern House, Lambton Energy and the throne room, which had become hard to recognise in the middle of a match (`dip` in `spaces.js`).
 - With the browser's processor held to about a sixth, the engine first gives up its second echoes and then hands over to the older sound, about eight seconds in, and the match goes on. With about a quarter it stays in the engine with fewer echoes (`tests/slow-phone.cjs`).
 - An independent check told the exact lane 98 to 100% of the time, but recognised places 70% of the time, against 75% for the sound of 2.9.0. Your mother's bedroom, the sewer and the cathedral are the hardest.
+
+**Next version, not released yet.** Places you can tell by ear alone.
+
+- Four places were hard to recognise with nobody speaking, so each has a steady sound of its own, worked out in `arena.js` and placed in the room: a turning fan in your mother's bedroom, running water in the sewer, an organ note held down in the Lantern House, and the pump that keeps the rubber ball up.
+- More of the Lantern House rings when the ball is hit, and the background stays louder during rallies in the bedroom, the sewer and the rubber ball.
+- The crowd falls further away, with a short gap, before the opponent's last line.
+- Engine 2.12.
