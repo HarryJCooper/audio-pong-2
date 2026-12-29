@@ -3,11 +3,11 @@
  "model_license": "Apache-2.0",
  "model_card": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
  "made": "29 December 2026",
- "voice": "the coach, as described in voices/cast.py",
+ "voice": "the coach, and the tournament announcer for cal_ears and cal_done, as described in voices/cast.py",
  "takes": 4,
  "chosen": "by a speech recogniser (every word right) and likeness to the coach lines already in the game",
  "replaces": "the 33 lines of phasecoach-manifest.json, and t_guide and t_quick of guideplus-manifest.json",
- "count": 41,
+ "count": 44,
  "lines": {
   "phase_far_0": {
    "speaker": "coa",
@@ -213,6 +213,21 @@
    "speaker": "men",
    "words": "The ears didn't arrive. You'll have to use the ones you came in with.",
    "sha256": "589ac93110e075891f62ba1ce29aff773f8c9eb40aa883825198726746429d5b"
+  },
+  "t_bank": {
+   "speaker": "coa",
+   "words": "This one's coming off the wall. Let it bounce, then chase the beeps.",
+   "sha256": "4453b0f8bd8601e8aaa10cd96d8831a15d59ebfdd399ea67d02ca716da1a116c"
+  },
+  "cal_ears": {
+   "speaker": "men",
+   "words": "Quick check, then. An ear each. Player one first. When you hear the sparkle, press left or right.",
+   "sha256": "9a88afd336cf16aa58fe4ccc14091cb5bff256e9259acf58e2da1ed80eb879c0"
+  },
+  "cal_done": {
+   "speaker": "men",
+   "words": "One ear each, and nobody's lost one. Ready to serve.",
+   "sha256": "7c8fd8853d4019a70bda0aa8889fbd619ff1be065e918b26ac7a10155494aaf6"
   }
  },
  "also": "The six ears lines are the menu voice, five takes each, for Find your ears."

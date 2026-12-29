@@ -411,70 +411,70 @@ door,audio/main.mp3,332535,7940,8c627136a3f06c7d5ecd36d923a7b2dd4fb5119f548a2802
 doorb,audio/main.mp3,340475,7104,0265938ea5e48f1a2849435b4f7052d93b7fedd636e70a898ba3e04f1bc8d435,RETAIN_CC0_RECIPE,original-sfx.py lines 91
 down,audio/main.mp3,347579,6477,7c3e45a789bade1392333e48f189947acc6ac638b86fe224bd9e2eee4c6f31a2,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 60–64
 drumroll,audio/main.mp3,354056,16717,b0e1a4b9e955ffd99563ea0357e019b4d6e672983bb384a31f0e2f8ab41a91e4,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-flap,audio/main.mp3,370773,11701,982e1b289f6d1f99df9cd49e820ebb9ba76d0726ff19bd28b884894c3943503c,RETAIN_CC0_RECIPE,original-sfx.py lines 79
-flush,audio/main.mp3,382474,31763,b9b1e8fc6bcb0c7696897aed52266d8fdc5d7cfd39949c69673af082a8e79c2f,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-fury,audio/main.mp3,414237,10865,2b63363994151285a57a9940ed2322e90c237bce8cf35adede626fe885f57a70,RETAIN_CC0_RECIPE,original-sfx.py lines 88
-gavel,audio/main.mp3,425102,18807,638bef1164ae093bef89dbe1ac22579ae7bc7ce0cac64d719599aa93d1488292,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-geardn,audio/main.mp3,443909,6895,072daeaa9858112c3e245c274358e1a12cc36c38244c9008b3b90eaae2688401,RETAIN_CC0_RECIPE,original-sfx.py lines 68
-gearup,audio/main.mp3,450804,6895,4b82a3a2ae060bfabf96162ef9e50118a1e7f9ce07238cf6deca39c3971e4629,RETAIN_CC0_RECIPE,original-sfx.py lines 68
-gulp,audio/main.mp3,457699,17971,4450c28418c88a81cbdf853bdb013632aa6b2e135adae0e84775b94d39aa8f15,RETAIN_CC0_RECIPE,original-sfx.py lines 86
-heart,audio/main.mp3,475670,8358,7667606edad4c4278b20412909aae781b4e20c7eabab64c7ac9fd69aa57a4cdf,RETAIN_CC0_RECIPE,original-sfx.py lines 89
-hit0,audio/main.mp3,484028,4387,ffc88c2f91c54793cf6affdadbe93bc72162764f38d15e8e6ae93cb4e16ae094,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-honk0,audio/main.mp3,488415,5040,c923065d4742eb1ec08d9fdfd1caa8a434c0e52471c0d2f28c30a4bda606a046,Original Sound foley and CC0 edits,rights/court-sources.json
-honk1,audio/main.mp3,493455,5040,32690d399c4bd821851d9b9a02e5363c81dc8da9d1df09fdf51da40fe38aeed1,Original Sound foley and CC0 edits,rights/court-sources.json
-honk2,audio/main.mp3,498495,5040,2000785b6f5ea9daddeaff14c1f800208e8d17061464edb04bd31ad0a5ffe7c7,Original Sound foley and CC0 edits,rights/court-sources.json
-hooves,audio/main.mp3,503535,37659,234d340de463f028a7a51f1b0fe1648829604ed6ea04da87a50a63a9f5534a40,CC0 exact-source ambience and original synthesis,clearance-environment-manifest.json
-hum,audio/main.mp3,541194,20479,0d56b8106d15477b400cbe81aa1ff24068bc9972543fc82267ef71dd95eec69d,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 95
-jin,audio/main.mp3,561673,8149,165bb3c1ee6ba8a34d195ea2aed1f65cb68ba036f8f21179d66eb07699c126fb,RETAIN_CC0_RECIPE,original-sfx.py lines 96
-jingle,audio/main.mp3,569822,14209,f308b8356d4b97f3cceab29252691f3915a985a45f468205a677bccd7036bd13,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 87
-jins,audio/main.mp3,584031,9612,f2ca8a929cefdb78bd3bc20a6b2dd25dcd151fdcc1364b799e32568b8ecd861c,RETAIN_CC0_RECIPE,original-sfx.py lines 96
-jlose,audio/main.mp3,593643,3969,fc0d5ba3f4776425c2cf7052ee1a7bd122a4a42ebeeb4218e04e2b2ba31f4a4d,RETAIN_CC0_RECIPE,original-sfx.py lines 96
-jshop,audio/main.mp3,597612,12955,db19bce06f7bb0ee6ebc3edef5e2895682c207798bcb1e5c44ce39c268e81adb,RETAIN_CC0_RECIPE,original-sfx.py lines 96
-jtro,audio/main.mp3,610567,6686,50e0ce3619aa3e8fe7b00b032b5b599272ed981be39b8d256812836b9cb52534,RETAIN_CC0_RECIPE,original-sfx.py lines 96
-jwin,audio/main.mp3,617253,14418,466951c65e097fc68035f0a043e57924d6501a193d616c299e0f07f0e0a1db47,RETAIN_CC0_RECIPE,original-sfx.py lines 96
-legs,audio/main.mp3,631671,20479,b21d206c6542454e423c34bb82b773e8212b7a6839af99b0d75a35fb58279d4e,RETAIN_CC0_RECIPE,original-sfx.py lines 69–71
-move,audio/main.mp3,652150,834,bf3f92fe570bad77141f0c2f4332c5568ab976e88d93ab080d3aefff0d6dc715,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-neigh,audio/main.mp3,652984,12328,1ca111e639f6b93331c42c0c5bfb0c83646635c599b8ea218a932d973314c9ee,RETAIN_CC0_RECIPE,original-sfx.py lines 75
-no,audio/main.mp3,665312,1252,4b6962cbd9bcae784f9b4c746b5b16ee0986e8e6a63c7f6cb34705cdadc1942b,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-note0,audio/main.mp3,666564,9403,bd16d563b36469ba140bc11b8accc3ac52009dc1c3a8db58ff9be42473bcb943,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
-note1,audio/main.mp3,675967,9403,90eccbd697276668c1e748667c62ae20f608b14d3a443c8fe8b96a4367b27a9d,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
-note2,audio/main.mp3,685370,9403,1ee112d4e93a45b551fdf5adb42984bdb3cd8ccd16e4c9d042cafa53c2334dc3,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
-note3,audio/main.mp3,694773,9403,ab53c197648e1a8b27efdc24619a46868042a551e25127ad67e6b4b3778b11ae,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
-note4,audio/main.mp3,704176,9403,1072e71dface4e7bb42e5f8aa752976cfb5fad95b316060568ffb70741747e7c,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
-ok,audio/main.mp3,713579,4805,3ab990714de4da116b5964bc4c4e9782b6b732490d040dff12c0c9d341256e41,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-poof,audio/main.mp3,718384,2715,bd93219f0c8ca7df58c3ddc611189ab8fbdd3569c3df4518f6e8dece3ea440b0,RETAIN_CC0_RECIPE,original-sfx.py lines 74
-rattle,audio/main.mp3,721099,20479,470cc99ef8a42b3b17e28e81ed0376fee435ac89cf47cd9446cd862016947eca,RETAIN_CC0_RECIPE,original-sfx.py lines 69–71
-roll,audio/main.mp3,741578,22176,c447daf6c257008231b2d02a18daab4311194bd216ac8352a6ea06effe79a983,Edited CC0 court effects,rights/court-sources.json
-rustle,audio/main.mp3,763754,13373,37444c4e7f4ae7347dbd5c647f73d3bbaf1ea202b221792c2c77d653eee70425,RETAIN_CC0_RECIPE,original-sfx.py lines 73
-scream,audio/main.mp3,777127,14209,13737f113a8a9ce1b9cdf7b135503deb045b2af9201ea977d653699c211085ce,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-scream2,audio/main.mp3,791336,14209,cad7f43e51e9dd5b276606deaaee1762776e29546fa5066ab468eac7e95252c7,original bespoke Qwen/verified CC0 or authenticated Qwen derived effect,clearance-crowd-manifest.json
-slowdn,audio/main.mp3,805545,13373,e07543b51d3411c169b72af7360b36dd0688a91bc194c84f82fbcdf1581e722e,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 85
-slowup,audio/main.mp3,818918,13373,ebacf479659331a9942f74020e01dc01acc3570bfdd46a5502e40c915b33a0e4,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 85
-smash,audio/main.mp3,832291,3696,ee3f2de5736379c3e0e9938dcc57bbfca2a558884442628b466aa906090b4976,Original Sound foley and CC0 edits,rights/court-sources.json
-sock,audio/main.mp3,835987,3696,084e4a08ad4984f1af16602e001174adbed23bcc11f8b4c1d68a342244d34094,Original Sound foley and CC0 edits,rights/court-sources.json
-spark,audio/main.mp3,839683,2924,49bce708e9b41f502c7fd07e7947bc91836cd43704a3eba03c9302c0dce6bc4d,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 46–50
-squeak,audio/main.mp3,842607,3360,db46480a98c14a278e021d92d1efadb96757e5ed91d44e0e4940d302507dba40,Original Sound foley and CC0 edits,rights/court-sources.json
-stamp,audio/main.mp3,845967,1879,960db7ba78329a344b6a0aed9f88340a403b65cbb17aea420088394570ae0c50,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-step,audio/main.mp3,847846,4368,3e337c7564808631def51788363c05f43e4176e26288e279202a61873ff1813d,Edited CC0 court effects,rights/court-sources.json
-stepm,audio/main.mp3,852214,4368,7c9ca75b508ae765cb96100ae0e9961d5171c90e82a2badfa88daf2579c4c34f,Edited CC0 court effects,rights/court-sources.json
-suits,audio/main.mp3,856582,8567,32d2d869ae011c4acd2245dd1ff53222f14df5371fc01667fcebf7522573310a,RETAIN_CC0_RECIPE,original-sfx.py lines 74
-swoosh,audio/main.mp3,865149,2688,4524523b87cfa96966b0ca3cfdd5da36030be33e5ed6ab61a2c9868930503c79,Original Sound foley and CC0 edits,rights/court-sources.json
-swoosh2,audio/main.mp3,867837,2688,f27dd6f594fd4e24dbd42d95bda6a1a444f0182cf9f9feceaa7b680de09cba16,Original Sound foley and CC0 edits,rights/court-sources.json
-thud0,audio/main.mp3,870525,3696,4ec18bfc296ed5e2667e0c657696566fab59f9a6437da71e4ef729040e53a363,Original Sound foley and CC0 edits,rights/court-sources.json
-thud1,audio/main.mp3,874221,3696,4b092a43aa0c972f2dd94c6c3b268c1dafd21508a726e306420c5f93ce4dd243,Original Sound foley and CC0 edits,rights/court-sources.json
-thud2,audio/main.mp3,877917,3696,a74edc360858ed9334637bcd119db8610eb926e7ff787d79e83a41f98d29b753,Original Sound foley and CC0 edits,rights/court-sources.json
-till,audio/main.mp3,881613,11283,a7095e8f60a82755671274643afcd1ea431a2afb7507d5dd9c7e2c2b7680c0dc,RETAIN_CC0_RECIPE,original-sfx.py lines 91
-trumpet,audio/main.mp3,892896,21314,a71c45032b9a2c229215fa28d48f81d5ab74be52a24d3e5ff797d1e857afd699,RETAIN_CC0_RECIPE,original-sfx.py lines 75
-twack,audio/main.mp3,914210,3696,c9ca3dff2e30966aea369dd5428714afe392a24e386cf0ee6ce7347f2c0d554d,Original Sound foley and CC0 edits,rights/court-sources.json
-twacks,audio/main.mp3,917906,3696,c153d528fac602e735297ccb37a5accf9a9ebaf25c9eeb52ef57f170b4f288ac,Original Sound foley and CC0 edits,rights/court-sources.json
+flap,audio/main.mp3,370773,12672,119edadc8371e2654082431956f306eb8479db79be88bb2f8484e92ec6b9a6d6,CC0 field recording,
+flush,audio/main.mp3,383445,31763,b9b1e8fc6bcb0c7696897aed52266d8fdc5d7cfd39949c69673af082a8e79c2f,RETAIN_CC0_RECIPE,original-sfx.py lines 91
+fury,audio/main.mp3,415208,10865,2b63363994151285a57a9940ed2322e90c237bce8cf35adede626fe885f57a70,RETAIN_CC0_RECIPE,original-sfx.py lines 88
+gavel,audio/main.mp3,426073,18807,638bef1164ae093bef89dbe1ac22579ae7bc7ce0cac64d719599aa93d1488292,RETAIN_CC0_RECIPE,original-sfx.py lines 91
+geardn,audio/main.mp3,444880,6895,072daeaa9858112c3e245c274358e1a12cc36c38244c9008b3b90eaae2688401,RETAIN_CC0_RECIPE,original-sfx.py lines 68
+gearup,audio/main.mp3,451775,6895,4b82a3a2ae060bfabf96162ef9e50118a1e7f9ce07238cf6deca39c3971e4629,RETAIN_CC0_RECIPE,original-sfx.py lines 68
+gulp,audio/main.mp3,458670,17971,4450c28418c88a81cbdf853bdb013632aa6b2e135adae0e84775b94d39aa8f15,RETAIN_CC0_RECIPE,original-sfx.py lines 86
+heart,audio/main.mp3,476641,8358,7667606edad4c4278b20412909aae781b4e20c7eabab64c7ac9fd69aa57a4cdf,RETAIN_CC0_RECIPE,original-sfx.py lines 89
+hit0,audio/main.mp3,484999,4387,ffc88c2f91c54793cf6affdadbe93bc72162764f38d15e8e6ae93cb4e16ae094,RETAIN_CC0_RECIPE,original-sfx.py lines 91
+honk0,audio/main.mp3,489386,5040,c923065d4742eb1ec08d9fdfd1caa8a434c0e52471c0d2f28c30a4bda606a046,Original Sound foley and CC0 edits,rights/court-sources.json
+honk1,audio/main.mp3,494426,5040,32690d399c4bd821851d9b9a02e5363c81dc8da9d1df09fdf51da40fe38aeed1,Original Sound foley and CC0 edits,rights/court-sources.json
+honk2,audio/main.mp3,499466,5040,2000785b6f5ea9daddeaff14c1f800208e8d17061464edb04bd31ad0a5ffe7c7,Original Sound foley and CC0 edits,rights/court-sources.json
+hooves,audio/main.mp3,504506,37659,234d340de463f028a7a51f1b0fe1648829604ed6ea04da87a50a63a9f5534a40,CC0 exact-source ambience and original synthesis,clearance-environment-manifest.json
+hum,audio/main.mp3,542165,20479,0d56b8106d15477b400cbe81aa1ff24068bc9972543fc82267ef71dd95eec69d,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 95
+jin,audio/main.mp3,562644,8149,165bb3c1ee6ba8a34d195ea2aed1f65cb68ba036f8f21179d66eb07699c126fb,RETAIN_CC0_RECIPE,original-sfx.py lines 96
+jingle,audio/main.mp3,570793,14209,f308b8356d4b97f3cceab29252691f3915a985a45f468205a677bccd7036bd13,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 87
+jins,audio/main.mp3,585002,9612,f2ca8a929cefdb78bd3bc20a6b2dd25dcd151fdcc1364b799e32568b8ecd861c,RETAIN_CC0_RECIPE,original-sfx.py lines 96
+jlose,audio/main.mp3,594614,3969,fc0d5ba3f4776425c2cf7052ee1a7bd122a4a42ebeeb4218e04e2b2ba31f4a4d,RETAIN_CC0_RECIPE,original-sfx.py lines 96
+jshop,audio/main.mp3,598583,12955,db19bce06f7bb0ee6ebc3edef5e2895682c207798bcb1e5c44ce39c268e81adb,RETAIN_CC0_RECIPE,original-sfx.py lines 96
+jtro,audio/main.mp3,611538,6686,50e0ce3619aa3e8fe7b00b032b5b599272ed981be39b8d256812836b9cb52534,RETAIN_CC0_RECIPE,original-sfx.py lines 96
+jwin,audio/main.mp3,618224,14418,466951c65e097fc68035f0a043e57924d6501a193d616c299e0f07f0e0a1db47,RETAIN_CC0_RECIPE,original-sfx.py lines 96
+legs,audio/main.mp3,632642,20479,b21d206c6542454e423c34bb82b773e8212b7a6839af99b0d75a35fb58279d4e,RETAIN_CC0_RECIPE,original-sfx.py lines 69–71
+move,audio/main.mp3,653121,834,bf3f92fe570bad77141f0c2f4332c5568ab976e88d93ab080d3aefff0d6dc715,RETAIN_CC0_RECIPE,original-sfx.py lines 91
+neigh,audio/main.mp3,653955,12328,1ca111e639f6b93331c42c0c5bfb0c83646635c599b8ea218a932d973314c9ee,RETAIN_CC0_RECIPE,original-sfx.py lines 75
+no,audio/main.mp3,666283,1252,4b6962cbd9bcae784f9b4c746b5b16ee0986e8e6a63c7f6cb34705cdadc1942b,RETAIN_CC0_RECIPE,original-sfx.py lines 91
+note0,audio/main.mp3,667535,9403,bd16d563b36469ba140bc11b8accc3ac52009dc1c3a8db58ff9be42473bcb943,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
+note1,audio/main.mp3,676938,9403,90eccbd697276668c1e748667c62ae20f608b14d3a443c8fe8b96a4367b27a9d,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
+note2,audio/main.mp3,686341,9403,1ee112d4e93a45b551fdf5adb42984bdb3cd8ccd16e4c9d042cafa53c2334dc3,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
+note3,audio/main.mp3,695744,9403,ab53c197648e1a8b27efdc24619a46868042a551e25127ad67e6b4b3778b11ae,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
+note4,audio/main.mp3,705147,9403,1072e71dface4e7bb42e5f8aa752976cfb5fad95b316060568ffb70741747e7c,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 94
+ok,audio/main.mp3,714550,4805,3ab990714de4da116b5964bc4c4e9782b6b732490d040dff12c0c9d341256e41,RETAIN_CC0_RECIPE,original-sfx.py lines 91
+poof,audio/main.mp3,719355,2715,bd93219f0c8ca7df58c3ddc611189ab8fbdd3569c3df4518f6e8dece3ea440b0,RETAIN_CC0_RECIPE,original-sfx.py lines 74
+rattle,audio/main.mp3,722070,20479,470cc99ef8a42b3b17e28e81ed0376fee435ac89cf47cd9446cd862016947eca,RETAIN_CC0_RECIPE,original-sfx.py lines 69–71
+roll,audio/main.mp3,742549,22176,c447daf6c257008231b2d02a18daab4311194bd216ac8352a6ea06effe79a983,Edited CC0 court effects,rights/court-sources.json
+rustle,audio/main.mp3,764725,11520,a8c2d807329622f43d736755075f5b514175432914c222c739351708e0aa2db9,CC0 field recording,
+scream,audio/main.mp3,776245,14209,13737f113a8a9ce1b9cdf7b135503deb045b2af9201ea977d653699c211085ce,RETAIN_CC0_RECIPE,original-sfx.py lines 91
+scream2,audio/main.mp3,790454,14209,cad7f43e51e9dd5b276606deaaee1762776e29546fa5066ab468eac7e95252c7,original bespoke Qwen/verified CC0 or authenticated Qwen derived effect,clearance-crowd-manifest.json
+slowdn,audio/main.mp3,804663,13373,e07543b51d3411c169b72af7360b36dd0688a91bc194c84f82fbcdf1581e722e,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 85
+slowup,audio/main.mp3,818036,13373,ebacf479659331a9942f74020e01dc01acc3570bfdd46a5502e40c915b33a0e4,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 85
+smash,audio/main.mp3,831409,3696,ee3f2de5736379c3e0e9938dcc57bbfca2a558884442628b466aa906090b4976,Original Sound foley and CC0 edits,rights/court-sources.json
+sock,audio/main.mp3,835105,3696,084e4a08ad4984f1af16602e001174adbed23bcc11f8b4c1d68a342244d34094,Original Sound foley and CC0 edits,rights/court-sources.json
+spark,audio/main.mp3,838801,2924,49bce708e9b41f502c7fd07e7947bc91836cd43704a3eba03c9302c0dce6bc4d,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 46–50
+squeak,audio/main.mp3,841725,3360,db46480a98c14a278e021d92d1efadb96757e5ed91d44e0e4940d302507dba40,Original Sound foley and CC0 edits,rights/court-sources.json
+stamp,audio/main.mp3,845085,1879,960db7ba78329a344b6a0aed9f88340a403b65cbb17aea420088394570ae0c50,RETAIN_CC0_RECIPE,original-sfx.py lines 91
+step,audio/main.mp3,846964,4368,3e337c7564808631def51788363c05f43e4176e26288e279202a61873ff1813d,Edited CC0 court effects,rights/court-sources.json
+stepm,audio/main.mp3,851332,4368,7c9ca75b508ae765cb96100ae0e9961d5171c90e82a2badfa88daf2579c4c34f,Edited CC0 court effects,rights/court-sources.json
+suits,audio/main.mp3,855700,9600,f28ca6611ed106946c3f1382747325fc4e9a12ea19fbcc9596d772995d9a5bf8,CC0 field recording,
+swoosh,audio/main.mp3,865300,2688,4524523b87cfa96966b0ca3cfdd5da36030be33e5ed6ab61a2c9868930503c79,Original Sound foley and CC0 edits,rights/court-sources.json
+swoosh2,audio/main.mp3,867988,2688,f27dd6f594fd4e24dbd42d95bda6a1a444f0182cf9f9feceaa7b680de09cba16,Original Sound foley and CC0 edits,rights/court-sources.json
+thud0,audio/main.mp3,870676,3696,4ec18bfc296ed5e2667e0c657696566fab59f9a6437da71e4ef729040e53a363,Original Sound foley and CC0 edits,rights/court-sources.json
+thud1,audio/main.mp3,874372,3696,4b092a43aa0c972f2dd94c6c3b268c1dafd21508a726e306420c5f93ce4dd243,Original Sound foley and CC0 edits,rights/court-sources.json
+thud2,audio/main.mp3,878068,3696,a74edc360858ed9334637bcd119db8610eb926e7ff787d79e83a41f98d29b753,Original Sound foley and CC0 edits,rights/court-sources.json
+till,audio/main.mp3,881764,12672,d57a771f3f21434d9c35f9d4f70d81a1d104299734b946354977801bc0f94fd6,CC0 field recording,
+trumpet,audio/main.mp3,894436,21314,a71c45032b9a2c229215fa28d48f81d5ab74be52a24d3e5ff797d1e857afd699,RETAIN_CC0_RECIPE,original-sfx.py lines 75
+twack,audio/main.mp3,915750,3696,c9ca3dff2e30966aea369dd5428714afe392a24e386cf0ee6ce7347f2c0d554d,Original Sound foley and CC0 edits,rights/court-sources.json
+twacks,audio/main.mp3,919446,3696,c153d528fac602e735297ccb37a5accf9a9ebaf25c9eeb52ef57f170b4f288ac,Original Sound foley and CC0 edits,rights/court-sources.json
 u_menu,audio/club.mp3,494880,144718,35b40f513f465f8221f3e9fa5a7736a67913f971fe099ee243a2e0e4ee299e09,RETAIN_CC0_RECIPE,original-sfx.py lines 114–165
 u_shop,audio/shop.mp3,577746,197747,605fddcc0b6cc8dad9ba288055b6bc54d2a2eefb07c83cf59a5afc6803593276,RETAIN_CC0_RECIPE,original-sfx.py lines 114–165
-up,audio/main.mp3,921602,6477,d96af5626ffc4c11f09425497859b08582a402eee81db42e1c1c223a3cd09dbd,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 60–64
-wah,audio/main.mp3,928079,18180,610d4d7251e3879113b0f1cd79287cfc99470b53e8fffa1c9d2dba4bd2ed17fb,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 81–84
-wallk,audio/main.mp3,946259,4368,39e98a6c631f7aa06a8e5d9843967fd92349b0fc90433bd6b73991d1ab474898,Original Sound foley and CC0 edits,rights/court-sources.json
-whistle,audio/main.mp3,950627,8567,c8a40fb0fa71160562aa8c04d7d1796e0a965e8cc19f11f8f0053799eb8beea3,RETAIN_CC0_RECIPE,original-sfx.py lines 73
-whoosh1,audio/main.mp3,959194,21105,a18051d6edca08e5ecdd56fc4cdd366ce385c647f41985d11025586d3ee0f2b0,RETAIN_CC0_RECIPE,original-sfx.py lines 92
-whoosh5,audio/main.mp3,980299,1461,7babc826edc1342b1f7464a4ada0f819d1fdec9c30b3d9f7879ccafd7629a08a,RETAIN_CC0_RECIPE,original-sfx.py lines 92
+up,audio/main.mp3,923142,6477,d96af5626ffc4c11f09425497859b08582a402eee81db42e1c1c223a3cd09dbd,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 60–64
+wah,audio/main.mp3,929619,18180,610d4d7251e3879113b0f1cd79287cfc99470b53e8fffa1c9d2dba4bd2ed17fb,RETAIN_ORIGINAL_SYNTHESIS,original-sfx.py lines 81–84
+wallk,audio/main.mp3,947799,4368,39e98a6c631f7aa06a8e5d9843967fd92349b0fc90433bd6b73991d1ab474898,Original Sound foley and CC0 edits,rights/court-sources.json
+whistle,audio/main.mp3,952167,8567,c8a40fb0fa71160562aa8c04d7d1796e0a965e8cc19f11f8f0053799eb8beea3,RETAIN_CC0_RECIPE,original-sfx.py lines 73
+whoosh1,audio/main.mp3,960734,21105,a18051d6edca08e5ecdd56fc4cdd366ce385c647f41985d11025586d3ee0f2b0,RETAIN_CC0_RECIPE,original-sfx.py lines 92
+whoosh5,audio/main.mp3,981839,1461,7babc826edc1342b1f7464a4ada0f819d1fdec9c30b3d9f7879ccafd7629a08a,RETAIN_CC0_RECIPE,original-sfx.py lines 92
 far_in,audio/far.mp3,0,16872,b71d64818e2c10bcd68516a9e94783db830a69098502ee83e8f5b38281f7aa21,RETAIN_BESPOKE_QWEN,
 far_hi,audio/far.mp3,16872,33312,0bab08391129e16184597c0072b3f018555159d68ae4d4910c3d1f1a9afee5ac,RETAIN_BESPOKE_QWEN,
 far_ins,audio/far.mp3,50184,15672,c2241134658ae0a36f8220f49b600e53e19156ea70244a5f3f4e88651a8e8874,RETAIN_BESPOKE_QWEN,
@@ -728,20 +728,20 @@ a_vent,audio/vent.mp3,0,91734,e73fd28b4a6100de6ae90efc4bc900a420354f69a5fd0f9887
 a_end,audio/end.mp3,0,125693,4e8f2791ecf3cd3000e10cb80687d3781df164bbe79fbf1892d20c01eaad4c27,CC0 exact-source ambience and original synthesis,clearance-environment-manifest.json
 t_guide,audio/guideplus.mp3,0,28152,86d85609ea6e8da2717ce5e4b78b30eae1ad2e74d61b970eeb0eee0085204f23,original Qwen VoiceDesign dialogue,
 t_urgent,audio/guideplus.mp3,28152,32112,da7a1054c6f8d20122d9f04c793d9cafe907de8fe0fc80a5193672652f10f18c,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-t_bank,audio/guideplus.mp3,60264,34512,fab0e4d5a63545acb34cfff1f1ce8f4661e82be722a4f08ac480767d28bed787,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-t_spin,audio/guideplus.mp3,94776,38712,8572a71b4e824b38a21f02904d56dadf3bb47bb877dc95e41847f978c9edb7c4,original Qwen VoiceDesign dialogue,
-t_quick,audio/guideplus.mp3,133488,25032,471d35c007176a42df08d5fe8497d77dd27f7576b2340546c07a2e9112637199,original Qwen VoiceDesign dialogue,
-cal_pick,audio/guideplus.mp3,158520,21312,baae2a562c3d3167a93946be687072bace197ef998b0603faefd9f738915b817,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-cal_good,audio/guideplus.mp3,179832,14472,103f8efed6cf6cfaf86b211270e5bd70fba91292098d54ad0b0a34786a995b66,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-cal_bad,audio/guideplus.mp3,194304,20472,6cf78e152183c5994c9d2d7cedf30e4806d4147a0ef80b63d033f414fd6ffcd5,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-cal_two,audio/guideplus.mp3,214776,52032,4ab58532ad056b6320046a433c1adaf18aae2c97a33e1aba39d49b8b8107dece,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-cal_try,audio/guideplus.mp3,266808,6912,784351cd7d9158404b81d126267a5c5da747a6133b1d5bd5e8c27e82ff099edc,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-cal_done,audio/guideplus.mp3,273720,19632,0cb73c844d304ac93e026e027b7becfdd3d1a8046f6106dfb28f561b2d878083,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-m_quick,audio/guideplus.mp3,293352,11712,961edc8738769c7176d426416ce22fac0c65819694d3561e9e7f5416c0580fee,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-m_practice,audio/guideplus.mp3,305064,17232,28041b1fb49774c3cbe614af2a78f3d903814300821643738052c32935faff7c,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-m_advanced,audio/guideplus.mp3,322296,8472,ddbf03e0a52af4ca25af1344944d678372d5b74962bf05285b6cbc92da46a15a,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-m_cal,audio/guideplus.mp3,330768,13272,731eecef6d2ce5f9ee4b594712c33ae6bda6d26caf47cf4b92947a157f356fd7,original Qwen VoiceDesign dialogue,guideplus-manifest.json
-b_end_dialogue,audio/guideplus.mp3,344040,37272,55f590ff6c38613cfd9e23f63436be6a9857642466c2ed8e05ca794d8bcabc34,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+t_bank,audio/guideplus.mp3,60264,21912,4453b0f8bd8601e8aaa10cd96d8831a15d59ebfdd399ea67d02ca716da1a116c,original Qwen VoiceDesign dialogue,
+t_spin,audio/guideplus.mp3,82176,38712,8572a71b4e824b38a21f02904d56dadf3bb47bb877dc95e41847f978c9edb7c4,original Qwen VoiceDesign dialogue,
+t_quick,audio/guideplus.mp3,120888,25032,471d35c007176a42df08d5fe8497d77dd27f7576b2340546c07a2e9112637199,original Qwen VoiceDesign dialogue,
+cal_pick,audio/guideplus.mp3,145920,21312,baae2a562c3d3167a93946be687072bace197ef998b0603faefd9f738915b817,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+cal_good,audio/guideplus.mp3,167232,14472,103f8efed6cf6cfaf86b211270e5bd70fba91292098d54ad0b0a34786a995b66,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+cal_bad,audio/guideplus.mp3,181704,20472,6cf78e152183c5994c9d2d7cedf30e4806d4147a0ef80b63d033f414fd6ffcd5,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+cal_two,audio/guideplus.mp3,202176,52032,4ab58532ad056b6320046a433c1adaf18aae2c97a33e1aba39d49b8b8107dece,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+cal_try,audio/guideplus.mp3,254208,6912,784351cd7d9158404b81d126267a5c5da747a6133b1d5bd5e8c27e82ff099edc,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+cal_done,audio/guideplus.mp3,261120,20832,7c8fd8853d4019a70bda0aa8889fbd619ff1be065e918b26ac7a10155494aaf6,original Qwen VoiceDesign dialogue,
+m_quick,audio/guideplus.mp3,281952,11712,961edc8738769c7176d426416ce22fac0c65819694d3561e9e7f5416c0580fee,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+m_practice,audio/guideplus.mp3,293664,17232,28041b1fb49774c3cbe614af2a78f3d903814300821643738052c32935faff7c,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+m_advanced,audio/guideplus.mp3,310896,8472,ddbf03e0a52af4ca25af1344944d678372d5b74962bf05285b6cbc92da46a15a,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+m_cal,audio/guideplus.mp3,319368,13272,731eecef6d2ce5f9ee4b594712c33ae6bda6d26caf47cf4b92947a157f356fd7,original Qwen VoiceDesign dialogue,guideplus-manifest.json
+b_end_dialogue,audio/guideplus.mp3,332640,37272,55f590ff6c38613cfd9e23f63436be6a9857642466c2ed8e05ca794d8bcabc34,original Qwen VoiceDesign dialogue,guideplus-manifest.json
 phase_far_0,audio/phasecoach.mp3,0,14352,c5e4f27380265cf6b60352a9506b75a251a57357d1f08a4074c60e78578b71e1,original Qwen VoiceDesign dialogue,
 phase_far_1,audio/phasecoach.mp3,14352,15312,db7894ecb9e1934b2f88bffb5b894bd4c52b176316e805d7723e0675c7194f57,original Qwen VoiceDesign dialogue,
 phase_far_2,audio/phasecoach.mp3,29664,13632,7a7eafded900e32a576f6dc9b2ff57259d0890a1421ccdf29a8b63b7948b0d9c,original Qwen VoiceDesign dialogue,
@@ -808,59 +808,59 @@ on_you1,audio/online.mp3,452088,9912,25b887f8d6dec1d83df3dff41ed33c8def48769b9dd
 on_you2,audio/online.mp3,462000,11352,64450d0236abf21507034a62b10857aec3f03fe2b7f910bbc3cafcd39fbbd878,original Qwen VoiceDesign dialogue,
 on_them1,audio/online.mp3,473352,11232,b3e7104b99c68254b427a7f8671bc29877a218bc0394a75bd23e9ed64df9556c,original Qwen VoiceDesign dialogue,
 on_them2,audio/online.mp3,484584,16032,89e99c6b639cae245b2db6062171f6246264fa85587f4cb321d9bf85800b8c59,original Qwen VoiceDesign dialogue,
-thud0_v1,audio/main.mp3,981760,3696,ded152088168679f6538fb26a2bad4de2e9646d553487da2b1d7519a34eaaf72,Original Sound foley and CC0 edits,rights/court-sources.json
-thud1_v1,audio/main.mp3,985456,3696,a1b7a5fc0b4d8adb44abc8a652c6dba21146fe461f706b1f73d435504437364f,Original Sound foley and CC0 edits,rights/court-sources.json
-thud2_v1,audio/main.mp3,989152,3696,7b1b150823791f8f144e975d77b8bc1be071dc0dfac3f2c2eca096ddb3f7cbe2,Original Sound foley and CC0 edits,rights/court-sources.json
-sock_v1,audio/main.mp3,992848,3696,1ad3c20803ef9cc53c2c393da2055c0fdade6b47d95b64d37977a07b69939b74,Original Sound foley and CC0 edits,rights/court-sources.json
-sock_v2,audio/main.mp3,996544,3696,5a745eb32e4bb420b47b1567659979b961c904049739ea419511f0769e6d3611,Original Sound foley and CC0 edits,rights/court-sources.json
-twack_v1,audio/main.mp3,1000240,3696,1843f4048b8cfcb8c22c64d6fb7f0e1c067fea5c8bb6d65f49ca44ef3a103b8b,Original Sound foley and CC0 edits,rights/court-sources.json
-twack_v2,audio/main.mp3,1003936,3696,ae84e8bd81200f621268ad3b62112ae304f54b8469888be9f9cbe71f77058b4f,Original Sound foley and CC0 edits,rights/court-sources.json
-twack_v3,audio/main.mp3,1007632,3696,23b620dfd8f6d8c53754ba0e17fb6f7112852a72a297a1c1daa173ca39fc3031,Original Sound foley and CC0 edits,rights/court-sources.json
-twack_v4,audio/main.mp3,1011328,3696,aeb8373d6ecf7c38109c61178bdeee3ac026c2e847259e39502da7d2fdc5dfa4,Original Sound foley and CC0 edits,rights/court-sources.json
-twacks_v1,audio/main.mp3,1015024,3696,301b2463d27fb9fd6dc57db237538704d93ec9f8f9d3566bfa7b24386887ee04,Original Sound foley and CC0 edits,rights/court-sources.json
-twacks_v2,audio/main.mp3,1018720,3696,05f5e39ae5be9873e4002a48a38b8e9140b9433cec79bff540ad950ea53fbec5,Original Sound foley and CC0 edits,rights/court-sources.json
-smash_v1,audio/main.mp3,1022416,3696,3fd0e55bd41d7ca8b47d05dc71b209557312aa92d986b7145f034bac669fc08e,Original Sound foley and CC0 edits,rights/court-sources.json
-smash_v2,audio/main.mp3,1026112,3696,56f133c8b209f3c0dd8a98b008733238e2ef4272ebb35a7d99706f8b4060cbaa,Original Sound foley and CC0 edits,rights/court-sources.json
-wallk_v1,audio/main.mp3,1029808,4368,dc316cc769f761c69cffa7a61d84838a0bb972234e972c0db32c53d7be00ee6e,Original Sound foley and CC0 edits,rights/court-sources.json
-wallk_v2,audio/main.mp3,1034176,4368,7a5ec2b477450afb6d81c9e84036e4d23dd48821895030f76f407e171c51aec6,Original Sound foley and CC0 edits,rights/court-sources.json
-bump_v1,audio/main.mp3,1038544,4032,fef37c91a11e0adb612e66b467395505328b9b5d7aa57efaca765cd14014c2e8,Original Sound foley and CC0 edits,rights/court-sources.json
-bump_v2,audio/main.mp3,1042576,4032,fc7c09cf41a8ce0744428ead1b8c0cb12b5800e2112068e003a4f297f995234e,Original Sound foley and CC0 edits,rights/court-sources.json
-swoosh_v1,audio/main.mp3,1046608,2688,71e50f5c8508e56e1914202220df3df282a9ddde12afba1d8debe532fcb0e1b4,Original Sound foley and CC0 edits,rights/court-sources.json
-swoosh2_v1,audio/main.mp3,1049296,2688,9c64ee6726bafc31431a95b1bb5bda54e110f102574c724fe6a2d214393aefd0,Original Sound foley and CC0 edits,rights/court-sources.json
-shuffle,audio/main.mp3,1051984,4032,16f0195988c8ce347bbe3a9611baba83f2f14935c236556c30b5a9f92161c890,Original Sound foley and CC0 edits,rights/court-sources.json
-shuffle_v1,audio/main.mp3,1056016,4032,2cb2be8e0f443bd9dbc2a78f8d5b0a1548a3cc54ffc9eb25e14958af113893bb,Original Sound foley and CC0 edits,rights/court-sources.json
-shuffle_v2,audio/main.mp3,1060048,4032,a81ea2c535e58a6a60ac44f54a407ad8444d43afc53c7244399b3381f8a9efbd,Original Sound foley and CC0 edits,rights/court-sources.json
-shuffle_v3,audio/main.mp3,1064080,4032,f8b58fc3f5fec00d67af149d9332a6b9f5950d152ef4fa58fcfc17685b2518b2,Original Sound foley and CC0 edits,rights/court-sources.json
-shuffle_v4,audio/main.mp3,1068112,4032,5176370250e718160741e9de8639c022b06bcbcc122e86eae70d737a5e499a9c,Original Sound foley and CC0 edits,rights/court-sources.json
-shuffle_v5,audio/main.mp3,1072144,4032,b4b227636df91497ab5bf20978ca0cb4d61e0f25f3a6396cdafe99db72404975,Original Sound foley and CC0 edits,rights/court-sources.json
-squeak_v1,audio/main.mp3,1076176,3360,e3a204f0df3bc3fb5fbec3bf3e9282c015ce6fda1993992d74221c4e0c47602d,Original Sound foley and CC0 edits,rights/court-sources.json
-squeak_v2,audio/main.mp3,1079536,3360,1ee0a79899a767f2fe413dcc4371846476d374e52435b754138ac730aef3b8d9,Original Sound foley and CC0 edits,rights/court-sources.json
-squeak_v3,audio/main.mp3,1082896,3360,8912b1ba257aea961a90262cdadcdea24061e4dfa223f2b51ef0adcbc07547c9,Original Sound foley and CC0 edits,rights/court-sources.json
-step_v1,audio/main.mp3,1086256,4368,e64678d5ab844d05a300ce5c35c9b6ba34c40387665c9afa29090c4929fe0c30,Edited CC0 court effects,rights/court-sources.json
-step_v2,audio/main.mp3,1090624,4368,b544cc7c24c81bdcf84b02a860d4a504ade188101e4f14fbbf17a1a7cee2899a,Edited CC0 court effects,rights/court-sources.json
-step_v3,audio/main.mp3,1094992,4368,6f283f640ca1446eef1ea0a3fb1ea9b9d5571f2858f2ebb7f1f478732c37b5fc,Edited CC0 court effects,rights/court-sources.json
-step_v4,audio/main.mp3,1099360,4368,33ed8e1a59c3e88cd2e01040da4c0fac880561f436d53bdb49efea8277918923,Edited CC0 court effects,rights/court-sources.json
-step_v5,audio/main.mp3,1103728,4368,14abb5fe781f53d14d58eb6aa3ddefce43d7fbde8c1ca5c3f374a09921a607fb,Edited CC0 court effects,rights/court-sources.json
-step_v6,audio/main.mp3,1108096,4368,49b7a52b204c3a08956d7544ef83834e3b7691cfd3a5ba6346f94b96117ba388,Edited CC0 court effects,rights/court-sources.json
-step_v7,audio/main.mp3,1112464,4368,5eea50324c1e701a79f48f9015a664e895fed150a03e13e4f59b11f77512230e,Edited CC0 court effects,rights/court-sources.json
-wood,audio/main.mp3,1116832,4368,49ff73cfa61be34482a373e67ae805cb05526d22f1e6a078f3c063c4a09fae83,Edited CC0 court effects,rights/court-sources.json
-wood_v1,audio/main.mp3,1121200,4368,ec7df34fca599e033bf2f747bb6bfcc415294a859a4d7e451681e67b62feb00f,Edited CC0 court effects,rights/court-sources.json
-wood_v2,audio/main.mp3,1125568,4368,9b739e298bec8516267f8d6c11e0afbd5f94b4a637f9b88db6771993230ce267,Edited CC0 court effects,rights/court-sources.json
-wood_v3,audio/main.mp3,1129936,4368,17179dc3d887d6ec97af95547e5a43b33f5bfa555a761b4e14ca9ef1f523162c,Edited CC0 court effects,rights/court-sources.json
-wood_v4,audio/main.mp3,1134304,4368,94e4eaae04ad6bd8e4ee45b4df8a3d750865fe631519d28a362005165ff28290,Edited CC0 court effects,rights/court-sources.json
-rug,audio/main.mp3,1138672,4368,6f6d9670a40391bedc7f500d4bfc494cff45a7d2fcdbf2d8c104c6158b5941e9,Edited CC0 court effects,rights/court-sources.json
-rug_v1,audio/main.mp3,1143040,4368,1c8115d2b584ae46d4a843f4cacfdba2e2f9950819749a0db1df1844e6b45cfb,Edited CC0 court effects,rights/court-sources.json
-rug_v2,audio/main.mp3,1147408,4368,21dd2fa0d0bbca13e52f2329e7b3525bae25cf1b26e984f79056c726d70e788b,Edited CC0 court effects,rights/court-sources.json
-rug_v3,audio/main.mp3,1151776,4368,2b135bddc37a85febc66a6d516b92c59083e5a8387e671afa68ca229b924a7d2,Edited CC0 court effects,rights/court-sources.json
-rug_v4,audio/main.mp3,1156144,4368,0f89b386a5adb3c50a26fef1db24fa323c684227b8c9d0e2cf7591cae98c3a32,Edited CC0 court effects,rights/court-sources.json
-steel,audio/main.mp3,1160512,4368,0932e3feb0c7a409184f62d17dfeabce87242adfda9ff513551440ade5279d49,Edited CC0 court effects,rights/court-sources.json
-steel_v1,audio/main.mp3,1164880,4368,f1fbc64e94b2d66b635a27802d70c7537420cd79fa1bf50ea55ff5d952cf7c39,Edited CC0 court effects,rights/court-sources.json
-steel_v2,audio/main.mp3,1169248,4368,9f5fe2c9cfa605ee096743f993e581644b69d967016ae35a67fa2933a7a595e1,Edited CC0 court effects,rights/court-sources.json
-steel_v3,audio/main.mp3,1173616,4368,e8e0bf98f8f5ec97184c5b99f7d5d05dc27b75932fb8dea67851fe66ad33aeaf,Edited CC0 court effects,rights/court-sources.json
-steel_v4,audio/main.mp3,1177984,4368,aa890efb969e16d0e4ee5165b35fd0da677702f7e533cc5f557673ebd4958eba,Edited CC0 court effects,rights/court-sources.json
-stepm_v1,audio/main.mp3,1182352,4368,5db3862be984671c719098a86b80f38a72aae127ffcf458a1bdd744a087d2a6b,Edited CC0 court effects,rights/court-sources.json
-stepm_v2,audio/main.mp3,1186720,4368,b2ddcbe18abe7fa923adedb76ea2fbfebc4418827ae564cee9a838cbef176032,Edited CC0 court effects,rights/court-sources.json
-stepm_v3,audio/main.mp3,1191088,4368,c67fed611bf0a883c39a3cd12966815d2af7f493a08ca34e22bc42e85c3c44b6,Edited CC0 court effects,rights/court-sources.json
+thud0_v1,audio/main.mp3,983300,3696,ded152088168679f6538fb26a2bad4de2e9646d553487da2b1d7519a34eaaf72,Original Sound foley and CC0 edits,rights/court-sources.json
+thud1_v1,audio/main.mp3,986996,3696,a1b7a5fc0b4d8adb44abc8a652c6dba21146fe461f706b1f73d435504437364f,Original Sound foley and CC0 edits,rights/court-sources.json
+thud2_v1,audio/main.mp3,990692,3696,7b1b150823791f8f144e975d77b8bc1be071dc0dfac3f2c2eca096ddb3f7cbe2,Original Sound foley and CC0 edits,rights/court-sources.json
+sock_v1,audio/main.mp3,994388,3696,1ad3c20803ef9cc53c2c393da2055c0fdade6b47d95b64d37977a07b69939b74,Original Sound foley and CC0 edits,rights/court-sources.json
+sock_v2,audio/main.mp3,998084,3696,5a745eb32e4bb420b47b1567659979b961c904049739ea419511f0769e6d3611,Original Sound foley and CC0 edits,rights/court-sources.json
+twack_v1,audio/main.mp3,1001780,3696,1843f4048b8cfcb8c22c64d6fb7f0e1c067fea5c8bb6d65f49ca44ef3a103b8b,Original Sound foley and CC0 edits,rights/court-sources.json
+twack_v2,audio/main.mp3,1005476,3696,ae84e8bd81200f621268ad3b62112ae304f54b8469888be9f9cbe71f77058b4f,Original Sound foley and CC0 edits,rights/court-sources.json
+twack_v3,audio/main.mp3,1009172,3696,23b620dfd8f6d8c53754ba0e17fb6f7112852a72a297a1c1daa173ca39fc3031,Original Sound foley and CC0 edits,rights/court-sources.json
+twack_v4,audio/main.mp3,1012868,3696,aeb8373d6ecf7c38109c61178bdeee3ac026c2e847259e39502da7d2fdc5dfa4,Original Sound foley and CC0 edits,rights/court-sources.json
+twacks_v1,audio/main.mp3,1016564,3696,301b2463d27fb9fd6dc57db237538704d93ec9f8f9d3566bfa7b24386887ee04,Original Sound foley and CC0 edits,rights/court-sources.json
+twacks_v2,audio/main.mp3,1020260,3696,05f5e39ae5be9873e4002a48a38b8e9140b9433cec79bff540ad950ea53fbec5,Original Sound foley and CC0 edits,rights/court-sources.json
+smash_v1,audio/main.mp3,1023956,3696,3fd0e55bd41d7ca8b47d05dc71b209557312aa92d986b7145f034bac669fc08e,Original Sound foley and CC0 edits,rights/court-sources.json
+smash_v2,audio/main.mp3,1027652,3696,56f133c8b209f3c0dd8a98b008733238e2ef4272ebb35a7d99706f8b4060cbaa,Original Sound foley and CC0 edits,rights/court-sources.json
+wallk_v1,audio/main.mp3,1031348,4368,dc316cc769f761c69cffa7a61d84838a0bb972234e972c0db32c53d7be00ee6e,Original Sound foley and CC0 edits,rights/court-sources.json
+wallk_v2,audio/main.mp3,1035716,4368,7a5ec2b477450afb6d81c9e84036e4d23dd48821895030f76f407e171c51aec6,Original Sound foley and CC0 edits,rights/court-sources.json
+bump_v1,audio/main.mp3,1040084,4032,fef37c91a11e0adb612e66b467395505328b9b5d7aa57efaca765cd14014c2e8,Original Sound foley and CC0 edits,rights/court-sources.json
+bump_v2,audio/main.mp3,1044116,4032,fc7c09cf41a8ce0744428ead1b8c0cb12b5800e2112068e003a4f297f995234e,Original Sound foley and CC0 edits,rights/court-sources.json
+swoosh_v1,audio/main.mp3,1048148,2688,71e50f5c8508e56e1914202220df3df282a9ddde12afba1d8debe532fcb0e1b4,Original Sound foley and CC0 edits,rights/court-sources.json
+swoosh2_v1,audio/main.mp3,1050836,2688,9c64ee6726bafc31431a95b1bb5bda54e110f102574c724fe6a2d214393aefd0,Original Sound foley and CC0 edits,rights/court-sources.json
+shuffle,audio/main.mp3,1053524,4032,16f0195988c8ce347bbe3a9611baba83f2f14935c236556c30b5a9f92161c890,Original Sound foley and CC0 edits,rights/court-sources.json
+shuffle_v1,audio/main.mp3,1057556,4032,2cb2be8e0f443bd9dbc2a78f8d5b0a1548a3cc54ffc9eb25e14958af113893bb,Original Sound foley and CC0 edits,rights/court-sources.json
+shuffle_v2,audio/main.mp3,1061588,4032,a81ea2c535e58a6a60ac44f54a407ad8444d43afc53c7244399b3381f8a9efbd,Original Sound foley and CC0 edits,rights/court-sources.json
+shuffle_v3,audio/main.mp3,1065620,4032,f8b58fc3f5fec00d67af149d9332a6b9f5950d152ef4fa58fcfc17685b2518b2,Original Sound foley and CC0 edits,rights/court-sources.json
+shuffle_v4,audio/main.mp3,1069652,4032,5176370250e718160741e9de8639c022b06bcbcc122e86eae70d737a5e499a9c,Original Sound foley and CC0 edits,rights/court-sources.json
+shuffle_v5,audio/main.mp3,1073684,4032,b4b227636df91497ab5bf20978ca0cb4d61e0f25f3a6396cdafe99db72404975,Original Sound foley and CC0 edits,rights/court-sources.json
+squeak_v1,audio/main.mp3,1077716,3360,e3a204f0df3bc3fb5fbec3bf3e9282c015ce6fda1993992d74221c4e0c47602d,Original Sound foley and CC0 edits,rights/court-sources.json
+squeak_v2,audio/main.mp3,1081076,3360,1ee0a79899a767f2fe413dcc4371846476d374e52435b754138ac730aef3b8d9,Original Sound foley and CC0 edits,rights/court-sources.json
+squeak_v3,audio/main.mp3,1084436,3360,8912b1ba257aea961a90262cdadcdea24061e4dfa223f2b51ef0adcbc07547c9,Original Sound foley and CC0 edits,rights/court-sources.json
+step_v1,audio/main.mp3,1087796,4368,e64678d5ab844d05a300ce5c35c9b6ba34c40387665c9afa29090c4929fe0c30,Edited CC0 court effects,rights/court-sources.json
+step_v2,audio/main.mp3,1092164,4368,b544cc7c24c81bdcf84b02a860d4a504ade188101e4f14fbbf17a1a7cee2899a,Edited CC0 court effects,rights/court-sources.json
+step_v3,audio/main.mp3,1096532,4368,6f283f640ca1446eef1ea0a3fb1ea9b9d5571f2858f2ebb7f1f478732c37b5fc,Edited CC0 court effects,rights/court-sources.json
+step_v4,audio/main.mp3,1100900,4368,33ed8e1a59c3e88cd2e01040da4c0fac880561f436d53bdb49efea8277918923,Edited CC0 court effects,rights/court-sources.json
+step_v5,audio/main.mp3,1105268,4368,14abb5fe781f53d14d58eb6aa3ddefce43d7fbde8c1ca5c3f374a09921a607fb,Edited CC0 court effects,rights/court-sources.json
+step_v6,audio/main.mp3,1109636,4368,49b7a52b204c3a08956d7544ef83834e3b7691cfd3a5ba6346f94b96117ba388,Edited CC0 court effects,rights/court-sources.json
+step_v7,audio/main.mp3,1114004,4368,5eea50324c1e701a79f48f9015a664e895fed150a03e13e4f59b11f77512230e,Edited CC0 court effects,rights/court-sources.json
+wood,audio/main.mp3,1118372,4368,49ff73cfa61be34482a373e67ae805cb05526d22f1e6a078f3c063c4a09fae83,Edited CC0 court effects,rights/court-sources.json
+wood_v1,audio/main.mp3,1122740,4368,ec7df34fca599e033bf2f747bb6bfcc415294a859a4d7e451681e67b62feb00f,Edited CC0 court effects,rights/court-sources.json
+wood_v2,audio/main.mp3,1127108,4368,9b739e298bec8516267f8d6c11e0afbd5f94b4a637f9b88db6771993230ce267,Edited CC0 court effects,rights/court-sources.json
+wood_v3,audio/main.mp3,1131476,4368,17179dc3d887d6ec97af95547e5a43b33f5bfa555a761b4e14ca9ef1f523162c,Edited CC0 court effects,rights/court-sources.json
+wood_v4,audio/main.mp3,1135844,4368,94e4eaae04ad6bd8e4ee45b4df8a3d750865fe631519d28a362005165ff28290,Edited CC0 court effects,rights/court-sources.json
+rug,audio/main.mp3,1140212,4368,6f6d9670a40391bedc7f500d4bfc494cff45a7d2fcdbf2d8c104c6158b5941e9,Edited CC0 court effects,rights/court-sources.json
+rug_v1,audio/main.mp3,1144580,4368,1c8115d2b584ae46d4a843f4cacfdba2e2f9950819749a0db1df1844e6b45cfb,Edited CC0 court effects,rights/court-sources.json
+rug_v2,audio/main.mp3,1148948,4368,21dd2fa0d0bbca13e52f2329e7b3525bae25cf1b26e984f79056c726d70e788b,Edited CC0 court effects,rights/court-sources.json
+rug_v3,audio/main.mp3,1153316,4368,2b135bddc37a85febc66a6d516b92c59083e5a8387e671afa68ca229b924a7d2,Edited CC0 court effects,rights/court-sources.json
+rug_v4,audio/main.mp3,1157684,4368,0f89b386a5adb3c50a26fef1db24fa323c684227b8c9d0e2cf7591cae98c3a32,Edited CC0 court effects,rights/court-sources.json
+steel,audio/main.mp3,1162052,4368,0932e3feb0c7a409184f62d17dfeabce87242adfda9ff513551440ade5279d49,Edited CC0 court effects,rights/court-sources.json
+steel_v1,audio/main.mp3,1166420,4368,f1fbc64e94b2d66b635a27802d70c7537420cd79fa1bf50ea55ff5d952cf7c39,Edited CC0 court effects,rights/court-sources.json
+steel_v2,audio/main.mp3,1170788,4368,9f5fe2c9cfa605ee096743f993e581644b69d967016ae35a67fa2933a7a595e1,Edited CC0 court effects,rights/court-sources.json
+steel_v3,audio/main.mp3,1175156,4368,e8e0bf98f8f5ec97184c5b99f7d5d05dc27b75932fb8dea67851fe66ad33aeaf,Edited CC0 court effects,rights/court-sources.json
+steel_v4,audio/main.mp3,1179524,4368,aa890efb969e16d0e4ee5165b35fd0da677702f7e533cc5f557673ebd4958eba,Edited CC0 court effects,rights/court-sources.json
+stepm_v1,audio/main.mp3,1183892,4368,5db3862be984671c719098a86b80f38a72aae127ffcf458a1bdd744a087d2a6b,Edited CC0 court effects,rights/court-sources.json
+stepm_v2,audio/main.mp3,1188260,4368,b2ddcbe18abe7fa923adedb76ea2fbfebc4418827ae564cee9a838cbef176032,Edited CC0 court effects,rights/court-sources.json
+stepm_v3,audio/main.mp3,1192628,4368,c67fed611bf0a883c39a3cd12966815d2af7f493a08ca34e22bc42e85c3c44b6,Edited CC0 court effects,rights/court-sources.json
 room_gate,audio/places.mp3,0,30240,935eeffefa0095ffa2605597c183c4a88c34bdd9aa0c47dd55d6d370d7da7c08,Edited CC0 location effects,rights/places-sources.json
 room_latch,audio/places.mp3,30240,12096,cae4eee94b44dd756cee59703453fbfd191f8cc6fa62c5afcbf5efefa499dad5,Edited CC0 location effects,rights/places-sources.json
 room_hinge,audio/places.mp3,42336,17136,8c0d068fb31edf720effc3c2780cd980c122aa80d0d3c6bda79580ceb2d440a0,Edited CC0 location effects,rights/places-sources.json
@@ -909,9 +909,9 @@ t_place,audio/games.mp3,769152,45432,1a08357c7aecd1848c5045cee80d7dba1d02545559e
 status_two,audio/scores.mp3,286056,8832,e8bc38461cc661db5bc171c4780a8c22db42e9d868cf657476333618db58f650,Short excerpts of original Qwen VoiceDesign lines,rights/release-asset-register.json#n02
 status_three,audio/scores.mp3,294888,8256,df2517515b1da1483cdd9125c43ff1cebd8ffbacdaff8f34045036bc78770dd7,Short excerpts of original Qwen VoiceDesign lines,rights/release-asset-register.json#m_end
 radio_id,audio/cabinet.mp3,276120,8112,7fe2c7c87eb935d14bd403022728c2fe6ac8da4f670a54da52a7c05a446aee35,Short excerpts of original Qwen VoiceDesign lines,rights/release-asset-register.json#r1
-honk0_v1,audio/main.mp3,1195456,5040,4a6d8aa5b15721d13cd83d66f8f4c040175edd072e07b0b5a5efb6871672696f,Original Sound foley and CC0 edits,rights/court-sources.json
-honk1_v1,audio/main.mp3,1200496,5040,db349c401fbeadc6856a6e55fdfa35804e194f8249f6cbf63e7e58ccff693628,Original Sound foley and CC0 edits,rights/court-sources.json
-honk2_v1,audio/main.mp3,1205536,5040,db75bf20659bf3aec055b24b4632f7f8b7adbedbd7554986cb9a8a6ab57cf37b,Original Sound foley and CC0 edits,rights/court-sources.json
+honk0_v1,audio/main.mp3,1196996,5040,4a6d8aa5b15721d13cd83d66f8f4c040175edd072e07b0b5a5efb6871672696f,Original Sound foley and CC0 edits,rights/court-sources.json
+honk1_v1,audio/main.mp3,1202036,5040,db349c401fbeadc6856a6e55fdfa35804e194f8249f6cbf63e7e58ccff693628,Original Sound foley and CC0 edits,rights/court-sources.json
+honk2_v1,audio/main.mp3,1207076,5040,db75bf20659bf3aec055b24b4632f7f8b7adbedbd7554986cb9a8a6ab57cf37b,Original Sound foley and CC0 edits,rights/court-sources.json
 room_radio,audio/places.mp3,736704,7728,1845d0cd10d59dd08f723dfef76b50838bec2dee950fa2731bb4ed365924e9e0,Edited CC0 location effects,rights/places-sources.json
 room_dial,audio/places.mp3,744432,4032,ebd8c683e9e1b9e502c3958a15c8464b94a2ff953dbb626d346a8810acdfab8a,Edited CC0 location effects,rights/places-sources.json
 m_drill,audio/tour.mp3,1013472,3792,66a01bf9c10efd6afad4cf06874c06eb354b52d9f1d6fb032d16c4bcbe2ce463,Short excerpts of original Qwen VoiceDesign lines,rights/release-asset-register.json#m_practice
@@ -970,9 +970,10 @@ rd_buttons,audio/reader.mp3,572760,13320,a7366e5db5c3116c9b3cefa6c616af030dc4d23
 rd_slider,audio/reader.mp3,586080,22680,5fd2544b0759df754a8d778bfdb7a618aaf56c018f464048db6055d37ff9d8c1,original Qwen VoiceDesign dialogue,
 rd_outof,audio/reader.mp3,608760,4800,5f40ad124b41a359a7e6e0d03d6c53cfc5f98587795cdc7adcd4c9197219d3af,original Qwen VoiceDesign dialogue,
 rd_stall,audio/reader.mp3,613560,21120,68b3323ef95b4bd7903f37feb1fbab9753bc58aa2a05fe1f28904c188956620f,original Qwen VoiceDesign dialogue,
-m_ears,audio/guideplus.mp3,381312,20712,5f552ee7af3549dd3aca41d1390024c1819d6626ca96c1737692139ca79f2ed8,original Qwen VoiceDesign dialogue,
-ears_how,audio/guideplus.mp3,402024,51552,8429f05b31b2cc5ffb2b53388043e13516fed74ce8f4a1a9d369fa88aff4c1d5,original Qwen VoiceDesign dialogue,
-ears_next,audio/guideplus.mp3,453576,8712,24b9e1bef44c63ab0fa4cd7871703d191681c56fb2d451338f394278f20c057e,original Qwen VoiceDesign dialogue,
-ears_last,audio/guideplus.mp3,462288,13392,ac26d4ae7ebf9ddc9dc5479b1c9ba4cb9941219edf7832219f8f9c5adb3929ba,original Qwen VoiceDesign dialogue,
-ears_done,audio/guideplus.mp3,475680,18192,46c5ed156a0fc28812b14d6c48c8a6c4b7a81083941ec6932735ea5892d73a0f,original Qwen VoiceDesign dialogue,
-ears_none,audio/guideplus.mp3,493872,21432,589ac93110e075891f62ba1ce29aff773f8c9eb40aa883825198726746429d5b,original Qwen VoiceDesign dialogue,
+m_ears,audio/guideplus.mp3,369912,20712,5f552ee7af3549dd3aca41d1390024c1819d6626ca96c1737692139ca79f2ed8,original Qwen VoiceDesign dialogue,
+ears_how,audio/guideplus.mp3,390624,51552,8429f05b31b2cc5ffb2b53388043e13516fed74ce8f4a1a9d369fa88aff4c1d5,original Qwen VoiceDesign dialogue,
+ears_next,audio/guideplus.mp3,442176,8712,24b9e1bef44c63ab0fa4cd7871703d191681c56fb2d451338f394278f20c057e,original Qwen VoiceDesign dialogue,
+ears_last,audio/guideplus.mp3,450888,13392,ac26d4ae7ebf9ddc9dc5479b1c9ba4cb9941219edf7832219f8f9c5adb3929ba,original Qwen VoiceDesign dialogue,
+ears_done,audio/guideplus.mp3,464280,18192,46c5ed156a0fc28812b14d6c48c8a6c4b7a81083941ec6932735ea5892d73a0f,original Qwen VoiceDesign dialogue,
+ears_none,audio/guideplus.mp3,482472,21432,589ac93110e075891f62ba1ce29aff773f8c9eb40aa883825198726746429d5b,original Qwen VoiceDesign dialogue,
+cal_ears,audio/guideplus.mp3,503904,32592,9a88afd336cf16aa58fe4ccc14091cb5bff256e9259acf58e2da1ed80eb879c0,original Qwen VoiceDesign dialogue,

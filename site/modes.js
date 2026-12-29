@@ -1846,13 +1846,13 @@ function duoBoard(c,show){
   else mode('skip');
   hud();
 }
-const calibrationLines=PONG_SWING?['cal_two']:['cal_two','cal_press'];
+const calibrationLines=PONG_SWING?['cal_two']:['cal_ears'];
 async function duoCalibration(){
   music(null);
   place(null);
   mode('skip');
   C=null;
-  await warm([...FX('duo'),'b_sch','d2','d3',...calibrationLines,'cal_try','cal_done'],true);
+  await warm([...FX('duo'),'b_sch','d2','d3',...calibrationLines,'cal_press','cal_try','cal_done'],true);
   await say('d2','d3',...calibrationLines,{gap:0});
   const c=new Duo();
   c.calibrating=true;

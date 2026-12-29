@@ -16,5 +16,5 @@ window.BOT = (skill = .85) => {
     set(d * (c.f.flip ? -1 : 1)); if (tt < .1 && !b.tried) { b.tried = 1; if (Math.random() < skill) tap('A'); } if (c.fury >= 100 && !c.wallMode && Math.random() < .02) tap('U');
   };
   setInterval(() => { if (AP.paused) return; const c = AP.C; const m = document.getElementById('pad').dataset.m;
-    if (AP.onTap && !(c && c.live)) { if (m === 'pick' && !AP.talking) tap(Math.random() < .5 ? 'L' : 'R'); else if (m === 'next' && !AP.talking) tap(window.NEXT || 'L'); else if (window.SKIP && m === 'skip') tap('A'); } }, 350);
+    if (AP.onTap && !(c && c.live)) { if (m === 'pick' && !AP.talking) tap(window.FORCE || Math.random() < .5 ? 'L' : 'R'); else if (m === 'next' && !AP.talking) tap(window.NEXT || 'L'); else if (window.SKIP && m === 'skip') tap('A'); } }, 350);
 };

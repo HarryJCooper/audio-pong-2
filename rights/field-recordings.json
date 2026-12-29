@@ -1,5 +1,5 @@
 {
- "what": "Real recordings from Freesound that replaced made-up or game-library sounds, 29 December 2026. Not yet judged by ear. To put an old one back, unpack it from commit 681bac6 with tools/clips.py and replace it.",
+ "what": "Real recordings from Freesound that replaced made-up or game-library sounds, 29 December 2026. Not yet judged by ear. To put an old one back, unpack it from commit 681bac6 with tools/clips.py and replace it. The till, flap, rustle and suits came later the same day: the old ones are in 93f0532.",
  "sounds": [
   {
    "sound": "coin",
@@ -33,6 +33,62 @@
    "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
    "cut": ".36 to 1.35 s: the door being shouldered. Loudness matched to the sound it replaces",
    "sha256": "b8e2d90efdcfb2943f6ba340e0c2d2f0fa40126f5505d1177631412ac04c5b51"
+  },
+  {
+   "sound": "till",
+   "freesound_id": 452572,
+   "title": "cash register old antique open close drawer with bell ring various combinations.",
+   "by": "kyles",
+   "licence": "CC0 1.0",
+   "link": "https://freesound.org/people/kyles/sounds/452572/",
+   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+   "cut": ".46 to 1.98 s. Loudness matched to the sound it replaces",
+   "sha256": "d57a771f3f21434d9c35f9d4f70d81a1d104299734b946354977801bc0f94fd6"
+  },
+  {
+   "sound": "flap",
+   "freesound_id": 238555,
+   "title": "Bird flapping wings.",
+   "by": "Elfman-Rox",
+   "licence": "CC0 1.0",
+   "link": "https://freesound.org/people/Elfman-Rox/sounds/238555/",
+   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+   "cut": "46.76 to 47.98 s, slowed to .8 because a goose is bigger. Loudness matched to the sound it replaces",
+   "sha256": "119edadc8371e2654082431956f306eb8479db79be88bb2f8484e92ec6b9a6d6"
+  },
+  {
+   "sound": "rustle",
+   "freesound_id": 349863,
+   "title": "Leather Jacket Wooshes.",
+   "by": "jtnewlin13",
+   "licence": "CC0 1.0",
+   "link": "https://freesound.org/people/jtnewlin13/sounds/349863/",
+   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+   "cut": "4.04 to 4.74 s, then 11.38 to 12.05 s. Loudness matched to the sound it replaces",
+   "sha256": "a8c2d807329622f43d736755075f5b514175432914c222c739351708e0aa2db9"
+  },
+  {
+   "sound": "suits",
+   "from": [
+    {
+     "freesound_id": 546827,
+     "title": "Footsteps Leather Concrete.",
+     "by": "Kinoton",
+     "licence": "CC0 1.0",
+     "link": "https://freesound.org/people/Kinoton/sounds/546827/",
+     "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k"
+    },
+    {
+     "freesound_id": 188222,
+     "title": "fabric movement suit .",
+     "by": "Yuval",
+     "licence": "CC0 1.0",
+     "link": "https://freesound.org/people/Yuval/sounds/188222/",
+     "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k"
+    }
+   ],
+   "cut": "nine single steps at speeds from .95 to 1.2, over .86 s, with three moves of a suit jacket. Loudness matched to the sound it replaces",
+   "sha256": "f28ca6611ed106946c3f1382747325fc4e9a12ea19fbcc9596d772995d9a5bf8"
   }
  ]
 }

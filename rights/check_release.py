@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,subprocess,concurrent.futures,collections
 root=Path(__file__).resolve().parent.parent/'site';rights=root/'rights';reg=json.load(open(rights/'release-asset-register.json'))
-state=json.loads(subprocess.check_output(['node','-e',"const vm=require('vm'),fs=require('fs'),x={};vm.createContext(x);vm.runInContext(fs.readFileSync('data.js','utf8'),x); console.log(JSON.stringify({index:x.PB.index,lines:x.PB.lines}));"],cwd=root));idx=state['index'];lines=state['lines'];more=len(idx.get('reader',{}));assert len(reg)==926+more and len(lines)==691+more
+state=json.loads(subprocess.check_output(['node','-e',"const vm=require('vm'),fs=require('fs'),x={};vm.createContext(x);vm.runInContext(fs.readFileSync('data.js','utf8'),x); console.log(JSON.stringify({index:x.PB.index,lines:x.PB.lines}));"],cwd=root));idx=state['index'];lines=state['lines'];more=len(idx.get('reader',{}));assert len(reg)==927+more and len(lines)==692+more
 counts=collections.Counter();decode=[];seen=set()
 for p,entries in idx.items():
  data=(root/'audio'/f'{p}.mp3').read_bytes();off=0

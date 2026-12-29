@@ -7,7 +7,6 @@ else{
   const cuts={
     aim_ok:{from:'t15g',spans:[[1.46]],words:"That's aiming!"},
     d3:{spans:[[0,1.845],[3.30]],words:'Player one uses A, D, or the top half of the screen. Player two uses the arrow keys, or the bottom half.'},
-    cal_two:{spans:[[0,4.80]],words:'Each player will hear low, high, and lined-up sounds in their own ear.'},
     cal_press:{from:'k_choose',spans:[[4.76,6.06]],words:'Then press left or right.'},
     z1:{spans:[[0,.84]],words:'trophies.'}
   };
