@@ -45,6 +45,10 @@ function rooms() {
 
 /* Things that are always there, made here rather than recorded, so that a place can be told by them alone. Each is a loop
    with no seam: a filter goes round twice, and a note fits the loop a whole number of times. */
+/* Safari forgets what is written on a volume or a filter's pitch, such as where it is heading, unless something still points to it. So the node does. As in world.js */
+const held = n => { n.held = [n.gain, n.frequency]; return n; };
+/* a filter that is worked out once a block, not at every sample. As in world.js */
+const slow = f => { for (const p of [f.frequency, f.detune, f.Q, f.gain]) try { p.automationRate = 'k-rate'; } catch (e) { /* older browsers */ } return held(f); };
 const loop = (ctx, secs, fill) => { const sr = ctx.sampleRate, n = Math.round(secs * sr), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0); let q = 7; fill(d, n, sr, () => { q = (Math.imul(1664525, q) + 1013904223) >>> 0; return q / 2147483648 - 1; });
   let e = 0; for (const v of d) e += v * v; e = .1 / Math.sqrt(e / n); for (let i = 0; i < n; i++) d[i] *= e; return b; };
 const hush = (d, n, sr, rnd, lo, hi) => { const w = Float32Array.from({ length: n }, rnd), a = 1 - Math.exp(-2 * Math.PI * hi / sr), c = 1 - Math.exp(-2 * Math.PI * lo / sr); let y = 0, z = 0, l = 0; for (let k = 0; k < 2 * n; k++) { const i = k % n; y += a * (w[i] - y); z += a * (y - z); l += c * (z - l); d[i] = z - l; } };
@@ -135,7 +139,7 @@ class Arena extends PBWorld.World {
   }
   /* the way into a place's echo for one kind of sound */
   way(kind, r) { const was = this.kind; this.kind = kind; try { return this.room(r).bus; } finally { this.kind = was; } }
-  gate(kind, to) { const g = this.ctx.createGain(); g.gain.value = this.levels[kind] ?? 1; g.connect(to); return g; }
+  gate(kind, to) { const g = held(this.ctx.createGain()); g.gain.value = this.levels[kind] ?? 1; g.connect(to); return g; }
   furnish(r, v) {
     if (r.id === PLAIN || !v.conv.buffer) return;
     const s = PB.spaces.all[r.id]; if (s.dead) return;
@@ -185,13 +189,13 @@ class Arena extends PBWorld.World {
   /* as in world.js, but each kind of sound leaves by its own way out, so its volume control still works, and one ear can be favoured */
   voice() {
     const to = this.outs[this.kind]; if (!to) return super.voice();
-    const c = this.ctx, lp = c.createBiquadFilter(), mid = c.createBiquadFilter(), g = c.createGain(), pan = PB3D.create(c);
+    const c = this.ctx, lp = slow(c.createBiquadFilter()), mid = slow(c.createBiquadFilter()), g = held(c.createGain()), pan = PB3D.create(c);
     if (!pan) throw new Error('The 3D sound has stopped');
     mid.type = 'highshelf'; mid.frequency.value = 600; lp.type = 'lowpass'; lp.Q.value = -3; lp.frequency.value = 20000;
     lp.connect(mid); mid.connect(g); g.connect(pan.input); pan.connect(to); this.voices++;
     const v = { lp, mid, g, pan };
     if (this.leaning !== undefined) {
-      const split = c.createChannelSplitter(2), l = c.createGain(), r = c.createGain(), join = c.createChannelMerger(2);
+      const split = c.createChannelSplitter(2), l = held(c.createGain()), r = held(c.createGain()), join = c.createChannelMerger(2);
       pan.output.disconnect(); pan.output.connect(split); split.connect(l, 0); split.connect(r, 1); l.connect(join, 0, 0); r.connect(join, 0, 1); join.connect(to);
       v.lean = { l, r, all: [split, l, r, join] };
     }

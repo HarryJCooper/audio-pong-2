@@ -45,7 +45,9 @@ function busFor(n,o) {
   if(o.mode==='bed'||/^c_(cheer|aww|boo|ooh|laugh)$/.test(n))return 'environment';
   return cuePattern.test(n)||o.mode==='ear'?'cue':'effects';
 }
-const mixTargets=new WeakMap();
+// A Map, not a WeakMap: Safari lets go of a volume that only the audio graph still uses, and its entry
+// with it. These few belong to the main mixer, so they live as long as the game does.
+const mixTargets=new Map();
 function smoothed(param,n,seconds=.06) {
   if(mixTargets.get(param)===n)return;
   mixTargets.set(param,n);
