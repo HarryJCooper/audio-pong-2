@@ -56,7 +56,7 @@ const SPACES = {
     near: -10.5, far: -7.5, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]], engine: { dip: .5, sounds: [['stream', .6, -1.4, -2.2, 1.15]], bed: [[-1.2, 1.1, -7], [1.1, -1.4, 4]], crowd: [0, .4, 9] } },
   sis: { name: 'a stone cathedral with a lantern tower',
     size: [24, 26, 62], you: 16, gap: 8, side: 'stone', roof: 'stone', floor: 'stone', back: 'stone', front: 'stone', full: 30, secs: [10, 9.5, 8.6, 7.2, 4.6, 2.3, 1],
-    near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { clear: .6, sounds: [['organ', 5, 3, -13, 5, 146.8]], dip: .5, talk: -17, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9], up: 1 } },
+    near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { clear: .6, sounds: [['organ', 5, 3, -13, 7, 146.8]], dip: .5, talk: -17, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9], up: 1 } },
   off: { name: 'a wet road between two blast walls, with nothing overhead',
     size: [30, 40, 90], you: 40, gap: 8, side: 'open', roof: 'open', floor: 'concrete', back: 'open', front: 'open', full: 0, secs: [.25, .25, .25, .2, .2, .15, .1],
     near: -8, far: -8, talk: -10, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]], engine: { bed: [[-3, 1.6, 1], [12, -1, -5]], crowd: [2, .3, 6] } },

@@ -60,7 +60,7 @@ const speaking=new Set();
 function speechSpace(){
   if(!ctx)return;
   const active=speaking.size>0&&mix.speech>0;
-  smoothed(scored.gain,active?.42:1,active?.062:.58);
+  smoothed(scored.gain,active?.3:1,active?.062:.58);
   smoothed(scenery.gain,active?.24:1,active?.062:.58);
   // What a cheer or a hit left ringing gives way to the words too.
   smoothed(hush.crowd.gain,active?.12:1,active?.07:.7);

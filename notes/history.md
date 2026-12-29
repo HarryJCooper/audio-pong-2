@@ -125,3 +125,4 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - More of the Lantern House rings when the ball is hit, and the background stays louder during rallies in the bedroom, the sewer and the rubber ball.
 - The crowd falls further away, with a short gap, before the opponent's last line.
 - Engine 2.12.
+- The music drops further while anybody speaks.
