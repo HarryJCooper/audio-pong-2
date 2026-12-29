@@ -150,3 +150,7 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 
 - The rain is about 2 dB quieter, so that the officers stand clear of it.
 - Officers Nine and Nine speak about 1.6 dB louder. Their voices were always meant to be raised a little, but the setting had the wrong name and never reached them.
+- The coach's 33 stage tips and the two lines about the guide sounds are new. The old ones read like a manual ("Attend to the nearer landing"), and some asked for a swing. Now he says what a coach would ("Two balls. Get the nearest one first"). The recordings are four takes each from the full Qwen voice model, picked by a speech recogniser and by likeness to his older lines. Nobody has listened to them yet.
+- Three rooms have more of their own sound: drips that ring down the sewer, a louder fan in the bedroom, and a strip light buzzing in the Director's boardroom, where nothing else ever makes a noise.
+- Three sounds are now real recordings, all CC0: Colin's coin, the bunch of keys, and the door you shoulder open at the end. They are as loud as the ones they replace, and listed in `rights/field-recordings.json`. Nobody has judged them by ear yet.
+- `tools/clips.py replace` lost the touch and pause lines, because it dropped everything written after its own part of `data.js`. It keeps them now.

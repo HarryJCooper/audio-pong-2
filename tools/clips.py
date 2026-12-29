@@ -47,7 +47,11 @@ def replace(name, source, note):
     for n, (start, size) in index[p].items():
         b = new if n == name else old[start:start + size]; place[n] = [len(out), len(b)]; out += b
     open(pack(p), 'wb').write(out); index[p] = place
-    s = open(DATA).read().split(MARK)[0].rstrip('\n') + '\n' + MARK + 'PB.index = ' + json.dumps(index) + ';\n'
+    # Only this tool's own line changes. What pack_reader.py wrote after it has to stay, and its own index with it.
+    s = open(DATA).read(); line = 'PB.index = ' + json.dumps(index) + ';\n'
+    if MARK in s: a, b = s.split(MARK); s = a + MARK + line + b.split('\n', 1)[1]
+    else: s = s.rstrip('\n') + '\n' + MARK + line
+    if 'reader' in index: s = re.sub(r'\nPB\.index\.reader = .*', lambda _: '\nPB.index.reader = ' + json.dumps(index['reader']) + ';', s)
     open(DATA, 'w').write(s)
     reg = os.path.join(SITE, 'rights', 'release-asset-register')
     r = json.load(open(reg + '.json')); sha = hashlib.sha256(new).hexdigest()

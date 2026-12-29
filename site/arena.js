@@ -55,6 +55,12 @@ const make = {
   // water running along the bottom of a pipe: hundreds of small bubbles, each a note that rises as it closes
   stream(ctx) { return loop(ctx, 9.1, (d, n, sr, rnd) => { for (let k = 0; k < 560; k++) { const at = Math.floor((rnd() + 1) / 2 * n), hz = 330 * 5 ** ((rnd() + 1) / 2), secs = 9 / hz + .012, g = (.3 + .7 * Math.abs(rnd())) * (500 / hz) ** .5, len = Math.min(n, Math.round(secs * 5 * sr)); let ph = 0;
     for (let i = 0; i < len; i++) { const t = i / sr; ph += 2 * Math.PI * hz * (1 + .5 * t / secs / 5) / sr; d[(at + i) % n] += g * Math.sin(ph) * Math.exp(-t / secs) * Math.min(1, i / 40); } } }); },
+  // drops falling from the roof into the water, never evenly, each one ringing down the pipe
+  drip(ctx) { return loop(ctx, 11.3, (d, n, sr) => { for (const [t, hz, g] of [[.4, 760, 1], [2.1, 980, .7], [2.6, 700, .5], [5.2, 860, 1], [7.3, 640, .8], [8.05, 1040, .5], [10.1, 740, .9]]) { let ph = 0; const at = Math.round(t * sr);
+    for (let i = 0; i < .16 * sr; i++) { const u = i / sr; ph += 2 * Math.PI * hz * (1 + 5 * u) / sr; d[(at + i) % n] += g * Math.sin(ph) * Math.exp(-u / .024) * Math.min(1, i / 60); } } }); },
+  // a strip light that nobody has reported: twice the mains, and the buzz above it
+  strip(ctx) { return loop(ctx, 5, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 1500, 5000); for (let i = 0; i < n; i++) { const t = i / sr, b = 2 * Math.PI * 100 * t; d[i] *= 1.6 * Math.max(0, Math.sin(b)) ** 6;
+    for (const [m, g] of [[1, .5], [2, .5], [3, .35], [4, .3], [6, .2], [8, .15], [11, .08]]) d[i] += g * .3 * Math.sin(m * b + m * m) * (1 + .15 * Math.sin(2 * Math.PI * .6 * t)); } }); },
   // one pipe of an organ and the fifth above it, left sounding by a weight on the key
   organ(ctx, hz) { return loop(ctx, 8, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 400, 1600); for (let i = 0; i < n; i++) d[i] *= .15;
     for (const [m, g] of [[1, 1], [1.5, .55], [2, .45], [3, .22], [4, .1]]) for (const off of [0, 3]) { const turns = Math.round(hz * m * 8) + off; for (let i = 0; i < n; i++) d[i] += g * .5 * Math.sin(2 * Math.PI * turns * i / n + off); } }); },
@@ -85,10 +91,10 @@ class Arena extends PBWorld.World {
   }
   /* what is always sounding in a place, for as long as its background plays */
   fittings(id, g) {
-    return (PB.spaces.all[id]?.engine?.sounds || []).map(([what, x, y, z, loud, hz], i) => {
+    return (PB.spaces.all[id]?.engine?.sounds || []).map(([what, x, y, z, loud, hz, wet = 0]) => {
       const key = what + hz; if (!this.made.has(key)) this.made.set(key, make[what](this.ctx, hz));
       const n = this.ctx.createBufferSource(), v = this.ctx.createGain(); n.buffer = this.made.get(key); n.loop = true;
-      const at = this.add(v, 'fitting', { x, y, z, ref: 1, wet: 0, echo: 0 });
+      const at = this.add(v, 'fitting', { x, y, z, ref: 1, wet, echo: 0 });
       Object.defineProperty(at, 'cull', { get: () => false, set() {} });
       n.connect(v); v.gain.value = g * loud; n.start();
       return { stop: f => { const t = this.ctx.currentTime; v.gain.setTargetAtTime(0, t, f / 3); n.stop(t + f * 1.6); n.onended = () => at.end(); }, g: q => v.gain.setTargetAtTime(q * loud, this.ctx.currentTime, .1) };

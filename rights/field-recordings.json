@@ -1,0 +1,38 @@
+{
+ "what": "Real recordings from Freesound that replaced made-up or game-library sounds, 29 December 2026. Not yet judged by ear. To put an old one back, unpack it from commit 681bac6 with tools/clips.py and replace it.",
+ "sounds": [
+  {
+   "sound": "coin",
+   "freesound_id": 91481,
+   "title": "coin falls.",
+   "by": "skynproduction",
+   "licence": "CC0 1.0",
+   "link": "https://freesound.org/people/skynproduction/sounds/91481/",
+   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+   "cut": ".27 to 1.33 s, loudness matched to the sound it replaces",
+   "sha256": "ec491df4a774bdeca019b9d6a966b60a160cc4d9c53065d4933d8c3c6b7a3fa1"
+  },
+  {
+   "sound": "room_keys",
+   "freesound_id": 157916,
+   "title": "Keys jangling then dropped.",
+   "by": "lolamadeus",
+   "licence": "CC0 1.0",
+   "link": "https://freesound.org/people/lolamadeus/sounds/157916/",
+   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+   "cut": ".52 to 1.62 s, loudness matched to the sound it replaces",
+   "sha256": "473a086172075dba7949d9bff4155404ce7c542e3fd7ff78e22018eb7de08881"
+  },
+  {
+   "sound": "room_knock",
+   "freesound_id": 451837,
+   "title": "door wood gnarly apartment interior heavy uneven open close shake rattle.",
+   "by": "kyles",
+   "licence": "CC0 1.0",
+   "link": "https://freesound.org/people/kyles/sounds/451837/",
+   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+   "cut": ".36 to 1.35 s: the door being shouldered. Loudness matched to the sound it replaces",
+   "sha256": "b8e2d90efdcfb2943f6ba340e0c2d2f0fa40126f5505d1177631412ac04c5b51"
+  }
+ ]
+}

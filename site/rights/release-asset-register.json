@@ -43460,61 +43460,19 @@
  },
  "coin": {
   "id": "coin",
-  "has_dialogue": false,
-  "speaker": null,
-  "spoken_text": null,
-  "decoded_samples_8k": 9600,
-  "duration_seconds": 1.2,
-  "decode_ok": true,
-  "decode_error": "",
-  "generator": "original-sfx.py lines 67",
-  "generator_sha256": "307d116ed01d146f5e304adb362a450dde0a78c7b7167480ebba3adebc28fc20",
-  "synthesis": false,
-  "dependencies": [
-   {
-    "source": "game-sound-effects 0.2.6",
-    "path": "digital-audio/threeTone1.mp3",
-    "sha256": "ac3609519c9ad80fb911f50f9a49b6edc103eeb580c4fd166beb2c88115246fa",
-    "catalog_original": null,
-    "license": "CC0 per package audio README; catalog upstream path where listed"
-   },
-   {
-    "source": "game-sound-effects 0.2.6",
-    "path": "rpg-audio/handleCoins.mp3",
-    "sha256": "1cd5ea1ede018e826bc5d296ee51768b37bf5c8fa9b4055682bfd6b3019b2e59",
-    "catalog_original": null,
-    "license": "CC0 per package audio README; catalog upstream path where listed"
-   },
-   {
-    "source": "game-sound-effects 0.2.6",
-    "path": "digital-audio/powerUp11.mp3",
-    "sha256": "71f8cd988c37a177b5447449a86c738e07d1e74ccbb2740b922c24a3c27fa4a1",
-    "catalog_original": null,
-    "license": "CC0 per package audio README; catalog upstream path where listed"
-   }
-  ],
-  "voice_source": "",
-  "note": "",
-  "waveform_corrob": [
-   {
-    "path": "digital-audio/threeTone1.mp3",
-    "peak": 0.858931538370425,
-    "aligned_corr": 0.8559459980624357,
-    "target_energy_covered": 0.9980932211207733,
-    "aligned_samples": 6137,
-    "target_samples": 9600,
-    "source_samples": 6137,
-    "gain": 1.5694206599492988,
-    "fit_residual_relative": 0.5170649120194252,
-    "source_hash": "ac3609519c9ad80fb911f50f9a49b6edc103eeb580c4fd166beb2c88115246fa",
-    "offset": -2000
-   }
-  ],
-  "status": "RETAIN_CC0_RECIPE",
+  "class": "CC0 field recording",
   "pack": "audio/main.mp3",
   "offset": 294885,
-  "bytes": 10030,
-  "sha256": "841383b0096e51e6df9d67c0690801dba36e9e50a5e86a04318aa495e5ffbbc7"
+  "bytes": 9024,
+  "sha256": "ec491df4a774bdeca019b9d6a966b60a160cc4d9c53065d4933d8c3c6b7a3fa1",
+  "source_manifest": "field-recordings.json",
+  "sources": [
+   {
+    "link": "https://freesound.org/people/skynproduction/sounds/91481/",
+    "by": "skynproduction",
+    "licence": "CC0 1.0"
+   }
+  ]
  },
  "crash": {
   "id": "crash",
@@ -43579,7 +43537,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 304915,
+  "offset": 303909,
   "bytes": 12746,
   "sha256": "fd79f52eadd7e3354ebb43060cbd0fc9385ee6eae43a393caca3e23052954427"
  },
@@ -43625,7 +43583,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 317661,
+  "offset": 316655,
   "bytes": 8567,
   "sha256": "73e768fead39f138904c9bedcdeeb1c98f94bb0e80e1ad718fb01cb4cfbebfeb"
  },
@@ -43671,7 +43629,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 326228,
+  "offset": 325222,
   "bytes": 7313,
   "sha256": "a48e246fad09e1684252e56ed4b2566df65d52a6cc5afb6c59c55c600feac066"
  },
@@ -43715,7 +43673,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 333541,
+  "offset": 332535,
   "bytes": 7940,
   "sha256": "8c627136a3f06c7d5ecd36d923a7b2dd4fb5119f548a2802f3b5d4c2d5fdd7a8"
  },
@@ -43761,7 +43719,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 341481,
+  "offset": 340475,
   "bytes": 7104,
   "sha256": "0265938ea5e48f1a2849435b4f7052d93b7fedd636e70a898ba3e04f1bc8d435"
  },
@@ -43783,7 +43741,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 348585,
+  "offset": 347579,
   "bytes": 6477,
   "sha256": "7c3e45a789bade1392333e48f189947acc6ac638b86fe224bd9e2eee4c6f31a2"
  },
@@ -43970,7 +43928,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 355062,
+  "offset": 354056,
   "bytes": 16717,
   "sha256": "b0e1a4b9e955ffd99563ea0357e019b4d6e672983bb384a31f0e2f8ab41a91e4"
  },
@@ -44025,7 +43983,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 371779,
+  "offset": 370773,
   "bytes": 11701,
   "sha256": "982e1b289f6d1f99df9cd49e820ebb9ba76d0726ff19bd28b884894c3943503c"
  },
@@ -44071,7 +44029,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 383480,
+  "offset": 382474,
   "bytes": 31763,
   "sha256": "b9b1e8fc6bcb0c7696897aed52266d8fdc5d7cfd39949c69673af082a8e79c2f"
  },
@@ -44120,7 +44078,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 415243,
+  "offset": 414237,
   "bytes": 10865,
   "sha256": "2b63363994151285a57a9940ed2322e90c237bce8cf35adede626fe885f57a70"
  },
@@ -44169,7 +44127,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 426108,
+  "offset": 425102,
   "bytes": 18807,
   "sha256": "638bef1164ae093bef89dbe1ac22579ae7bc7ce0cac64d719599aa93d1488292"
  },
@@ -44215,7 +44173,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 444915,
+  "offset": 443909,
   "bytes": 6895,
   "sha256": "072daeaa9858112c3e245c274358e1a12cc36c38244c9008b3b90eaae2688401"
  },
@@ -44261,7 +44219,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 451810,
+  "offset": 450804,
   "bytes": 6895,
   "sha256": "4b82a3a2ae060bfabf96162ef9e50118a1e7f9ce07238cf6deca39c3971e4629"
  },
@@ -44307,7 +44265,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 458705,
+  "offset": 457699,
   "bytes": 17971,
   "sha256": "4450c28418c88a81cbdf853bdb013632aa6b2e135adae0e84775b94d39aa8f15"
  },
@@ -44366,7 +44324,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 476676,
+  "offset": 475670,
   "bytes": 8358,
   "sha256": "7667606edad4c4278b20412909aae781b4e20c7eabab64c7ac9fd69aa57a4cdf"
  },
@@ -44410,7 +44368,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 485034,
+  "offset": 484028,
   "bytes": 4387,
   "sha256": "ffc88c2f91c54793cf6affdadbe93bc72162764f38d15e8e6ae93cb4e16ae094"
  },
@@ -44431,7 +44389,7 @@
   "has_dialogue": false,
   "sha256": "c923065d4742eb1ec08d9fdfd1caa8a434c0e52471c0d2f28c30a4bda606a046",
   "pack": "audio/main.mp3",
-  "offset": 489421,
+  "offset": 488415,
   "bytes": 5040
  },
  "honk1": {
@@ -44451,7 +44409,7 @@
   "has_dialogue": false,
   "sha256": "32690d399c4bd821851d9b9a02e5363c81dc8da9d1df09fdf51da40fe38aeed1",
   "pack": "audio/main.mp3",
-  "offset": 494461,
+  "offset": 493455,
   "bytes": 5040
  },
  "honk2": {
@@ -44471,7 +44429,7 @@
   "has_dialogue": false,
   "sha256": "2000785b6f5ea9daddeaff14c1f800208e8d17061464edb04bd31ad0a5ffe7c7",
   "pack": "audio/main.mp3",
-  "offset": 499501,
+  "offset": 498495,
   "bytes": 5040
  },
  "hooves": {
@@ -44572,7 +44530,7 @@
   "replaces_original": true,
   "id": "hooves",
   "pack": "audio/main.mp3",
-  "offset": 504541,
+  "offset": 503535,
   "bytes": 37659,
   "sha256": "234d340de463f028a7a51f1b0fe1648829604ed6ea04da87a50a63a9f5534a40"
  },
@@ -44594,7 +44552,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 542200,
+  "offset": 541194,
   "bytes": 20479,
   "sha256": "0d56b8106d15477b400cbe81aa1ff24068bc9972543fc82267ef71dd95eec69d"
  },
@@ -44624,7 +44582,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 562679,
+  "offset": 561673,
   "bytes": 8149,
   "sha256": "165bb3c1ee6ba8a34d195ea2aed1f65cb68ba036f8f21179d66eb07699c126fb"
  },
@@ -44646,7 +44604,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 570828,
+  "offset": 569822,
   "bytes": 14209,
   "sha256": "f308b8356d4b97f3cceab29252691f3915a985a45f468205a677bccd7036bd13"
  },
@@ -44676,7 +44634,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 585037,
+  "offset": 584031,
   "bytes": 9612,
   "sha256": "f2ca8a929cefdb78bd3bc20a6b2dd25dcd151fdcc1364b799e32568b8ecd861c"
  },
@@ -44706,7 +44664,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 594649,
+  "offset": 593643,
   "bytes": 3969,
   "sha256": "fc0d5ba3f4776425c2cf7052ee1a7bd122a4a42ebeeb4218e04e2b2ba31f4a4d"
  },
@@ -44736,7 +44694,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 598618,
+  "offset": 597612,
   "bytes": 12955,
   "sha256": "db19bce06f7bb0ee6ebc3edef5e2895682c207798bcb1e5c44ce39c268e81adb"
  },
@@ -44766,7 +44724,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 611573,
+  "offset": 610567,
   "bytes": 6686,
   "sha256": "50e0ce3619aa3e8fe7b00b032b5b599272ed981be39b8d256812836b9cb52534"
  },
@@ -44796,7 +44754,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 618259,
+  "offset": 617253,
   "bytes": 14418,
   "sha256": "466951c65e097fc68035f0a043e57924d6501a193d616c299e0f07f0e0a1db47"
  },
@@ -44854,7 +44812,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 632677,
+  "offset": 631671,
   "bytes": 20479,
   "sha256": "b21d206c6542454e423c34bb82b773e8212b7a6839af99b0d75a35fb58279d4e"
  },
@@ -44924,7 +44882,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 653156,
+  "offset": 652150,
   "bytes": 834,
   "sha256": "bf3f92fe570bad77141f0c2f4332c5568ab976e88d93ab080d3aefff0d6dc715"
  },
@@ -44970,7 +44928,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 653990,
+  "offset": 652984,
   "bytes": 12328,
   "sha256": "1ca111e639f6b93331c42c0c5bfb0c83646635c599b8ea218a932d973314c9ee"
  },
@@ -45014,7 +44972,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 666318,
+  "offset": 665312,
   "bytes": 1252,
   "sha256": "4b6962cbd9bcae784f9b4c746b5b16ee0986e8e6a63c7f6cb34705cdadc1942b"
  },
@@ -45036,7 +44994,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 667570,
+  "offset": 666564,
   "bytes": 9403,
   "sha256": "bd16d563b36469ba140bc11b8accc3ac52009dc1c3a8db58ff9be42473bcb943"
  },
@@ -45058,7 +45016,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 676973,
+  "offset": 675967,
   "bytes": 9403,
   "sha256": "90eccbd697276668c1e748667c62ae20f608b14d3a443c8fe8b96a4367b27a9d"
  },
@@ -45080,7 +45038,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 686376,
+  "offset": 685370,
   "bytes": 9403,
   "sha256": "1ee112d4e93a45b551fdf5adb42984bdb3cd8ccd16e4c9d042cafa53c2334dc3"
  },
@@ -45102,7 +45060,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 695779,
+  "offset": 694773,
   "bytes": 9403,
   "sha256": "ab53c197648e1a8b27efdc24619a46868042a551e25127ad67e6b4b3778b11ae"
  },
@@ -45124,7 +45082,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 705182,
+  "offset": 704176,
   "bytes": 9403,
   "sha256": "1072e71dface4e7bb42e5f8aa752976cfb5fad95b316060568ffb70741747e7c"
  },
@@ -45168,7 +45126,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 714585,
+  "offset": 713579,
   "bytes": 4805,
   "sha256": "3ab990714de4da116b5964bc4c4e9782b6b732490d040dff12c0c9d341256e41"
  },
@@ -45214,7 +45172,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 719390,
+  "offset": 718384,
   "bytes": 2715,
   "sha256": "bd93219f0c8ca7df58c3ddc611189ab8fbdd3569c3df4518f6e8dece3ea440b0"
  },
@@ -45281,7 +45239,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 722105,
+  "offset": 721099,
   "bytes": 20479,
   "sha256": "470cc99ef8a42b3b17e28e81ed0376fee435ac89cf47cd9446cd862016947eca"
  },
@@ -45308,7 +45266,7 @@
   "has_dialogue": false,
   "sha256": "c447daf6c257008231b2d02a18daab4311194bd216ac8352a6ea06effe79a983",
   "pack": "audio/main.mp3",
-  "offset": 742584,
+  "offset": 741578,
   "bytes": 22176
  },
  "rustle": {
@@ -45369,7 +45327,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 764760,
+  "offset": 763754,
   "bytes": 13373,
   "sha256": "37444c4e7f4ae7347dbd5c647f73d3bbaf1ea202b221792c2c77d653eee70425"
  },
@@ -45415,7 +45373,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 778133,
+  "offset": 777127,
   "bytes": 14209,
   "sha256": "13737f113a8a9ce1b9cdf7b135503deb045b2af9201ea977d653699c211085ce"
  },
@@ -45426,7 +45384,7 @@
   "model_license": "Apache-2.0",
   "id": "scream2",
   "pack": "audio/main.mp3",
-  "offset": 792342,
+  "offset": 791336,
   "bytes": 14209,
   "sha256": "cad7f43e51e9dd5b276606deaaee1762776e29546fa5066ab468eac7e95252c7"
  },
@@ -45448,7 +45406,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 806551,
+  "offset": 805545,
   "bytes": 13373,
   "sha256": "e07543b51d3411c169b72af7360b36dd0688a91bc194c84f82fbcdf1581e722e"
  },
@@ -45470,7 +45428,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 819924,
+  "offset": 818918,
   "bytes": 13373,
   "sha256": "ebacf479659331a9942f74020e01dc01acc3570bfdd46a5502e40c915b33a0e4"
  },
@@ -45503,7 +45461,7 @@
   "has_dialogue": false,
   "sha256": "ee3f2de5736379c3e0e9938dcc57bbfca2a558884442628b466aa906090b4976",
   "pack": "audio/main.mp3",
-  "offset": 833297,
+  "offset": 832291,
   "bytes": 3696
  },
  "sock": {
@@ -45529,7 +45487,7 @@
   "has_dialogue": false,
   "sha256": "084e4a08ad4984f1af16602e001174adbed23bcc11f8b4c1d68a342244d34094",
   "pack": "audio/main.mp3",
-  "offset": 836993,
+  "offset": 835987,
   "bytes": 3696
  },
  "spark": {
@@ -45550,7 +45508,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 840689,
+  "offset": 839683,
   "bytes": 2924,
   "sha256": "49bce708e9b41f502c7fd07e7947bc91836cd43704a3eba03c9302c0dce6bc4d"
  },
@@ -45577,7 +45535,7 @@
   "has_dialogue": false,
   "sha256": "db46480a98c14a278e021d92d1efadb96757e5ed91d44e0e4940d302507dba40",
   "pack": "audio/main.mp3",
-  "offset": 843613,
+  "offset": 842607,
   "bytes": 3360
  },
  "stamp": {
@@ -45620,7 +45578,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 846973,
+  "offset": 845967,
   "bytes": 1879,
   "sha256": "960db7ba78329a344b6a0aed9f88340a403b65cbb17aea420088394570ae0c50"
  },
@@ -45647,7 +45605,7 @@
   "has_dialogue": false,
   "sha256": "3e337c7564808631def51788363c05f43e4176e26288e279202a61873ff1813d",
   "pack": "audio/main.mp3",
-  "offset": 848852,
+  "offset": 847846,
   "bytes": 4368
  },
  "stepm": {
@@ -45673,7 +45631,7 @@
   "has_dialogue": false,
   "sha256": "7c9ca75b508ae765cb96100ae0e9961d5171c90e82a2badfa88daf2579c4c34f",
   "pack": "audio/main.mp3",
-  "offset": 853220,
+  "offset": 852214,
   "bytes": 4368
  },
  "suits": {
@@ -45722,7 +45680,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 857588,
+  "offset": 856582,
   "bytes": 8567,
   "sha256": "32d2d869ae011c4acd2245dd1ff53222f14df5371fc01667fcebf7522573310a"
  },
@@ -45749,7 +45707,7 @@
   "has_dialogue": false,
   "sha256": "4524523b87cfa96966b0ca3cfdd5da36030be33e5ed6ab61a2c9868930503c79",
   "pack": "audio/main.mp3",
-  "offset": 866155,
+  "offset": 865149,
   "bytes": 2688
  },
  "swoosh2": {
@@ -45775,7 +45733,7 @@
   "has_dialogue": false,
   "sha256": "f27dd6f594fd4e24dbd42d95bda6a1a444f0182cf9f9feceaa7b680de09cba16",
   "pack": "audio/main.mp3",
-  "offset": 868843,
+  "offset": 867837,
   "bytes": 2688
  },
  "thud0": {
@@ -45801,7 +45759,7 @@
   "has_dialogue": false,
   "sha256": "4ec18bfc296ed5e2667e0c657696566fab59f9a6437da71e4ef729040e53a363",
   "pack": "audio/main.mp3",
-  "offset": 871531,
+  "offset": 870525,
   "bytes": 3696
  },
  "thud1": {
@@ -45827,7 +45785,7 @@
   "has_dialogue": false,
   "sha256": "4b092a43aa0c972f2dd94c6c3b268c1dafd21508a726e306420c5f93ce4dd243",
   "pack": "audio/main.mp3",
-  "offset": 875227,
+  "offset": 874221,
   "bytes": 3696
  },
  "thud2": {
@@ -45853,7 +45811,7 @@
   "has_dialogue": false,
   "sha256": "a74edc360858ed9334637bcd119db8610eb926e7ff787d79e83a41f98d29b753",
   "pack": "audio/main.mp3",
-  "offset": 878923,
+  "offset": 877917,
   "bytes": 3696
  },
  "till": {
@@ -45914,7 +45872,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 882619,
+  "offset": 881613,
   "bytes": 11283,
   "sha256": "a7095e8f60a82755671274643afcd1ea431a2afb7507d5dd9c7e2c2b7680c0dc"
  },
@@ -45975,7 +45933,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 893902,
+  "offset": 892896,
   "bytes": 21314,
   "sha256": "a71c45032b9a2c229215fa28d48f81d5ab74be52a24d3e5ff797d1e857afd699"
  },
@@ -45996,7 +45954,7 @@
   "has_dialogue": false,
   "sha256": "c9ca3dff2e30966aea369dd5428714afe392a24e386cf0ee6ce7347f2c0d554d",
   "pack": "audio/main.mp3",
-  "offset": 915216,
+  "offset": 914210,
   "bytes": 3696
  },
  "twacks": {
@@ -46028,7 +45986,7 @@
   "has_dialogue": false,
   "sha256": "c153d528fac602e735297ccb37a5accf9a9ebaf25c9eeb52ef57f170b4f288ac",
   "pack": "audio/main.mp3",
-  "offset": 918912,
+  "offset": 917906,
   "bytes": 3696
  },
  "u_menu": {
@@ -46125,7 +46083,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 922608,
+  "offset": 921602,
   "bytes": 6477,
   "sha256": "d96af5626ffc4c11f09425497859b08582a402eee81db42e1c1c223a3cd09dbd"
  },
@@ -46147,7 +46105,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_ORIGINAL_SYNTHESIS",
   "pack": "audio/main.mp3",
-  "offset": 929085,
+  "offset": 928079,
   "bytes": 18180,
   "sha256": "610d4d7251e3879113b0f1cd79287cfc99470b53e8fffa1c9d2dba4bd2ed17fb"
  },
@@ -46174,7 +46132,7 @@
   "has_dialogue": false,
   "sha256": "39e98a6c631f7aa06a8e5d9843967fd92349b0fc90433bd6b73991d1ab474898",
   "pack": "audio/main.mp3",
-  "offset": 947265,
+  "offset": 946259,
   "bytes": 4368
  },
  "whistle": {
@@ -46205,7 +46163,7 @@
   "waveform_corrob": [],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 951633,
+  "offset": 950627,
   "bytes": 8567,
   "sha256": "c8a40fb0fa71160562aa8c04d7d1796e0a965e8cc19f11f8f0053799eb8beea3"
  },
@@ -46251,7 +46209,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 960200,
+  "offset": 959194,
   "bytes": 21105,
   "sha256": "a18051d6edca08e5ecdd56fc4cdd366ce385c647f41985d11025586d3ee0f2b0"
  },
@@ -46297,7 +46255,7 @@
   ],
   "status": "RETAIN_CC0_RECIPE",
   "pack": "audio/main.mp3",
-  "offset": 981305,
+  "offset": 980299,
   "bytes": 1461,
   "sha256": "7babc826edc1342b1f7464a4ada0f819d1fdec9c30b3d9f7879ccafd7629a08a"
  },
@@ -72212,17 +72170,17 @@
   "sha256": "4e8f2791ecf3cd3000e10cb80687d3781df164bbe79fbf1892d20c01eaad4c27"
  },
  "t_guide": {
-  "source_manifest": "guideplus-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "The little sliding click marks where the ball will land. Follow it, then stop when you hear the sparkle. The actual ball still beeps.",
   "id": "t_guide",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/guideplus.mp3",
+  "role": "coa",
+  "text": "That little sliding click is where the ball's going to land. Follow it, and stop when you hear the sparkle.",
   "offset": 0,
-  "bytes": 50832,
-  "sha256": "da10a43d7baf688122550f4fb44c4516658c4e7e35b70190896abd4e4d5e318c"
+  "bytes": 28152,
+  "sha256": "86d85609ea6e8da2717ce5e4b78b30eae1ad2e74d61b970eeb0eee0085204f23",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "t_urgent": {
   "source_manifest": "guideplus-manifest.json",
@@ -72233,7 +72191,7 @@
   "text": "A quick heartbeat means the ball's about to reach you. Swing on the sharp last pulse.",
   "id": "t_urgent",
   "pack": "audio/guideplus.mp3",
-  "offset": 50832,
+  "offset": 28152,
   "bytes": 32112,
   "sha256": "da7a1054c6f8d20122d9f04c793d9cafe907de8fe0fc80a5193672652f10f18c"
  },
@@ -72246,7 +72204,7 @@
   "text": "Listen for the ball striking the side wall. Let the bounce finish, then follow the beeps and return it.",
   "id": "t_bank",
   "pack": "audio/guideplus.mp3",
-  "offset": 82944,
+  "offset": 60264,
   "bytes": 34512,
   "sha256": "fab0e4d5a63545acb34cfff1f1ce8f4661e82be722a4f08ac480767d28bed787"
  },
@@ -72256,22 +72214,22 @@
   "pack": "audio/guideplus.mp3",
   "role": "coa",
   "text": "Listen to the sparkle. On your left, the ball will go left. On your right, it'll go right. Shuffle across to choose.",
-  "offset": 117456,
+  "offset": 94776,
   "bytes": 38712,
   "sha256": "8572a71b4e824b38a21f02904d56dadf3bb47bb877dc95e41847f978c9edb7c4"
  },
  "t_quick": {
-  "source_manifest": "guideplus-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Slide towards the ball until it sparkles. It returns automatically. Swing just as it reaches you.",
   "id": "t_quick",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/guideplus.mp3",
-  "offset": 156168,
-  "bytes": 36432,
-  "sha256": "3dfd5e2427cd7ec4572f06932c82aa9c3c9bc39b6b0e0c25b0e4277e39584c0c"
+  "role": "coa",
+  "text": "Slide towards the ball until it sparkles. It'll bounce off you by itself.",
+  "offset": 133488,
+  "bytes": 25032,
+  "sha256": "471d35c007176a42df08d5fe8497d77dd27f7576b2340546c07a2e9112637199",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "cal_pick": {
   "source_manifest": "guideplus-manifest.json",
@@ -72282,7 +72240,7 @@
   "text": "Which side did that sound come from? Left or right.",
   "id": "cal_pick",
   "pack": "audio/guideplus.mp3",
-  "offset": 192600,
+  "offset": 158520,
   "bytes": 21312,
   "sha256": "baae2a562c3d3167a93946be687072bace197ef998b0603faefd9f738915b817"
  },
@@ -72295,7 +72253,7 @@
   "text": "Correct. Both sides are working.",
   "id": "cal_good",
   "pack": "audio/guideplus.mp3",
-  "offset": 213912,
+  "offset": 179832,
   "bytes": 14472,
   "sha256": "103f8efed6cf6cfaf86b211270e5bd70fba91292098d54ad0b0a34786a995b66"
  },
@@ -72308,7 +72266,7 @@
   "text": "That was the other side. Check your headphones and try again.",
   "id": "cal_bad",
   "pack": "audio/guideplus.mp3",
-  "offset": 228384,
+  "offset": 194304,
   "bytes": 20472,
   "sha256": "6cf78e152183c5994c9d2d7cedf30e4806d4147a0ef80b63d033f414fd6ffcd5"
  },
@@ -72321,7 +72279,7 @@
   "text": "Each player will hear low, high, and lined-up sounds in their own ear. Player one first, then player two. Press your swing button when you hear the sparkle.",
   "id": "cal_two",
   "pack": "audio/guideplus.mp3",
-  "offset": 248856,
+  "offset": 214776,
   "bytes": 52032,
   "sha256": "4ab58532ad056b6320046a433c1adaf18aae2c97a33e1aba39d49b8b8107dece"
  },
@@ -72334,7 +72292,7 @@
   "text": "Try that ear again.",
   "id": "cal_try",
   "pack": "audio/guideplus.mp3",
-  "offset": 300888,
+  "offset": 266808,
   "bytes": 6912,
   "sha256": "784351cd7d9158404b81d126267a5c5da747a6133b1d5bd5e8c27e82ff099edc"
  },
@@ -72347,7 +72305,7 @@
   "text": "Both players confirmed their own ear. Ready to serve.",
   "id": "cal_done",
   "pack": "audio/guideplus.mp3",
-  "offset": 307800,
+  "offset": 273720,
   "bytes": 19632,
   "sha256": "0cb73c844d304ac93e026e027b7becfdd3d1a8046f6106dfb28f561b2d878083"
  },
@@ -72360,7 +72318,7 @@
   "text": "Quick play. Straight into a match.",
   "id": "m_quick",
   "pack": "audio/guideplus.mp3",
-  "offset": 327432,
+  "offset": 293352,
   "bytes": 11712,
   "sha256": "961edc8738769c7176d426416ce22fac0c65819694d3561e9e7f5416c0580fee"
  },
@@ -72373,7 +72331,7 @@
   "text": "Practice. Learn and improve without a tournament.",
   "id": "m_practice",
   "pack": "audio/guideplus.mp3",
-  "offset": 339144,
+  "offset": 305064,
   "bytes": 17232,
   "sha256": "28041b1fb49774c3cbe614af2a78f3d903814300821643738052c32935faff7c"
  },
@@ -72386,7 +72344,7 @@
   "text": "Advanced paddle school.",
   "id": "m_advanced",
   "pack": "audio/guideplus.mp3",
-  "offset": 356376,
+  "offset": 322296,
   "bytes": 8472,
   "sha256": "ddbf03e0a52af4ca25af1344944d678372d5b74962bf05285b6cbc92da46a15a"
  },
@@ -72399,7 +72357,7 @@
   "text": "Headphone and two player calibration.",
   "id": "m_cal",
   "pack": "audio/guideplus.mp3",
-  "offset": 364848,
+  "offset": 330768,
   "bytes": 13272,
   "sha256": "731eecef6d2ce5f9ee4b594712c33ae6bda6d26caf47cf4b92947a157f356fd7"
  },
@@ -72412,438 +72370,438 @@
   "text": "We're out! I can smell chips! We did it! I'd hug you, but I've no arms. Yet.",
   "id": "b_end_dialogue",
   "pack": "audio/guideplus.mp3",
-  "offset": 378120,
+  "offset": 344040,
   "bytes": 37272,
   "sha256": "55f590ff6c38613cfd9e23f63436be6a9857642466c2ed8e05ca794d8bcabc34"
  },
  "phase_far_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Hear the sheep. Return away from it.",
   "id": "phase_far_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
+  "role": "coa",
+  "text": "Listen for the sheep, and hit it the other way.",
   "offset": 0,
-  "bytes": 12432,
-  "sha256": "5bee6ab395abe9f018031b20f97f9b5f32b5ced03a7718dd0e96ea2e92c71f09"
+  "bytes": 14352,
+  "sha256": "c5e4f27380265cf6b60352a9506b75a251a57357d1f08a4074c60e78578b71e1",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_far_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Follow the sheep\u2019s deflected landing sound.",
   "id": "phase_far_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 12432,
-  "bytes": 15672,
-  "sha256": "81c3d7e428f4009dcf77e52efc9d429d732d44df52af69297c1c871f1ead2f56"
+  "role": "coa",
+  "text": "If it clips a sheep, listen for where it lands.",
+  "offset": 14352,
+  "bytes": 15312,
+  "sha256": "db7894ecb9e1934b2f88bffb5b894bd4c52b176316e805d7723e0675c7194f57",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_far_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Place a controlled return beyond the sheep.",
   "id": "phase_far_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 28104,
-  "bytes": 10512,
-  "sha256": "2e9744138aae49c92120a1aac59aac21edddd9df69304eed6397816f8c7fefb1"
+  "role": "coa",
+  "text": "Nice and steady. Get it past the sheep.",
+  "offset": 29664,
+  "bytes": 13632,
+  "sha256": "7a7eafded900e32a576f6dc9b2ff57259d0890a1421ccdf29a8b63b7948b0d9c",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_mau_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Release early to stop the buttery drift.",
   "id": "phase_mau_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 38616,
-  "bytes": 11232,
-  "sha256": "bfbbc2193101bc4f5c678a125982704dcda165f7eba02120d58017a9b375abc5"
+  "role": "coa",
+  "text": "Let go early. You'll slide on the butter.",
+  "offset": 43296,
+  "bytes": 14112,
+  "sha256": "b54250f2013a650ff226e63b20876b5a72c929f1fe9f94b801c9aaf84e8bb495",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_mau_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Maureen aims opposite. Shift early to intercept.",
   "id": "phase_mau_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 49848,
-  "bytes": 18432,
-  "sha256": "5bbf3296a25d5f427e0889a8113237fc5fa19794a336b3cd47d46b2d25193824"
+  "role": "coa",
+  "text": "She's sending it away from you now. Get moving early.",
+  "offset": 57408,
+  "bytes": 16392,
+  "sha256": "c94edbfc682015f8f87e6357d01a35b049797d22bed100c0312f3395eb6a7a68",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_mau_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Stop early, then place your return.",
   "id": "phase_mau_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 68280,
-  "bytes": 12072,
-  "sha256": "1b40496dcd1ed161813c9c5d4474b6b87377f4c0a842432b0ad1bc3af601e8a3"
+  "role": "coa",
+  "text": "Stop early, then pick your spot.",
+  "offset": 73800,
+  "bytes": 9552,
+  "sha256": "eadd4353049bd0813744a853ac0da7206b005c0c1c6c863938712ba04ada869c",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_sla_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Every third return earns a turbo coin.",
   "id": "phase_sla_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 80352,
-  "bytes": 16032,
-  "sha256": "641931ee60b0ce73b2989966912946053979f87256eb85086b4796e7d86c3fd8"
+  "role": "coa",
+  "text": "Every third shot, he buys himself a turbo.",
+  "offset": 83352,
+  "bytes": 16392,
+  "sha256": "2bf4055150270bc75f78b03a6e37a0d6cd234986fe5b95746696488ccf68d716",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_sla_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Hear the coin? Prepare for a faster return.",
   "id": "phase_sla_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 96384,
-  "bytes": 16512,
-  "sha256": "078b0f38309fcd5fa24c556b88787884cc108f949a8caa924ab1bb1d8e497eb9"
+  "role": "coa",
+  "text": "Hear that coin? Here comes a fast one.",
+  "offset": 99744,
+  "bytes": 11832,
+  "sha256": "8e0407de0f5799ee6a5ede54585a8d907638797974158e96bd6d11fede80070f",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_sla_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Smash into an open corner.",
   "id": "phase_sla_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 112896,
-  "bytes": 11712,
-  "sha256": "98a59d540efcf38011261ecd39db70fad78935c9dbfa3fcadc68b5e289b071ee"
+  "role": "coa",
+  "text": "He's stood on one side. Hit it to the other.",
+  "offset": 111576,
+  "bytes": 13392,
+  "sha256": "5a8b719e94871d5cacc09fbcd54cb961358d62783d1d56af1a61aca086dafa08",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_don_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Listen for the halfway gear change.",
   "id": "phase_don_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 124608,
-  "bytes": 10872,
-  "sha256": "c1921549c4dac62a55c570cadf47142493c5a156ffdac5ebee01d8e4fe988d7a"
+  "role": "coa",
+  "text": "Listen out. It changes gear halfway.",
+  "offset": 124968,
+  "bytes": 11592,
+  "sha256": "3f57af87b44cd5da2e256e01d754e17d26f25bce82eb320f61d1aad8d0960e45",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_don_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "The clunk changes speed. Adjust your timing.",
   "id": "phase_don_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 135480,
-  "bytes": 18072,
-  "sha256": "e4aa6f004c76f3254a8a53580754de4bc061c1df69464884d40116cdf57fb6d8"
+  "role": "coa",
+  "text": "Hear that clunk? It's changed speed.",
+  "offset": 136560,
+  "bytes": 13512,
+  "sha256": "a6b4c28b32fb82c63da513708734ff10a4bd8ee34112bda2f7c84b9b35c023b8",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_don_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Find the landing. Wait for the timing cue.",
   "id": "phase_don_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 153552,
-  "bytes": 13272,
-  "sha256": "93c0823be37f1f779377bda4bdeb70425f440a752ced67bc3ae368a669f39206"
+  "role": "coa",
+  "text": "Don't rush. Wait and hear where it's landing.",
+  "offset": 150072,
+  "bytes": 16992,
+  "sha256": "b2b824ccaf3e69a73572d21c22a83cb790a7687fbbc0fd7f6bb8743970cb7b1c",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_meg_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Aim through the rattling gap.",
   "id": "phase_meg_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 166824,
-  "bytes": 9672,
-  "sha256": "96ceb1a256a2addca4634e294a0548e02ab7daa72db0258f89723292811a3684"
+  "role": "coa",
+  "text": "Hear that rattle? That's the gap. Hit it there.",
+  "offset": 167064,
+  "bytes": 15792,
+  "sha256": "aa04b0120b65549e294ff40228c50169afd8d804a09e88d4da72fda035870424",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_meg_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "The gap moves. Listen again.",
   "id": "phase_meg_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 176496,
-  "bytes": 13632,
-  "sha256": "bd168ef63587c059286926a1bd8c06fef15302388ea2e320a65848152236ac37"
+  "role": "coa",
+  "text": "His gap's moved. Listen for it again.",
+  "offset": 182856,
+  "bytes": 16272,
+  "sha256": "acc8ae0215f44f93c7c86c62918d0d76e05bf65c9c4d439bd2dd6bbf1efc804a",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_meg_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Place a clean smash through the gap.",
   "id": "phase_meg_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 190128,
-  "bytes": 9312,
-  "sha256": "fb9fbd7de37b51a5f41560e087e6a1b628033cafc6dcd914bafbc76d7cbdda21"
+  "role": "coa",
+  "text": "Same again. Straight through the gap.",
+  "offset": 199128,
+  "bytes": 13392,
+  "sha256": "0b490ec6898a755b29340bb5a1f6ef7130b1ea2d72857d530223ec099f1adcb6",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_sis_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Bell means quiet return. Trust the landing cue.",
   "id": "phase_sis_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 199440,
-  "bytes": 18072,
-  "sha256": "588b854cec63d93d119e25d95f1f2b7c99cc043c86892eea6af28a66244d2514"
+  "role": "coa",
+  "text": "When the bell goes, the ball goes quiet. Remember where it was heading.",
+  "offset": 212520,
+  "bytes": 21192,
+  "sha256": "9f24fbea1fa6c1a9e07ff10bffb86f5d721a0590711b5abd3d6f764a2431cbde",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_sis_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Quiet returns now. Locate the real ball.",
   "id": "phase_sis_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 217512,
-  "bytes": 15312,
-  "sha256": "3516a34cd0e2ade09a379739dcaa3d79b40ee08a1ee70aa8b392c80f94502348"
+  "role": "coa",
+  "text": "It'll go quiet more often now. Hold your nerve.",
+  "offset": 233712,
+  "bytes": 14112,
+  "sha256": "907aa6cef70f3298ec1ef7cdcf584da4b17a691a422bbb86603f5ff366f12d9a",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_sis_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Settle on the landing, then time your smash.",
   "id": "phase_sis_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 232824,
-  "bytes": 14472,
-  "sha256": "68e33cc2424dbaf5c05d309e16d9339fe1054460903c72527a93ce59331075a7"
+  "role": "coa",
+  "text": "Get to where it's landing, and stay there.",
+  "offset": 247824,
+  "bytes": 13152,
+  "sha256": "a3086dfac903a28a84fe4adaa9d24b34031b0ef7beb7de700c87043c29a224c4",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_off_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Two pitches. Attend to the nearer landing.",
   "id": "phase_off_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 247296,
-  "bytes": 16032,
-  "sha256": "18f391e16cd2d4758da7c2e99ea889fbf5b26587ff4e2d94340ddc85396f141b"
+  "role": "coa",
+  "text": "Two balls. Get the nearest one first.",
+  "offset": 260976,
+  "bytes": 12432,
+  "sha256": "c53d8abac001b8c9f9da04deb893683df44f93b9c6ef4b1fd6d7c2e4b7c6c7b3",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_off_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Whistle means search. Resume when the sound returns.",
   "id": "phase_off_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 263328,
-  "bytes": 15672,
-  "sha256": "f8cd82f8f2547b2bcb4cf4dc32fc209fb02569478090767160c9603384ae76e7"
+  "role": "coa",
+  "text": "Hear a whistle? They're searching it. Wait.",
+  "offset": 273408,
+  "bytes": 12912,
+  "sha256": "d2d72e2713aa15ce79815d31389b69e3c65096a7887f24e23d90a006d091bc13",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_off_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Hold position through the search, then listen again.",
   "id": "phase_off_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 279000,
-  "bytes": 12072,
-  "sha256": "c303ec3494294e8ec6262a8d0be6ebffb4e8883b87bb7f9b9533e675954fbb86"
+  "role": "coa",
+  "text": "When they stop it, stay where you are. It's coming back.",
+  "offset": 286320,
+  "bytes": 16872,
+  "sha256": "a6537cd70dcdec5006f2e60f34dd3cd0d1f8f9750b1609e0b9f89d05c9442eb1",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_dir_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Ignore hollow fakes. Follow the real ball.",
   "id": "phase_dir_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 291072,
-  "bytes": 16512,
-  "sha256": "f212a1e1a77fbb4a4e327d4c6b7ffe2db0bd52c20e72222eba955664566aded4"
+  "role": "coa",
+  "text": "The hollow ones are fake. Go for the real one.",
+  "offset": 303192,
+  "bytes": 12312,
+  "sha256": "42607e7ef39d4f91e515f80b5307fcdc5b4faedf4ef84039afe026235bee1f09",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_dir_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Two hollow decoys now. Ignore both.",
   "id": "phase_dir_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 307584,
-  "bytes": 15312,
-  "sha256": "ada7764fad9f88d235be1cbaf1c1cb2c7ce3ea540952ecedac42cbf423a92032"
+  "role": "coa",
+  "text": "Two fakes now. Ignore the pair of them.",
+  "offset": 315504,
+  "bytes": 13752,
+  "sha256": "41aa08cc3abef76c3ddc559a1fe5c7b8e1d3226447eef9ecf26b89a389f08afa",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_dir_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Trust the real landing, never the consultant.",
   "id": "phase_dir_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 322896,
-  "bytes": 12912,
-  "sha256": "f964bcfb24a0963692967da91028e873c40fe273a9501192b1d60e849e0c5a45"
+  "role": "coa",
+  "text": "Never mind the consultants. Where's the ball?",
+  "offset": 329256,
+  "bytes": 14112,
+  "sha256": "322cef50541fcf250114960c97004445477370301ce6995ad46dbbb7126b5922",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_mum_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Mother may lie. Trust the ball.",
   "id": "phase_mum_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 335808,
-  "bytes": 13632,
-  "sha256": "b764ff4456f8ecd52cd831967d9cfb5a541842195947264aba0240a229deacf5"
+  "role": "coa",
+  "text": "Your mum might be fibbing. Trust the ball.",
+  "offset": 343368,
+  "bytes": 14952,
+  "sha256": "cce6eb67448a6187ba930aee5ec5ab1776f2dac699a5776fe131683a303efe49",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_mum_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Ignore Mother. Follow the real landing.",
   "id": "phase_mum_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 349440,
-  "bytes": 13632,
-  "sha256": "d9f7a2a525fde5b4850b3cdc3ce62bbdd9039885db3f8c4a50823203f835bd9d"
+  "role": "coa",
+  "text": "Don't listen to your mum. Listen to the ball.",
+  "offset": 358320,
+  "bytes": 15312,
+  "sha256": "cbc08469ab41d6e5f2e96b32ff90cdfbb544ae3b30d7fbc1100795951804361f",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_mum_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Choose your own return. Ignore her voice.",
   "id": "phase_mum_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 363072,
-  "bytes": 14112,
-  "sha256": "b936646179e187be96fabd40fbd3d78b90fe7c8c664d77495b7bfd7ed28fead8"
+  "role": "coa",
+  "text": "Never mind what she says. You pick where it goes.",
+  "offset": 373632,
+  "bytes": 17112,
+  "sha256": "8935eacb4414eca56c64466c4b4754c0b7f22fedda2ab986257a3b90fadeb3d7",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_emp_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Learn his placement before the rules change.",
   "id": "phase_emp_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 377184,
-  "bytes": 11232,
-  "sha256": "41d68aae967939b7f2e4fa94895b2b67b6c4104c12a38563a556387acb0a98b8"
+  "role": "coa",
+  "text": "Learn where he likes to hit it, before he starts changing the rules.",
+  "offset": 390744,
+  "bytes": 20472,
+  "sha256": "e3c27fd779b6b06f0a08901880a09f01b73f0ae753ca15841c45ea1fd8adf315",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_emp_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Hear each decree. Controls may reverse.",
   "id": "phase_emp_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 388416,
-  "bytes": 16032,
-  "sha256": "fb2855bce0f5387bae86f2a37637b106166f01d7b82a183cc84cae5fa6f52ab2"
+  "role": "coa",
+  "text": "Listen to what he says. Left might be right.",
+  "offset": 411216,
+  "bytes": 15432,
+  "sha256": "96c61ddeedf7b3268ccba4dc35ee9dd88823bd127d099a3e86ca0e2f7ab11220",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_emp_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "The horse is quicker. Open the opposite corner.",
   "id": "phase_emp_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 404448,
-  "bytes": 14832,
-  "sha256": "7fd332d243c255eb663737c645c9b71e3a8f652149a7cff2fb94dff0ded4f923"
+  "role": "coa",
+  "text": "That horse is quick. Hit it where he isn't.",
+  "offset": 426648,
+  "bytes": 12672,
+  "sha256": "46815bc53ffd27c7eb68972e6707261e3ea7a143200842b9276a550614253462",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_cln_0": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Listen for each rule change.",
   "id": "phase_cln_0",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 419280,
-  "bytes": 8112,
-  "sha256": "bc3fd976740d14839adfadce8e977df2dfb0219c4d62c4c15f4029cea546becd"
+  "role": "coa",
+  "text": "He keeps changing it. Listen for what's next.",
+  "offset": 439320,
+  "bytes": 16752,
+  "sha256": "1e65d8f8366a593f3cfcc39b45a1ac63958625535502ad9101e13d425bb74098",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_cln_1": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Adapt to the rule, then place your return.",
   "id": "phase_cln_1",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 427392,
-  "bytes": 13272,
-  "sha256": "25d44e6730b039dd6853a960017aeeee6bca6169ca5eb87636936b8dfc22555a"
+  "role": "coa",
+  "text": "New trick. Get used to it, then have a go at him.",
+  "offset": 456072,
+  "bytes": 14592,
+  "sha256": "71477934908128f87a523fe03e0ac40654318a5d08c2aaa504a1d64217e29bba",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "phase_cln_2": {
-  "source_manifest": "phasecoach-manifest.json",
-  "class": "original Qwen VoiceDesign dialogue",
-  "voice_model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
-  "model_license": "Apache-2.0",
-  "role": "coa",
-  "text": "Smash on the cue once lined up.",
   "id": "phase_cln_2",
+  "class": "original Qwen VoiceDesign dialogue",
   "pack": "audio/phasecoach.mp3",
-  "offset": 440664,
-  "bytes": 11232,
-  "sha256": "d9066433d6d9e26508cc77664f9e7b17bdb85b653366243c69a58d103287694d"
+  "role": "coa",
+  "text": "Get in its way, then hit it where he isn't.",
+  "offset": 470664,
+  "bytes": 13152,
+  "sha256": "5c7bfa7329496732b71ad5210be052900f2dded4e40a44d9412bec8a1546a73d",
+  "source_manifest": "coachtips-manifest.json",
+  "voice_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_license": "Apache-2.0"
  },
  "m_online": {
   "class": "original Qwen VoiceDesign dialogue",
@@ -73264,7 +73222,7 @@
   "has_dialogue": false,
   "sha256": "ded152088168679f6538fb26a2bad4de2e9646d553487da2b1d7519a34eaaf72",
   "pack": "audio/main.mp3",
-  "offset": 982766,
+  "offset": 981760,
   "bytes": 3696
  },
  "thud1_v1": {
@@ -73290,7 +73248,7 @@
   "has_dialogue": false,
   "sha256": "a1b7a5fc0b4d8adb44abc8a652c6dba21146fe461f706b1f73d435504437364f",
   "pack": "audio/main.mp3",
-  "offset": 986462,
+  "offset": 985456,
   "bytes": 3696
  },
  "thud2_v1": {
@@ -73316,7 +73274,7 @@
   "has_dialogue": false,
   "sha256": "7b1b150823791f8f144e975d77b8bc1be071dc0dfac3f2c2eca096ddb3f7cbe2",
   "pack": "audio/main.mp3",
-  "offset": 990158,
+  "offset": 989152,
   "bytes": 3696
  },
  "sock_v1": {
@@ -73342,7 +73300,7 @@
   "has_dialogue": false,
   "sha256": "1ad3c20803ef9cc53c2c393da2055c0fdade6b47d95b64d37977a07b69939b74",
   "pack": "audio/main.mp3",
-  "offset": 993854,
+  "offset": 992848,
   "bytes": 3696
  },
  "sock_v2": {
@@ -73368,7 +73326,7 @@
   "has_dialogue": false,
   "sha256": "5a745eb32e4bb420b47b1567659979b961c904049739ea419511f0769e6d3611",
   "pack": "audio/main.mp3",
-  "offset": 997550,
+  "offset": 996544,
   "bytes": 3696
  },
  "twack_v1": {
@@ -73388,7 +73346,7 @@
   "has_dialogue": false,
   "sha256": "1843f4048b8cfcb8c22c64d6fb7f0e1c067fea5c8bb6d65f49ca44ef3a103b8b",
   "pack": "audio/main.mp3",
-  "offset": 1001246,
+  "offset": 1000240,
   "bytes": 3696
  },
  "twack_v2": {
@@ -73408,7 +73366,7 @@
   "has_dialogue": false,
   "sha256": "ae84e8bd81200f621268ad3b62112ae304f54b8469888be9f9cbe71f77058b4f",
   "pack": "audio/main.mp3",
-  "offset": 1004942,
+  "offset": 1003936,
   "bytes": 3696
  },
  "twack_v3": {
@@ -73428,7 +73386,7 @@
   "has_dialogue": false,
   "sha256": "23b620dfd8f6d8c53754ba0e17fb6f7112852a72a297a1c1daa173ca39fc3031",
   "pack": "audio/main.mp3",
-  "offset": 1008638,
+  "offset": 1007632,
   "bytes": 3696
  },
  "twack_v4": {
@@ -73448,7 +73406,7 @@
   "has_dialogue": false,
   "sha256": "aeb8373d6ecf7c38109c61178bdeee3ac026c2e847259e39502da7d2fdc5dfa4",
   "pack": "audio/main.mp3",
-  "offset": 1012334,
+  "offset": 1011328,
   "bytes": 3696
  },
  "twacks_v1": {
@@ -73480,7 +73438,7 @@
   "has_dialogue": false,
   "sha256": "301b2463d27fb9fd6dc57db237538704d93ec9f8f9d3566bfa7b24386887ee04",
   "pack": "audio/main.mp3",
-  "offset": 1016030,
+  "offset": 1015024,
   "bytes": 3696
  },
  "twacks_v2": {
@@ -73512,7 +73470,7 @@
   "has_dialogue": false,
   "sha256": "05f5e39ae5be9873e4002a48a38b8e9140b9433cec79bff540ad950ea53fbec5",
   "pack": "audio/main.mp3",
-  "offset": 1019726,
+  "offset": 1018720,
   "bytes": 3696
  },
  "smash_v1": {
@@ -73544,7 +73502,7 @@
   "has_dialogue": false,
   "sha256": "3fd0e55bd41d7ca8b47d05dc71b209557312aa92d986b7145f034bac669fc08e",
   "pack": "audio/main.mp3",
-  "offset": 1023422,
+  "offset": 1022416,
   "bytes": 3696
  },
  "smash_v2": {
@@ -73576,7 +73534,7 @@
   "has_dialogue": false,
   "sha256": "56f133c8b209f3c0dd8a98b008733238e2ef4272ebb35a7d99706f8b4060cbaa",
   "pack": "audio/main.mp3",
-  "offset": 1027118,
+  "offset": 1026112,
   "bytes": 3696
  },
  "wallk_v1": {
@@ -73602,7 +73560,7 @@
   "has_dialogue": false,
   "sha256": "dc316cc769f761c69cffa7a61d84838a0bb972234e972c0db32c53d7be00ee6e",
   "pack": "audio/main.mp3",
-  "offset": 1030814,
+  "offset": 1029808,
   "bytes": 4368
  },
  "wallk_v2": {
@@ -73628,7 +73586,7 @@
   "has_dialogue": false,
   "sha256": "7a5ec2b477450afb6d81c9e84036e4d23dd48821895030f76f407e171c51aec6",
   "pack": "audio/main.mp3",
-  "offset": 1035182,
+  "offset": 1034176,
   "bytes": 4368
  },
  "bump_v1": {
@@ -73654,7 +73612,7 @@
   "has_dialogue": false,
   "sha256": "fef37c91a11e0adb612e66b467395505328b9b5d7aa57efaca765cd14014c2e8",
   "pack": "audio/main.mp3",
-  "offset": 1039550,
+  "offset": 1038544,
   "bytes": 4032
  },
  "bump_v2": {
@@ -73680,7 +73638,7 @@
   "has_dialogue": false,
   "sha256": "fc7c09cf41a8ce0744428ead1b8c0cb12b5800e2112068e003a4f297f995234e",
   "pack": "audio/main.mp3",
-  "offset": 1043582,
+  "offset": 1042576,
   "bytes": 4032
  },
  "swoosh_v1": {
@@ -73706,7 +73664,7 @@
   "has_dialogue": false,
   "sha256": "71e50f5c8508e56e1914202220df3df282a9ddde12afba1d8debe532fcb0e1b4",
   "pack": "audio/main.mp3",
-  "offset": 1047614,
+  "offset": 1046608,
   "bytes": 2688
  },
  "swoosh2_v1": {
@@ -73732,7 +73690,7 @@
   "has_dialogue": false,
   "sha256": "9c64ee6726bafc31431a95b1bb5bda54e110f102574c724fe6a2d214393aefd0",
   "pack": "audio/main.mp3",
-  "offset": 1050302,
+  "offset": 1049296,
   "bytes": 2688
  },
  "shuffle": {
@@ -73758,7 +73716,7 @@
   "has_dialogue": false,
   "sha256": "16f0195988c8ce347bbe3a9611baba83f2f14935c236556c30b5a9f92161c890",
   "pack": "audio/main.mp3",
-  "offset": 1052990,
+  "offset": 1051984,
   "bytes": 4032
  },
  "shuffle_v1": {
@@ -73784,7 +73742,7 @@
   "has_dialogue": false,
   "sha256": "2cb2be8e0f443bd9dbc2a78f8d5b0a1548a3cc54ffc9eb25e14958af113893bb",
   "pack": "audio/main.mp3",
-  "offset": 1057022,
+  "offset": 1056016,
   "bytes": 4032
  },
  "shuffle_v2": {
@@ -73810,7 +73768,7 @@
   "has_dialogue": false,
   "sha256": "a81ea2c535e58a6a60ac44f54a407ad8444d43afc53c7244399b3381f8a9efbd",
   "pack": "audio/main.mp3",
-  "offset": 1061054,
+  "offset": 1060048,
   "bytes": 4032
  },
  "shuffle_v3": {
@@ -73836,7 +73794,7 @@
   "has_dialogue": false,
   "sha256": "f8b58fc3f5fec00d67af149d9332a6b9f5950d152ef4fa58fcfc17685b2518b2",
   "pack": "audio/main.mp3",
-  "offset": 1065086,
+  "offset": 1064080,
   "bytes": 4032
  },
  "shuffle_v4": {
@@ -73862,7 +73820,7 @@
   "has_dialogue": false,
   "sha256": "5176370250e718160741e9de8639c022b06bcbcc122e86eae70d737a5e499a9c",
   "pack": "audio/main.mp3",
-  "offset": 1069118,
+  "offset": 1068112,
   "bytes": 4032
  },
  "shuffle_v5": {
@@ -73888,7 +73846,7 @@
   "has_dialogue": false,
   "sha256": "b4b227636df91497ab5bf20978ca0cb4d61e0f25f3a6396cdafe99db72404975",
   "pack": "audio/main.mp3",
-  "offset": 1073150,
+  "offset": 1072144,
   "bytes": 4032
  },
  "squeak_v1": {
@@ -73914,7 +73872,7 @@
   "has_dialogue": false,
   "sha256": "e3a204f0df3bc3fb5fbec3bf3e9282c015ce6fda1993992d74221c4e0c47602d",
   "pack": "audio/main.mp3",
-  "offset": 1077182,
+  "offset": 1076176,
   "bytes": 3360
  },
  "squeak_v2": {
@@ -73940,7 +73898,7 @@
   "has_dialogue": false,
   "sha256": "1ee0a79899a767f2fe413dcc4371846476d374e52435b754138ac730aef3b8d9",
   "pack": "audio/main.mp3",
-  "offset": 1080542,
+  "offset": 1079536,
   "bytes": 3360
  },
  "squeak_v3": {
@@ -73966,7 +73924,7 @@
   "has_dialogue": false,
   "sha256": "8912b1ba257aea961a90262cdadcdea24061e4dfa223f2b51ef0adcbc07547c9",
   "pack": "audio/main.mp3",
-  "offset": 1083902,
+  "offset": 1082896,
   "bytes": 3360
  },
  "step_v1": {
@@ -73992,7 +73950,7 @@
   "has_dialogue": false,
   "sha256": "e64678d5ab844d05a300ce5c35c9b6ba34c40387665c9afa29090c4929fe0c30",
   "pack": "audio/main.mp3",
-  "offset": 1087262,
+  "offset": 1086256,
   "bytes": 4368
  },
  "step_v2": {
@@ -74018,7 +73976,7 @@
   "has_dialogue": false,
   "sha256": "b544cc7c24c81bdcf84b02a860d4a504ade188101e4f14fbbf17a1a7cee2899a",
   "pack": "audio/main.mp3",
-  "offset": 1091630,
+  "offset": 1090624,
   "bytes": 4368
  },
  "step_v3": {
@@ -74044,7 +74002,7 @@
   "has_dialogue": false,
   "sha256": "6f283f640ca1446eef1ea0a3fb1ea9b9d5571f2858f2ebb7f1f478732c37b5fc",
   "pack": "audio/main.mp3",
-  "offset": 1095998,
+  "offset": 1094992,
   "bytes": 4368
  },
  "step_v4": {
@@ -74070,7 +74028,7 @@
   "has_dialogue": false,
   "sha256": "33ed8e1a59c3e88cd2e01040da4c0fac880561f436d53bdb49efea8277918923",
   "pack": "audio/main.mp3",
-  "offset": 1100366,
+  "offset": 1099360,
   "bytes": 4368
  },
  "step_v5": {
@@ -74096,7 +74054,7 @@
   "has_dialogue": false,
   "sha256": "14abb5fe781f53d14d58eb6aa3ddefce43d7fbde8c1ca5c3f374a09921a607fb",
   "pack": "audio/main.mp3",
-  "offset": 1104734,
+  "offset": 1103728,
   "bytes": 4368
  },
  "step_v6": {
@@ -74122,7 +74080,7 @@
   "has_dialogue": false,
   "sha256": "49b7a52b204c3a08956d7544ef83834e3b7691cfd3a5ba6346f94b96117ba388",
   "pack": "audio/main.mp3",
-  "offset": 1109102,
+  "offset": 1108096,
   "bytes": 4368
  },
  "step_v7": {
@@ -74148,7 +74106,7 @@
   "has_dialogue": false,
   "sha256": "5eea50324c1e701a79f48f9015a664e895fed150a03e13e4f59b11f77512230e",
   "pack": "audio/main.mp3",
-  "offset": 1113470,
+  "offset": 1112464,
   "bytes": 4368
  },
  "wood": {
@@ -74174,7 +74132,7 @@
   "has_dialogue": false,
   "sha256": "49ff73cfa61be34482a373e67ae805cb05526d22f1e6a078f3c063c4a09fae83",
   "pack": "audio/main.mp3",
-  "offset": 1117838,
+  "offset": 1116832,
   "bytes": 4368
  },
  "wood_v1": {
@@ -74200,7 +74158,7 @@
   "has_dialogue": false,
   "sha256": "ec7df34fca599e033bf2f747bb6bfcc415294a859a4d7e451681e67b62feb00f",
   "pack": "audio/main.mp3",
-  "offset": 1122206,
+  "offset": 1121200,
   "bytes": 4368
  },
  "wood_v2": {
@@ -74226,7 +74184,7 @@
   "has_dialogue": false,
   "sha256": "9b739e298bec8516267f8d6c11e0afbd5f94b4a637f9b88db6771993230ce267",
   "pack": "audio/main.mp3",
-  "offset": 1126574,
+  "offset": 1125568,
   "bytes": 4368
  },
  "wood_v3": {
@@ -74252,7 +74210,7 @@
   "has_dialogue": false,
   "sha256": "17179dc3d887d6ec97af95547e5a43b33f5bfa555a761b4e14ca9ef1f523162c",
   "pack": "audio/main.mp3",
-  "offset": 1130942,
+  "offset": 1129936,
   "bytes": 4368
  },
  "wood_v4": {
@@ -74278,7 +74236,7 @@
   "has_dialogue": false,
   "sha256": "94e4eaae04ad6bd8e4ee45b4df8a3d750865fe631519d28a362005165ff28290",
   "pack": "audio/main.mp3",
-  "offset": 1135310,
+  "offset": 1134304,
   "bytes": 4368
  },
  "rug": {
@@ -74304,7 +74262,7 @@
   "has_dialogue": false,
   "sha256": "6f6d9670a40391bedc7f500d4bfc494cff45a7d2fcdbf2d8c104c6158b5941e9",
   "pack": "audio/main.mp3",
-  "offset": 1139678,
+  "offset": 1138672,
   "bytes": 4368
  },
  "rug_v1": {
@@ -74330,7 +74288,7 @@
   "has_dialogue": false,
   "sha256": "1c8115d2b584ae46d4a843f4cacfdba2e2f9950819749a0db1df1844e6b45cfb",
   "pack": "audio/main.mp3",
-  "offset": 1144046,
+  "offset": 1143040,
   "bytes": 4368
  },
  "rug_v2": {
@@ -74356,7 +74314,7 @@
   "has_dialogue": false,
   "sha256": "21dd2fa0d0bbca13e52f2329e7b3525bae25cf1b26e984f79056c726d70e788b",
   "pack": "audio/main.mp3",
-  "offset": 1148414,
+  "offset": 1147408,
   "bytes": 4368
  },
  "rug_v3": {
@@ -74382,7 +74340,7 @@
   "has_dialogue": false,
   "sha256": "2b135bddc37a85febc66a6d516b92c59083e5a8387e671afa68ca229b924a7d2",
   "pack": "audio/main.mp3",
-  "offset": 1152782,
+  "offset": 1151776,
   "bytes": 4368
  },
  "rug_v4": {
@@ -74408,7 +74366,7 @@
   "has_dialogue": false,
   "sha256": "0f89b386a5adb3c50a26fef1db24fa323c684227b8c9d0e2cf7591cae98c3a32",
   "pack": "audio/main.mp3",
-  "offset": 1157150,
+  "offset": 1156144,
   "bytes": 4368
  },
  "steel": {
@@ -74434,7 +74392,7 @@
   "has_dialogue": false,
   "sha256": "0932e3feb0c7a409184f62d17dfeabce87242adfda9ff513551440ade5279d49",
   "pack": "audio/main.mp3",
-  "offset": 1161518,
+  "offset": 1160512,
   "bytes": 4368
  },
  "steel_v1": {
@@ -74460,7 +74418,7 @@
   "has_dialogue": false,
   "sha256": "f1fbc64e94b2d66b635a27802d70c7537420cd79fa1bf50ea55ff5d952cf7c39",
   "pack": "audio/main.mp3",
-  "offset": 1165886,
+  "offset": 1164880,
   "bytes": 4368
  },
  "steel_v2": {
@@ -74486,7 +74444,7 @@
   "has_dialogue": false,
   "sha256": "9f5fe2c9cfa605ee096743f993e581644b69d967016ae35a67fa2933a7a595e1",
   "pack": "audio/main.mp3",
-  "offset": 1170254,
+  "offset": 1169248,
   "bytes": 4368
  },
  "steel_v3": {
@@ -74512,7 +74470,7 @@
   "has_dialogue": false,
   "sha256": "e8e0bf98f8f5ec97184c5b99f7d5d05dc27b75932fb8dea67851fe66ad33aeaf",
   "pack": "audio/main.mp3",
-  "offset": 1174622,
+  "offset": 1173616,
   "bytes": 4368
  },
  "steel_v4": {
@@ -74538,7 +74496,7 @@
   "has_dialogue": false,
   "sha256": "aa890efb969e16d0e4ee5165b35fd0da677702f7e533cc5f557673ebd4958eba",
   "pack": "audio/main.mp3",
-  "offset": 1178990,
+  "offset": 1177984,
   "bytes": 4368
  },
  "stepm_v1": {
@@ -74564,7 +74522,7 @@
   "has_dialogue": false,
   "sha256": "5db3862be984671c719098a86b80f38a72aae127ffcf458a1bdd744a087d2a6b",
   "pack": "audio/main.mp3",
-  "offset": 1183358,
+  "offset": 1182352,
   "bytes": 4368
  },
  "stepm_v2": {
@@ -74590,7 +74548,7 @@
   "has_dialogue": false,
   "sha256": "b2ddcbe18abe7fa923adedb76ea2fbfebc4418827ae564cee9a838cbef176032",
   "pack": "audio/main.mp3",
-  "offset": 1187726,
+  "offset": 1186720,
   "bytes": 4368
  },
  "stepm_v3": {
@@ -74616,7 +74574,7 @@
   "has_dialogue": false,
   "sha256": "c67fed611bf0a883c39a3cd12966815d2af7f493a08ca34e22bc42e85c3c44b6",
   "pack": "audio/main.mp3",
-  "offset": 1192094,
+  "offset": 1191088,
   "bytes": 4368
  },
  "room_gate": {
@@ -74903,29 +74861,19 @@
  },
  "room_keys": {
   "id": "room_keys",
-  "description": "A keyring changes hands.",
-  "duration_seconds": 1.045979,
-  "class": "Edited CC0 location effects",
-  "source_manifest": "rights/places-sources.json",
-  "sources": [
-   {
-    "id": "opengameart/chain-1",
-    "start": 0.014,
-    "length": 0.91,
-    "rate": 0.87,
-    "delay": 0,
-    "trim_db": 0,
-    "band_hz": [
-     180,
-     10900
-    ]
-   }
-  ],
-  "has_dialogue": false,
-  "sha256": "be56d7ef4ee2a2449d1546c41e0c0f7f3072180662db40d76e54ed9c7611f6e0",
+  "class": "CC0 field recording",
   "pack": "audio/places.mp3",
   "offset": 157920,
-  "bytes": 15456
+  "bytes": 9216,
+  "sha256": "473a086172075dba7949d9bff4155404ce7c542e3fd7ff78e22018eb7de08881",
+  "source_manifest": "field-recordings.json",
+  "sources": [
+   {
+    "link": "https://freesound.org/people/lolamadeus/sounds/157916/",
+    "by": "lolamadeus",
+    "licence": "CC0 1.0"
+   }
+  ]
  },
  "room_turn": {
   "id": "room_turn",
@@ -74950,7 +74898,7 @@
   "has_dialogue": false,
   "sha256": "690b920cc398ea2e5ac192a1f5973569e2d3be317eba2c40b5654c87d51dbe5b",
   "pack": "audio/places.mp3",
-  "offset": 173376,
+  "offset": 167136,
   "bytes": 16464
  },
  "room_loose": {
@@ -74976,7 +74924,7 @@
   "has_dialogue": false,
   "sha256": "bbe205ac7c6da1bb9eb2d95bc3edfa61023e5377a7b56d8eb1535eaeb72ad485",
   "pack": "audio/places.mp3",
-  "offset": 189840,
+  "offset": 183600,
   "bytes": 15456
  },
  "room_motor": {
@@ -75002,7 +74950,7 @@
   "has_dialogue": false,
   "sha256": "abe4418ea03a172cb17f01c49973167d9b5cb8b09b0e21f7c70a34040c7b1a72",
   "pack": "audio/places.mp3",
-  "offset": 205296,
+  "offset": 199056,
   "bytes": 37296
  },
  "room_wet0": {
@@ -75040,7 +74988,7 @@
   "has_dialogue": false,
   "sha256": "ebbf3f78894673452fdefb328cf8b7a66af124409136af96c357438f3ec0701a",
   "pack": "audio/places.mp3",
-  "offset": 242592,
+  "offset": 236352,
   "bytes": 7728
  },
  "room_wet1": {
@@ -75078,7 +75026,7 @@
   "has_dialogue": false,
   "sha256": "13477df4a3dfb8dfc58e9b0d2d40c4f9a4b8131f32799d6e5b69879ea72d4629",
   "pack": "audio/places.mp3",
-  "offset": 250320,
+  "offset": 244080,
   "bytes": 7728
  },
  "room_wet2": {
@@ -75116,7 +75064,7 @@
   "has_dialogue": false,
   "sha256": "3a4152ea96c38bae43898f63549994f1ca4c02b61e0ccc9b5b814afb428026be",
   "pack": "audio/places.mp3",
-  "offset": 258048,
+  "offset": 251808,
   "bytes": 7728
  },
  "room_wet3": {
@@ -75154,7 +75102,7 @@
   "has_dialogue": false,
   "sha256": "c961411b4c4d1964b755cb024b011dcc5570db7c0f2936f0809035e232cc9540",
   "pack": "audio/places.mp3",
-  "offset": 265776,
+  "offset": 259536,
   "bytes": 7728
  },
  "room_seep": {
@@ -75180,7 +75128,7 @@
   "has_dialogue": false,
   "sha256": "14a25bdbe643700a78962bc4890a682f171a091a051d7564f55d7f616631c4d9",
   "pack": "audio/places.mp3",
-  "offset": 273504,
+  "offset": 267264,
   "bytes": 26544
  },
  "room_match": {
@@ -75206,7 +75154,7 @@
   "has_dialogue": false,
   "sha256": "4c6521c8c6895dea49637d084b09efa0bc1689dd999f6a2b1bf3e4e233e67a8f",
   "pack": "audio/places.mp3",
-  "offset": 300048,
+  "offset": 293808,
   "bytes": 13776
  },
  "room_flame": {
@@ -75232,7 +75180,7 @@
   "has_dialogue": false,
   "sha256": "cdb21b3aa2622be5ae6826ac0bd1ee0086250adccf5fa2bb81ecd7f67c1306c2",
   "pack": "audio/places.mp3",
-  "offset": 313824,
+  "offset": 307584,
   "bytes": 23856
  },
  "room_hymnal": {
@@ -75270,7 +75218,7 @@
   "has_dialogue": false,
   "sha256": "a5387fc6b6f5702a12975c7120c9c169948c35c9295582ed858d622ec62d748f",
   "pack": "audio/places.mp3",
-  "offset": 337680,
+  "offset": 331440,
   "bytes": 15792
  },
  "room_shut": {
@@ -75296,7 +75244,7 @@
   "has_dialogue": false,
   "sha256": "5fbfabf4db4258f91ac64326c1088ec3ba38030befaaeb48214eded180589a83",
   "pack": "audio/places.mp3",
-  "offset": 353472,
+  "offset": 347232,
   "bytes": 4368
  },
  "room_paper": {
@@ -75322,7 +75270,7 @@
   "has_dialogue": false,
   "sha256": "70471235018be49ad7ff693ffee0036ff996ef15dd5266db5eec81a6c1d844b8",
   "pack": "audio/places.mp3",
-  "offset": 357840,
+  "offset": 351600,
   "bytes": 12096
  },
  "room_pass": {
@@ -75348,7 +75296,7 @@
   "has_dialogue": false,
   "sha256": "c76ccf0322c849fbb597105427d17be9fa4659d4d288372d7c1d1a7145b0713a",
   "pack": "audio/places.mp3",
-  "offset": 369936,
+  "offset": 363696,
   "bytes": 9744
  },
  "room_stamp": {
@@ -75386,7 +75334,7 @@
   "has_dialogue": false,
   "sha256": "47cbc90d0be1f215435a520098ebb2ee87b5106cbb737c9f32c52eb253507aeb",
   "pack": "audio/places.mp3",
-  "offset": 379680,
+  "offset": 373440,
   "bytes": 9744
  },
  "room_write": {
@@ -75412,7 +75360,7 @@
   "has_dialogue": false,
   "sha256": "4dbe58b06ed6a2a66e455de0c6261eff0be8e2dfd7cdd701f404367ab7523a2f",
   "pack": "audio/places.mp3",
-  "offset": 389424,
+  "offset": 383184,
   "bytes": 20496
  },
  "room_type": {
@@ -75462,7 +75410,7 @@
   "has_dialogue": false,
   "sha256": "c094e5fe56e2b90bcc84284e690649e7ae1970e61b563d7ff746b668dd8164be",
   "pack": "audio/places.mp3",
-  "offset": 409920,
+  "offset": 403680,
   "bytes": 15120
  },
  "room_rip": {
@@ -75488,7 +75436,7 @@
   "has_dialogue": false,
   "sha256": "1dcfffb1a71a93bf0d4835b3ad9990ed22ad5d727b8c99780a3a65f06585c8d4",
   "pack": "audio/places.mp3",
-  "offset": 425040,
+  "offset": 418800,
   "bytes": 10080
  },
  "room_boards": {
@@ -75514,7 +75462,7 @@
   "has_dialogue": false,
   "sha256": "26abea4bb81b0bb89c386a0aa6a40f8a9e22442d7e30b8ca6fc9e37d7a5ecb37",
   "pack": "audio/places.mp3",
-  "offset": 435120,
+  "offset": 428880,
   "bytes": 15792
  },
  "room_fabric": {
@@ -75540,7 +75488,7 @@
   "has_dialogue": false,
   "sha256": "c159c750a479bc16e5f30a8d508e190a3698e9a9961370be78ac852730b67928",
   "pack": "audio/places.mp3",
-  "offset": 450912,
+  "offset": 444672,
   "bytes": 10080
  },
  "room_bowl": {
@@ -75578,7 +75526,7 @@
   "has_dialogue": false,
   "sha256": "f53e282d7ffce51c6743093fbd302e16c96de01cc54ea046bac958e2eee1bc20",
   "pack": "audio/places.mp3",
-  "offset": 460992,
+  "offset": 454752,
   "bytes": 15792
  },
  "room_links": {
@@ -75616,7 +75564,7 @@
   "has_dialogue": false,
   "sha256": "24fdd489fb6426b0e3e8e2d241bdc100e2cd1847b0f01ca1acc46f721cdcd24f",
   "pack": "audio/places.mp3",
-  "offset": 476784,
+  "offset": 470544,
   "bytes": 19824
  },
  "room_strap": {
@@ -75642,7 +75590,7 @@
   "has_dialogue": false,
   "sha256": "fc8a735c787be5faa9661052ed4ac950c2873d3dacd9dc3bcb4f892acc1565e8",
   "pack": "audio/places.mp3",
-  "offset": 496608,
+  "offset": 490368,
   "bytes": 11760
  },
  "room_tight": {
@@ -75668,7 +75616,7 @@
   "has_dialogue": false,
   "sha256": "53183291b47df983828366a9aadc0bebc722ad64ecf4c3f35d49538af0dec776",
   "pack": "audio/places.mp3",
-  "offset": 508368,
+  "offset": 502128,
   "bytes": 12768
  },
  "room_shoe0": {
@@ -75694,7 +75642,7 @@
   "has_dialogue": false,
   "sha256": "2ffd73a6632a22d76db1912869a50cdcbe9ffacb87842e70fac000099db85e47",
   "pack": "audio/places.mp3",
-  "offset": 521136,
+  "offset": 514896,
   "bytes": 7728
  },
  "room_shoe1": {
@@ -75720,7 +75668,7 @@
   "has_dialogue": false,
   "sha256": "463184176cdd038e01cfb17c884564d113e867f3077031198ab6ed5e5f7693f9",
   "pack": "audio/places.mp3",
-  "offset": 528864,
+  "offset": 522624,
   "bytes": 7728
  },
  "room_shoe2": {
@@ -75746,7 +75694,7 @@
   "has_dialogue": false,
   "sha256": "ba80a8b4ff9ae65f295cdd4c912ba5df41691be64680bc0168af589e32a00ee5",
   "pack": "audio/places.mp3",
-  "offset": 536592,
+  "offset": 530352,
   "bytes": 7728
  },
  "room_shoe3": {
@@ -75772,7 +75720,7 @@
   "has_dialogue": false,
   "sha256": "44725659f0b6d8edb0ff04a3ba9c3f2b7e8fe730257f4d829fe42929efc9c77b",
   "pack": "audio/places.mp3",
-  "offset": 544320,
+  "offset": 538080,
   "bytes": 7728
  },
  "room_shoe4": {
@@ -75798,7 +75746,7 @@
   "has_dialogue": false,
   "sha256": "b9e383688cb5097e6cfa674385510f6d05da6e40e667fb0a9a8cec4b6105ef65",
   "pack": "audio/places.mp3",
-  "offset": 552048,
+  "offset": 545808,
   "bytes": 7728
  },
  "room_shoe5": {
@@ -75824,7 +75772,7 @@
   "has_dialogue": false,
   "sha256": "4b8bce072e6e1db55bac745dde6a6b55a870426c503d5beeb87dfd8c03210848",
   "pack": "audio/places.mp3",
-  "offset": 559776,
+  "offset": 553536,
   "bytes": 7728
  },
  "room_check": {
@@ -75850,58 +75798,24 @@
   "has_dialogue": false,
   "sha256": "8dab11729442a3cf7adab48288bd64ad039115446db4ef48d52466a732cf590b",
   "pack": "audio/places.mp3",
-  "offset": 567504,
+  "offset": 561264,
   "bytes": 9408
  },
  "room_knock": {
   "id": "room_knock",
-  "description": "A shoulder catches a heavy door and sets a bolt rattling.",
-  "duration_seconds": 0.957021,
-  "class": "Edited CC0 location effects",
-  "source_manifest": "rights/places-sources.json",
+  "class": "CC0 field recording",
+  "pack": "audio/places.mp3",
+  "offset": 570672,
+  "bytes": 8448,
+  "sha256": "b8e2d90efdcfb2943f6ba340e0c2d2f0fa40126f5505d1177631412ac04c5b51",
+  "source_manifest": "field-recordings.json",
   "sources": [
    {
-    "id": "impact-sounds/impactPlank_medium_000",
-    "start": 0,
-    "length": 0.78475,
-    "rate": 0.82,
-    "delay": 0,
-    "trim_db": 0,
-    "band_hz": [
-     58,
-     3650
-    ]
-   },
-   {
-    "id": "822745",
-    "start": 8.139,
-    "length": 0.476,
-    "rate": 0.89,
-    "delay": 0.046,
-    "trim_db": -5,
-    "band_hz": [
-     90,
-     10500
-    ]
-   },
-   {
-    "id": "rpg-audio/metalLatch",
-    "start": 0,
-    "length": 0.262292,
-    "rate": 0.87,
-    "delay": 0.091,
-    "trim_db": -8,
-    "band_hz": [
-     90,
-     10500
-    ]
+    "link": "https://freesound.org/people/kyles/sounds/451837/",
+    "by": "kyles",
+    "licence": "CC0 1.0"
    }
-  ],
-  "has_dialogue": false,
-  "sha256": "095d4ac271ac31f0e3a8b0de28f293c93437fc2426ddbf98caaa499e329fe99a",
-  "pack": "audio/places.mp3",
-  "offset": 576912,
-  "bytes": 14112
+  ]
  },
  "room_rain": {
   "id": "room_rain",
@@ -75926,7 +75840,7 @@
   "has_dialogue": false,
   "sha256": "90499025c7b9f176725cb4eebbe458ccf1ed755ac2783af4aabfd0fde8ffa80a",
   "pack": "audio/places.mp3",
-  "offset": 591024,
+  "offset": 579120,
   "bytes": 60144
  },
  "room_road": {
@@ -75952,7 +75866,7 @@
   "has_dialogue": false,
   "sha256": "c9297bc2d4fbfc12fc3190e81f32034dc0db678abc69bff4f37ab56a155dfb20",
   "pack": "audio/places.mp3",
-  "offset": 651168,
+  "offset": 639264,
   "bytes": 97440
  },
  "t_place": {
@@ -76051,7 +75965,7 @@
   "has_dialogue": false,
   "sha256": "4a6d8aa5b15721d13cd83d66f8f4c040175edd072e07b0b5a5efb6871672696f",
   "pack": "audio/main.mp3",
-  "offset": 1196462,
+  "offset": 1195456,
   "bytes": 5040
  },
  "honk1_v1": {
@@ -76071,7 +75985,7 @@
   "has_dialogue": false,
   "sha256": "db349c401fbeadc6856a6e55fdfa35804e194f8249f6cbf63e7e58ccff693628",
   "pack": "audio/main.mp3",
-  "offset": 1201502,
+  "offset": 1200496,
   "bytes": 5040
  },
  "honk2_v1": {
@@ -76091,7 +76005,7 @@
   "has_dialogue": false,
   "sha256": "db75bf20659bf3aec055b24b4632f7f8b7adbedbd7554986cb9a8a6ab57cf37b",
   "pack": "audio/main.mp3",
-  "offset": 1206542,
+  "offset": 1205536,
   "bytes": 5040
  },
  "room_radio": {
@@ -76129,7 +76043,7 @@
   "has_dialogue": false,
   "sha256": "1845d0cd10d59dd08f723dfef76b50838bec2dee950fa2731bb4ed365924e9e0",
   "pack": "audio/places.mp3",
-  "offset": 748608,
+  "offset": 736704,
   "bytes": 7728
  },
  "room_dial": {
@@ -76179,7 +76093,7 @@
   "has_dialogue": false,
   "sha256": "ebd8c683e9e1b9e502c3958a15c8464b94a2ff953dbb626d346a8810acdfab8a",
   "pack": "audio/places.mp3",
-  "offset": 756336,
+  "offset": 744432,
   "bytes": 4032
  },
  "m_drill": {

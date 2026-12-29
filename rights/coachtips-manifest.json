@@ -1,0 +1,188 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "model_license": "Apache-2.0",
+ "model_card": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "made": "29 December 2026",
+ "voice": "the coach, as described in voices/cast.py",
+ "takes": 4,
+ "chosen": "by a speech recogniser (every word right) and likeness to the coach lines already in the game",
+ "replaces": "the 33 lines of phasecoach-manifest.json, and t_guide and t_quick of guideplus-manifest.json",
+ "count": 35,
+ "lines": {
+  "phase_far_0": {
+   "speaker": "coa",
+   "words": "Listen for the sheep, and hit it the other way.",
+   "sha256": "c5e4f27380265cf6b60352a9506b75a251a57357d1f08a4074c60e78578b71e1"
+  },
+  "phase_far_1": {
+   "speaker": "coa",
+   "words": "If it clips a sheep, listen for where it lands.",
+   "sha256": "db7894ecb9e1934b2f88bffb5b894bd4c52b176316e805d7723e0675c7194f57"
+  },
+  "phase_far_2": {
+   "speaker": "coa",
+   "words": "Nice and steady. Get it past the sheep.",
+   "sha256": "7a7eafded900e32a576f6dc9b2ff57259d0890a1421ccdf29a8b63b7948b0d9c"
+  },
+  "phase_mau_0": {
+   "speaker": "coa",
+   "words": "Let go early. You'll slide on the butter.",
+   "sha256": "b54250f2013a650ff226e63b20876b5a72c929f1fe9f94b801c9aaf84e8bb495"
+  },
+  "phase_mau_1": {
+   "speaker": "coa",
+   "words": "She's sending it away from you now. Get moving early.",
+   "sha256": "c94edbfc682015f8f87e6357d01a35b049797d22bed100c0312f3395eb6a7a68"
+  },
+  "phase_mau_2": {
+   "speaker": "coa",
+   "words": "Stop early, then pick your spot.",
+   "sha256": "eadd4353049bd0813744a853ac0da7206b005c0c1c6c863938712ba04ada869c"
+  },
+  "phase_sla_0": {
+   "speaker": "coa",
+   "words": "Every third shot, he buys himself a turbo.",
+   "sha256": "2bf4055150270bc75f78b03a6e37a0d6cd234986fe5b95746696488ccf68d716"
+  },
+  "phase_sla_1": {
+   "speaker": "coa",
+   "words": "Hear that coin? Here comes a fast one.",
+   "sha256": "8e0407de0f5799ee6a5ede54585a8d907638797974158e96bd6d11fede80070f"
+  },
+  "phase_sla_2": {
+   "speaker": "coa",
+   "words": "He's stood on one side. Hit it to the other.",
+   "sha256": "5a8b719e94871d5cacc09fbcd54cb961358d62783d1d56af1a61aca086dafa08"
+  },
+  "phase_don_0": {
+   "speaker": "coa",
+   "words": "Listen out. It changes gear halfway.",
+   "sha256": "3f57af87b44cd5da2e256e01d754e17d26f25bce82eb320f61d1aad8d0960e45"
+  },
+  "phase_don_1": {
+   "speaker": "coa",
+   "words": "Hear that clunk? It's changed speed.",
+   "sha256": "a6b4c28b32fb82c63da513708734ff10a4bd8ee34112bda2f7c84b9b35c023b8"
+  },
+  "phase_don_2": {
+   "speaker": "coa",
+   "words": "Don't rush. Wait and hear where it's landing.",
+   "sha256": "b2b824ccaf3e69a73572d21c22a83cb790a7687fbbc0fd7f6bb8743970cb7b1c"
+  },
+  "phase_meg_0": {
+   "speaker": "coa",
+   "words": "Hear that rattle? That's the gap. Hit it there.",
+   "sha256": "aa04b0120b65549e294ff40228c50169afd8d804a09e88d4da72fda035870424"
+  },
+  "phase_meg_1": {
+   "speaker": "coa",
+   "words": "His gap's moved. Listen for it again.",
+   "sha256": "acc8ae0215f44f93c7c86c62918d0d76e05bf65c9c4d439bd2dd6bbf1efc804a"
+  },
+  "phase_meg_2": {
+   "speaker": "coa",
+   "words": "Same again. Straight through the gap.",
+   "sha256": "0b490ec6898a755b29340bb5a1f6ef7130b1ea2d72857d530223ec099f1adcb6"
+  },
+  "phase_sis_0": {
+   "speaker": "coa",
+   "words": "When the bell goes, the ball goes quiet. Remember where it was heading.",
+   "sha256": "9f24fbea1fa6c1a9e07ff10bffb86f5d721a0590711b5abd3d6f764a2431cbde"
+  },
+  "phase_sis_1": {
+   "speaker": "coa",
+   "words": "It'll go quiet more often now. Hold your nerve.",
+   "sha256": "907aa6cef70f3298ec1ef7cdcf584da4b17a691a422bbb86603f5ff366f12d9a"
+  },
+  "phase_sis_2": {
+   "speaker": "coa",
+   "words": "Get to where it's landing, and stay there.",
+   "sha256": "a3086dfac903a28a84fe4adaa9d24b34031b0ef7beb7de700c87043c29a224c4"
+  },
+  "phase_off_0": {
+   "speaker": "coa",
+   "words": "Two balls. Get the nearest one first.",
+   "sha256": "c53d8abac001b8c9f9da04deb893683df44f93b9c6ef4b1fd6d7c2e4b7c6c7b3"
+  },
+  "phase_off_1": {
+   "speaker": "coa",
+   "words": "Hear a whistle? They're searching it. Wait.",
+   "sha256": "d2d72e2713aa15ce79815d31389b69e3c65096a7887f24e23d90a006d091bc13"
+  },
+  "phase_off_2": {
+   "speaker": "coa",
+   "words": "When they stop it, stay where you are. It's coming back.",
+   "sha256": "a6537cd70dcdec5006f2e60f34dd3cd0d1f8f9750b1609e0b9f89d05c9442eb1"
+  },
+  "phase_dir_0": {
+   "speaker": "coa",
+   "words": "The hollow ones are fake. Go for the real one.",
+   "sha256": "42607e7ef39d4f91e515f80b5307fcdc5b4faedf4ef84039afe026235bee1f09"
+  },
+  "phase_dir_1": {
+   "speaker": "coa",
+   "words": "Two fakes now. Ignore the pair of them.",
+   "sha256": "41aa08cc3abef76c3ddc559a1fe5c7b8e1d3226447eef9ecf26b89a389f08afa"
+  },
+  "phase_dir_2": {
+   "speaker": "coa",
+   "words": "Never mind the consultants. Where's the ball?",
+   "sha256": "322cef50541fcf250114960c97004445477370301ce6995ad46dbbb7126b5922"
+  },
+  "phase_mum_0": {
+   "speaker": "coa",
+   "words": "Your mum might be fibbing. Trust the ball.",
+   "sha256": "cce6eb67448a6187ba930aee5ec5ab1776f2dac699a5776fe131683a303efe49"
+  },
+  "phase_mum_1": {
+   "speaker": "coa",
+   "words": "Don't listen to your mum. Listen to the ball.",
+   "sha256": "cbc08469ab41d6e5f2e96b32ff90cdfbb544ae3b30d7fbc1100795951804361f"
+  },
+  "phase_mum_2": {
+   "speaker": "coa",
+   "words": "Never mind what she says. You pick where it goes.",
+   "sha256": "8935eacb4414eca56c64466c4b4754c0b7f22fedda2ab986257a3b90fadeb3d7"
+  },
+  "phase_emp_0": {
+   "speaker": "coa",
+   "words": "Learn where he likes to hit it, before he starts changing the rules.",
+   "sha256": "e3c27fd779b6b06f0a08901880a09f01b73f0ae753ca15841c45ea1fd8adf315"
+  },
+  "phase_emp_1": {
+   "speaker": "coa",
+   "words": "Listen to what he says. Left might be right.",
+   "sha256": "96c61ddeedf7b3268ccba4dc35ee9dd88823bd127d099a3e86ca0e2f7ab11220"
+  },
+  "phase_emp_2": {
+   "speaker": "coa",
+   "words": "That horse is quick. Hit it where he isn't.",
+   "sha256": "46815bc53ffd27c7eb68972e6707261e3ea7a143200842b9276a550614253462"
+  },
+  "phase_cln_0": {
+   "speaker": "coa",
+   "words": "He keeps changing it. Listen for what's next.",
+   "sha256": "1e65d8f8366a593f3cfcc39b45a1ac63958625535502ad9101e13d425bb74098"
+  },
+  "phase_cln_1": {
+   "speaker": "coa",
+   "words": "New trick. Get used to it, then have a go at him.",
+   "sha256": "71477934908128f87a523fe03e0ac40654318a5d08c2aaa504a1d64217e29bba"
+  },
+  "phase_cln_2": {
+   "speaker": "coa",
+   "words": "Get in its way, then hit it where he isn't.",
+   "sha256": "5c7bfa7329496732b71ad5210be052900f2dded4e40a44d9412bec8a1546a73d"
+  },
+  "t_guide": {
+   "speaker": "coa",
+   "words": "That little sliding click is where the ball's going to land. Follow it, and stop when you hear the sparkle.",
+   "sha256": "86d85609ea6e8da2717ce5e4b78b30eae1ad2e74d61b970eeb0eee0085204f23"
+  },
+  "t_quick": {
+   "speaker": "coa",
+   "words": "Slide towards the ball until it sparkles. It'll bounce off you by itself.",
+   "sha256": "471d35c007176a42df08d5fe8497d77dd27f7576b2340546c07a2e9112637199"
+  }
+ }
+}

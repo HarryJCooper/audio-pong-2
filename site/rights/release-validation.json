@@ -4,16 +4,17 @@
   "packs": 30,
   "classifications": {
     "RETAIN_BESPOKE_QWEN": 594,
-    "RETAIN_CC0_RECIPE": 64,
+    "RETAIN_CC0_RECIPE": 63,
     "PROCEDURAL_BEEP_COLLISION_FIXED": 1,
     "RETAIN_ORIGINAL_SYNTHESIS": 26,
     "Original Sound foley and CC0 edits": 46,
     "original bespoke Qwen/verified CC0 or authenticated Qwen derived effect": 7,
+    "CC0 field recording": 3,
     "CC0 exact-source ambience and original synthesis": 17,
     "Edited CC0 court effects": 28,
     "Short excerpts of original Qwen VoiceDesign lines": 8,
     "original Qwen VoiceDesign dialogue": 134,
-    "Edited CC0 location effects": 46
+    "Edited CC0 location effects": 44
   },
   "unindexedBytes": 0,
   "replacementCount": 24,

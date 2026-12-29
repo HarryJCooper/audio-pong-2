@@ -34,7 +34,7 @@ All 51 are recorded, from eight takes each and up to 32 of the hardest, finished
 2. `pick.py choose` picks right words first, then the most typical voice. `picks.json` holds choices made by hand.
 3. `finish.py` trims, shortens long gaps, evens the loudness and adds effects: a radio, a wooden body, a hall, a guard's mask, a megapede.
 
-The 48 guide and stage lines added later are only in `site/data.js`, with their prompts in `rights/guideplus-manifest.json` and `rights/phasecoach-manifest.json`.
+The 48 guide and stage lines added later are only in `site/data.js`, with their prompts in `rights/guideplus-manifest.json`. The coach's 33 stage tips and the two guide lines were written again and recorded on 29 December 2026, four takes each. See `rights/coachtips-manifest.json`.
 
 ## Effects and music
 

@@ -18,59 +18,59 @@ globalThis.FOES = [
    and Colin keep the original spoken rule changes in the match script. */
 const ap2phases = {
   far: [
-    { name: 'The grazing lesson', rule: 'Listen to the sheep in the middle; return away from it.', err: 1.12, bank: .13 },
-    { name: 'The flock wakes', rule: 'The sheep can deflect a ball more sharply. Follow the new landing sound.', err: 1, mean: 1.15, bank: .22 },
-    { name: 'The last pasture', rule: 'Use a controlled return to place the ball beyond the sheep.', err: .9, spd: 1.04, bank: .3 }
+    { name: 'The grazing lesson', rule: "Listen for the sheep, and hit it the other way.", err: 1.12, bank: .13 },
+    { name: 'The flock wakes', rule: "If it clips a sheep, listen for where it lands.", err: 1, mean: 1.15, bank: .22 },
+    { name: 'The last pasture', rule: "Nice and steady. Get it past the sheep.", err: .9, spd: 1.04, bank: .3 }
   ],
   mau: [
-    { name: 'Fresh butter', rule: 'Release the movement button early to stop drifting.', bank:.15 },
-    { name: 'Greasy counter', rule: 'Maureen aims for the opposite side more often.', mean:1.25, bank:.24 },
-    { name: 'The final spread', rule: 'Brake before the ball reaches you; placement beats frantic movement.', err:.91, spd:1.05, bank:.32 }
+    { name: 'Fresh butter', rule: "Let go early. You'll slide on the butter.", bank:.15 },
+    { name: 'Greasy counter', rule: "She's sending it away from you now. Get moving early.", mean:1.25, bank:.24 },
+    { name: 'The final spread', rule: "Stop early, then pick your spot.", err:.91, spd:1.05, bank:.32 }
   ],
   sla: [
-    { name: 'Credit one', rule: 'Every third return earns Slater a turbo coin.', smash:.85, bank:.2 },
-    { name: 'Bonus credit', rule: 'Hear the coin and prepare for the next fast return.', mean:1.15, smash:1.15, bank:.33 },
-    { name: 'Last credit', rule: 'Use your clean returns and save a smash for an open corner.', err:.9, spd:1.04, smash:1.25 }
+    { name: 'Credit one', rule: "Every third shot, he buys himself a turbo.", smash:.85, bank:.2 },
+    { name: 'Bonus credit', rule: "Hear that coin? Here comes a fast one.", mean:1.15, smash:1.15, bank:.33 },
+    { name: 'Last credit', rule: "He's stood on one side. Hit it to the other.", err:.9, spd:1.04, smash:1.25 }
   ],
   don: [
-    { name: 'First gear', rule: 'Hear the gear change halfway down the table.', bank:.16 },
-    { name: 'Second gear', rule: 'Allow for either faster or slower travel after the clunk.', mean:1.12, bank:.25 },
-    { name: 'Motorway speed', rule: 'Predict the landing, then wait for the timing cue before smashing.', spd:1.05, err:.9, bank:.35 }
+    { name: 'First gear', rule: "Listen out. It changes gear halfway.", bank:.16 },
+    { name: 'Second gear', rule: "Hear that clunk? It's changed speed.", mean:1.12, bank:.25 },
+    { name: 'Motorway speed', rule: "Don't rush. Wait and hear where it's landing.", spd:1.05, err:.9, bank:.35 }
   ],
   meg: [
-    { name: 'Mind the gap', rule: 'Aim the ball through the rattling gap.', bank:.1 },
-    { name: 'A wiggling target', rule: 'Listen again each time the gap moves.', mean:1.15, bank:.25 },
-    { name: 'The last segment', rule: 'A clean placed smash gives a larger opening.', spd:1.04, err:.92, bank:.35 }
+    { name: 'Mind the gap', rule: "Hear that rattle? That's the gap. Hit it there.", bank:.1 },
+    { name: 'A wiggling target', rule: "His gap's moved. Listen for it again.", mean:1.15, bank:.25 },
+    { name: 'The last segment', rule: "Same again. Straight through the gap.", spd:1.04, err:.92, bank:.35 }
   ],
   sis: [
-    { name: 'Matins', rule: 'The bell warns you of a quiet return; trust its landing cue.', bank:.18 },
-    { name: 'Vespers', rule: 'Quiet returns come more often. Locate the real ball.', mean:1.17, bank:.28 },
-    { name: 'Compline', rule: 'Settle on the landing sound, then use a timed smash.', spd:1.05, err:.92, bank:.35 }
+    { name: 'Matins', rule: "When the bell goes, the ball goes quiet. Remember where it was heading.", bank:.18 },
+    { name: 'Vespers', rule: "It'll go quiet more often now. Hold your nerve.", mean:1.17, bank:.28 },
+    { name: 'Compline', rule: "Get to where it's landing, and stay there.", spd:1.05, err:.92, bank:.35 }
   ],
   off: [
-    { name: 'Routine check', rule: 'Two balls, two pitches; attend to the nearer landing.', bank:.12 },
-    { name: 'Extra paperwork', rule: 'A whistle warns of a temporary search. Resume when the sound returns.', mean:1.1, bank:.21 },
-    { name: 'Final inspection', rule: 'Keep your place through a search; then check the next ball.', err:.94, spd:1.03, bank:.26 }
+    { name: 'Routine check', rule: "Two balls. Get the nearest one first.", bank:.12 },
+    { name: 'Extra paperwork', rule: "Hear a whistle? They're searching it. Wait.", mean:1.1, bank:.21 },
+    { name: 'Final inspection', rule: "When they stop it, stay where you are. It's coming back.", err:.94, spd:1.03, bank:.26 }
   ],
   dir: [
-    { name: 'Consultant one', rule: 'Hollow fake balls cannot score. Follow the real ball.', bank:.18 },
-    { name: 'Cost-cutting', rule: 'There may be two hollow decoys. Ignore both.', mean:1.1, bank:.3 },
-    { name: 'The hostile takeover', rule: 'Trust the real landing cue, never a consultant.', spd:1.04, err:.91, bank:.39 }
+    { name: 'Consultant one', rule: "The hollow ones are fake. Go for the real one.", bank:.18 },
+    { name: 'Cost-cutting', rule: "Two fakes now. Ignore the pair of them.", mean:1.1, bank:.3 },
+    { name: 'The hostile takeover', rule: "Never mind the consultants. Where's the ball?", spd:1.04, err:.91, bank:.39 }
   ],
   mum: [
-    { name: 'A friendly hint', rule: 'Her advice may be wrong. Trust the ball.', bank:.23 },
-    { name: 'Mother knows best', rule: 'Ignore her directions and listen for the real landing.', mean:1.12, bank:.34 },
-    { name: 'Bedtime', rule: 'Pick your own return. Her voice is not a reliable guide.', err:.92, spd:1.04, bank:.4 }
+    { name: 'A friendly hint', rule: "Your mum might be fibbing. Trust the ball.", bank:.23 },
+    { name: 'Mother knows best', rule: "Don't listen to your mum. Listen to the ball.", mean:1.12, bank:.34 },
+    { name: 'Bedtime', rule: "Never mind what she says. You pick where it goes.", err:.92, spd:1.04, bank:.4 }
   ],
   emp: [
-    { name: 'The opening decree', rule: 'Learn his placement before the royal rules change.', bank:.23 },
-    { name: 'The royal decrees', rule: 'Listen to each decree before moving; the controls may reverse.', mean:1.08, bank:.32 },
-    { name: 'Royal cavalry', rule: 'The horse makes him quicker. Open the opposite corner.', err:.94, spd:1.03, bank:.36 }
+    { name: 'The opening decree', rule: "Learn where he likes to hit it, before he starts changing the rules.", bank:.23 },
+    { name: 'The royal decrees', rule: "Listen to what he says. Left might be right.", mean:1.08, bank:.32 },
+    { name: 'Royal cavalry', rule: "That horse is quick. Hit it where he isn't.", err:.94, spd:1.03, bank:.36 }
   ],
   cln: [
-    { name: 'The final final', rule: 'Listen for each announced rule change.', bank:.23 },
-    { name: 'Colin changes his mind', rule: 'Adapt to the current rule, then place a clean return.', mean:1.08, bank:.33 },
-    { name: 'Absolutely final', rule: 'Time a smash when the landing is stable.', err:.93, spd:1.03, bank:.37 }
+    { name: 'The final final', rule: "He keeps changing it. Listen for what's next.", bank:.23 },
+    { name: 'Colin changes his mind', rule: "New trick. Get used to it, then have a go at him.", mean:1.08, bank:.33 },
+    { name: 'Absolutely final', rule: "Get in its way, then hit it where he isn't.", err:.93, spd:1.03, bank:.37 }
   ]
 };
 for (const foe of globalThis.FOES) foe.phases = ap2phases[foe.id];
