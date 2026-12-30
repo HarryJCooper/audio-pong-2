@@ -152,9 +152,9 @@ class Arena extends PBWorld.World {
     if (!v) { v = super.room(r); this.#few(r); }
     return v;
   }
-  /* the way into a place's echo for one kind of sound that comes from all over it, so equally by each of the engine's ways in */
+  /* the way into a place's echo for one kind of sound that comes from all over it, so by the way in that the engine keeps for what is far off */
   way(kind, r) {
-    const g = held(this.ctx.createGain()); g.gain.value = this.levels[kind] ?? 1; this.room(r).take({ wait: g }, [.7, 0, .7, 0]);
+    const g = held(this.ctx.createGain()); g.gain.value = this.levels[kind] ?? 1; this.room(r).take({ wait: g }, [0, 0, 1, 0]);
     this.ways.get(kind)?.disconnect(); this.ways.set(kind, g); return g;
   }
   #few(now) {

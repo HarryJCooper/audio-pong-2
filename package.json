@@ -1,6 +1,6 @@
 {
   "name": "audio-pong-2",
-  "version": "2.18.0",
+  "version": "2.19.0",
   "private": true,
   "description": "A tennis game you play by ear, for one player or two friends online",
   "scripts": {

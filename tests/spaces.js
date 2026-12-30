@@ -34,7 +34,7 @@ for (const id of Object.keys(S.all)) for (const end of ['near', 'far']) if (!S.a
 globalThis.location = { href: 'http://localhost/', search: '' }; globalThis.document = { currentScript: null };
 globalThis.PB3D = {}; require('../site/pb3d/world.js'); require('../site/arena.js');
 const fs = require('fs'), at = __dirname + '/../site/pb3d/echoes-pong', index = JSON.parse(fs.readFileSync(at + '.json', 'utf8'));
-for (const [name, o] of Object.entries(index.rooms)) { const b = fs.readFileSync(at + '/' + o.file); PBWorld.keepEchoes({ rate: index.rate, rooms: { [name]: o } }, b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }
+for (const [name, o] of Object.entries(index.rooms)) { const b = fs.readFileSync(at + '/' + o.file); PBWorld.keepEchoes({ rate: index.rate, packed: index.packed, rooms: { [name]: o } }, b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }
 const fake = { sampleRate: 48000, createBuffer: (n, len) => { const d = [...Array(n)].map(() => new Float32Array(len)); return { length: len, getChannelData: i => d[i] }; } };
 const space = new PBSpace.Space({ rooms: PB.arenas.rooms() }, 1);
 for (const r of space.rooms) {
