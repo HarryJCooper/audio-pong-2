@@ -194,3 +194,10 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Neighbouring lanes are at least 2.8 dB further apart than in 2.9.0 in all eleven arenas.
 - Those made sounds also wait until no ball is in play. Rain takes a fifth of a second to make, and in a match started at once it stopped the page in mid rally.
 - Over two rounds of whole matches our own check recognised the place 92% of the time, and 3 of 246 stretches of speech were hard to hear. No rally in any of the eleven matches had a wait in it. Nobody has listened to it yet.
+
+**Version 2.20.0, not finished.** Calmer big arenas, on engine 2.42. Not for a phone yet: 2.42 costs about half as much again to run, and 2.43 is meant to put that right.
+
+- The longer a traced room rings, the quieter its ring. A hit in the garage or the ending gets about 8 dB less back than in 2.19.0, the bare wall and the rubber ball 6, the café 4, the school 5, and the cathedral, sewer, arcade, throne room and bedroom 1 to 2. The barn, the police road and the air duct are the same as before.
+- A sound is answered by what stands around the spot where it is made, so a hit in a corner sounds different from one in the open middle.
+- On a slow line the school now waits for its traced room. It could start without it.
+- Neighbouring lanes are at least 2.8 dB further apart than in 2.9.0 in all eleven arenas. Over a round of whole matches our own check recognised the place 92% of the time.
