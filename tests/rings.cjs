@@ -5,7 +5,7 @@
 const pw=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 (async()=>{
   const b=await pw.chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
-  await p.goto(process.argv[2]);await p.evaluate(()=>{const f=PBWorld.World.prototype.listener;PBWorld.World.prototype.listener=function(...a){if(this.enter)window.W=this;return f.apply(this,a);};});
+  await p.goto(process.argv[2]);await p.evaluate(()=>{const f=PBWorld.World.prototype.listener;PBWorld.World.prototype.listener=function(...a){if(this.goInto)window.W=this;return f.apply(this,a);};});
   await p.click('#begin');await p.waitForFunction(()=>window.W&&PB.ctx?.state==='running'&&PB.inEngine(),{},{timeout:90000});
   const out=await p.evaluate(async()=>{
     PB.cancel();const c=PB.ctx,sr=c.sampleRate,nap=ms=>new Promise(r=>setTimeout(r,ms)),rows=[];await nap(1500);

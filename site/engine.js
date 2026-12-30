@@ -343,7 +343,7 @@ function moveTo(id,made,{hangs,swell=0,door=0,talk=0}){
 function stepInto(id,name,{swell=0,door=0,talk=0,wet=1}={}){
   if(world.place===id)return true;
   try{
-    const r=world.enter(name);
+    const r=world.goInto(name);
     world.place=id;moving++;
     bedSend.disconnect();bedSend.connect(world.way('environment',r));
     PB.hangs=Math.min(6,r.T[1]);
@@ -838,6 +838,7 @@ class Src {
       this.at3d=world.add(v,this.bus,{x:this.x,y:this.y,z:this.z,bal:this.bal,ref:this.ref,speech,wet:share*(speech?.36:1),echo:Math.min(1,share*mix.echo),travel:ball?world.pass:0,
         // A mouth throws little treble behind it. The ball and feet sound all ways, so the room answers them brighter.
         round:ball||/^(step|squeak|wood|steel|rug|room_shoe)/.test(this.n)});
+      this.at3d.hard=share===1&&(this.bus==='effects'||this.bus==='cue');
       this.place(true);
       return true;
     }catch(e){

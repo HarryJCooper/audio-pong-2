@@ -50,8 +50,6 @@ function rooms() {
    with no seam: a filter goes round twice, and a note fits the loop a whole number of times. */
 /* Safari forgets what is written on a volume or a filter's pitch, such as where it is heading, unless something still points to it. So the node does. As in world.js */
 const held = n => { n.held = [n.gain, n.frequency]; return n; };
-/* a filter that is worked out once a block, not at every sample. As in world.js */
-const slow = f => { for (const p of [f.frequency, f.detune, f.Q, f.gain]) try { p.automationRate = 'k-rate'; } catch (e) { /* older browsers */ } return held(f); };
 const loop = (ctx, secs, fill) => { const sr = ctx.sampleRate, n = Math.round(secs * sr), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0); let q = 7; fill(d, n, sr, () => { q = (Math.imul(1664525, q) + 1013904223) >>> 0; return q / 2147483648 - 1; });
   let e = 0; for (const v of d) e += v * v; e = .1 / Math.sqrt(e / n); for (let i = 0; i < n; i++) d[i] *= e; return b; };
 const hush = (d, n, sr, rnd, lo, hi) => { const w = Float32Array.from({ length: n }, rnd), a = 1 - Math.exp(-2 * Math.PI * hi / sr), c = 1 - Math.exp(-2 * Math.PI * lo / sr); let y = 0, z = 0, l = 0; for (let k = 0; k < 2 * n; k++) { const i = k % n; y += a * (w[i] - y); z += a * (y - z); l += c * (z - l); d[i] = z - l; } };
@@ -61,8 +59,10 @@ const make = {
   fan(ctx) { return loop(ctx, 7.2, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 250, 1500); let top = 0; for (const v of d) top += v * v; top = Math.sqrt(top / n);
     for (let i = 0; i < n; i++) { const t = i / n, face = .5 + .5 * Math.cos(2 * Math.PI * t), blade = 2 * Math.PI * 209 * t * 4; d[i] = d[i] / top * (.45 + .55 * face) * (1 + .3 * Math.sin(blade)) + .5 * Math.sin(blade) + .2 * Math.sin(2 * blade); } }); },
   // water running along the bottom of a pipe: hundreds of small bubbles, each a note that rises as it closes
-  stream(ctx) { return loop(ctx, 9.1, (d, n, sr, rnd) => { for (let k = 0; k < 560; k++) { const at = Math.floor((rnd() + 1) / 2 * n), hz = 330 * 5 ** ((rnd() + 1) / 2), secs = 9 / hz + .012, g = (.3 + .7 * Math.abs(rnd())) * (500 / hz) ** .5, len = Math.min(n, Math.round(secs * 5 * sr)); let ph = 0;
-    for (let i = 0; i < len; i++) { const t = i / sr; ph += 2 * Math.PI * hz * (1 + .5 * t / secs / 5) / sr; d[(at + i) % n] += g * Math.sin(ph) * Math.exp(-t / secs) * Math.min(1, i / 40); } } }); },
+  stream(ctx) { return loop(ctx, 9.1, (d, n, sr, rnd) => { for (let k = 0; k < 560; k++) { const at = Math.floor((rnd() + 1) / 2 * n), hz = 330 * 5 ** ((rnd() + 1) / 2), secs = 9 / hz + .012, g = (.3 + .7 * Math.abs(rnd())) * (500 / hz) ** .5, len = Math.min(n, Math.round(secs * 5 * sr));
+    // a rising note without a sine for every sample: it turns by a step, and the step turns too. Five times as quick, which matters if a ball is about to be served
+    const a = 2 * Math.PI * hz / sr, b = .1 / secs / sr * a, fade = Math.exp(-1 / secs / sr), cb = Math.cos(b), sb = Math.sin(b); let x = 1, y = 0, u = Math.cos(a), v = Math.sin(a), e = g;
+    for (let i = 0; i < len; i++) { let q = x * u - y * v; y = x * v + y * u; x = q; q = u * cb - v * sb; v = u * sb + v * cb; u = q; d[(at + i) % n] += e * y * (i < 40 ? i / 40 : 1); e *= fade; } } }); },
   // drops falling from the roof into the water, never evenly, each one ringing down the pipe
   drip(ctx) { return loop(ctx, 11.3, (d, n, sr) => { for (const [t, hz, g] of [[.4, 760, 1], [2.1, 980, .7], [2.6, 700, .5], [5.2, 860, 1], [7.3, 640, .8], [8.05, 1040, .5], [10.1, 740, .9]]) { let ph = 0; const at = Math.round(t * sr);
     for (let i = 0; i < .16 * sr; i++) { const u = i / sr; ph += 2 * Math.PI * hz * (1 + 5 * u) / sr; d[(at + i) % n] += g * Math.sin(ph) * Math.exp(-u / .024) * Math.min(1, i / 60); } } }); },
@@ -97,7 +97,7 @@ class Arena extends PBWorld.World {
   constructor(ctx, { outs, out }) {
     super(ctx, { out, push: 0, barriers: 0 });
     this.outs = outs; this.ways = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
-    this.home = 0; this.walk = 0; this.seats = new Set(); this.made = new Map();
+    this.home = 0; this.walk = 0; this.beds = new Set(); this.made = new Map();
     // pb3d keeps the echoes of the first four ways out apart, so they have to be these.
     for (const to of Object.values(outs).slice(0, 4)) { const n = PB3D.create(ctx); n.connect(to); n.disconnect(); }
   }
@@ -117,7 +117,7 @@ class Arena extends PBWorld.World {
   ready(ids) {
     return Promise.all(ids.filter(id => this.all[id]).map(id => {
       if (!this.done.has(id)) this.done.set(id, this.calm().then(() => super.prepare({ rooms: { [id]: this.all[id] } })).then(async () => {
-        for (const [what, , , , , hz] of PB.spaces.all[id]?.engine?.sounds || []) { await this.calm(); if (!this.over) this.sound(what, hz); }
+        for (const [what, , , , , hz] of PB.spaces.all[id]?.engine?.sounds || []) { await this.calm(); if (!this.over) this.homemade(what, hz); }
         const r = this.space.byId[id], v = this.rooms.get(r);
         if (v && r !== this.here && !v.on && ![...this.sources].some(s => s.sends.has(r))) { v.end(); this.rooms.delete(r); }
       }));
@@ -125,11 +125,11 @@ class Arena extends PBWorld.World {
     }));
   }
   /* one of the sounds made here. Rain on a road takes a tenth of a second or more, so ready() makes them ahead */
-  sound(what, hz) { const key = what + hz; if (!this.made.has(key)) this.made.set(key, make[what](this.ctx, hz)); return this.made.get(key); }
+  homemade(what, hz) { const key = what + hz; if (!this.made.has(key)) this.made.set(key, make[what](this.ctx, hz)); return this.made.get(key); }
   /* what is always sounding in a place, for as long as its background plays */
   fittings(id, g) {
     return (PB.spaces.all[id]?.engine?.sounds || []).map(([what, x, y, z, loud, hz, wet = 0]) => {
-      const n = this.ctx.createBufferSource(), v = this.ctx.createGain(); n.buffer = this.sound(what, hz); n.loop = true;
+      const n = this.ctx.createBufferSource(), v = this.ctx.createGain(); n.buffer = this.homemade(what, hz); n.loop = true;
       const at = this.add(v, 'fitting', { x, y, z, ref: 1, wet, echo: 0 });
       Object.defineProperty(at, 'cull', { get: () => false, set() {} });
       n.connect(v); v.gain.value = g * loud; n.start();
@@ -155,10 +155,10 @@ class Arena extends PBWorld.World {
       if (snap) p.v.gain.value = g; else p.v.gain.setTargetAtTime(g, c.currentTime, .05);
     }); };
     one.stop = f => {
-      if (!one.on) return; one.on = false; this.seats.delete(one); const t = c.currentTime;
+      if (!one.on) return; one.on = false; this.beds.delete(one); const t = c.currentTime;
       for (const p of one.parts) { p.v.gain.setTargetAtTime(0, t, f / 3); setTimeout(() => { p.late?.disconnect(); p.at.end(); }, f * 1600 + 60); }
     };
-    one.g = () => {}; this.seats.add(one); one.move(true); return one;
+    one.g = () => {}; this.beds.add(one); one.move(true); return one;
   }
   // Rooms are only worked out when somebody is about to go in.
   room(r) {
@@ -178,8 +178,14 @@ class Arena extends PBWorld.World {
   /* The first step into a place costs the most, up to a few frames. Take it now, in places a match will move to later. */
   visit(ids) { const { home, walk } = this; for (const id of ids) { this.home = this.prepare(id).home; this.stand(0); } this.home = home; this.stand(walk); }
   prepare(id) { const r = this.space.byId[id]; this.room(r); return r; }
+  /* A hit or a step sets the whole room ringing, as in life, and in a small hard room that ring would hide the ball as it sets off.
+     So the sound itself is softer there, by up to 9 dB, and never the ring alone. How strongly a room rings comes from the engine. */
+  tame() {
+    const r = this.here, own = PB.spaces.all[this.spot]?.engine?.tame; if (own) return own; if (!r?.E) return 1;
+    return 10 ** (-clamp((10 * Math.log10((r.E[0] + r.E[1]) / 2 + 1e-9) + 4) * .75, 0, 9) / 20);
+  }
   /* go into a place. What is playing comes along, and the last place's echo fades as this one's begins */
-  enter(id) { const r = this.prepare(id); this.home = r.home; this.box = null; this.stand(); this.clear = PB.spaces.all[id]?.engine?.clear ?? CLEAR; this.spot = id; for (const q of this.seats) q.move(); return r; }
+  goInto(id) { const r = this.prepare(id); this.home = r.home; this.box = null; this.stand(); this.clear = PB.spaces.all[id]?.engine?.clear ?? CLEAR; this.spot = id; for (const q of this.beds) q.move(); return r; }
   /* the player walks from wall to wall as they cross the court. x from -1 to 1 */
   stand(x = this.walk) {
     this.walk = x;
@@ -198,7 +204,7 @@ class Arena extends PBWorld.World {
       // Words fall away more gently than the ball does, or nobody would hear the announcer.
       ? s.ref / (s.ref + Math.max(0, d - 1))
       : LOUD * s.ref / Math.max(.45, .35 * s.ref, d);
-    return want / (s.ref / near);
+    return want / (s.ref / near) * (s.hard ? this.tame() : 1);
   }
   /* sound: a node that is already playing. kind: speech, environment, effects or cue */
   add(sound, kind, o) {
@@ -214,13 +220,9 @@ class Arena extends PBWorld.World {
     } finally { this.kind = was; this.leaning = leaned; }
   }
   /* as in world.js, but each kind of sound leaves by its own way out, so its volume control still works, and one ear can be favoured */
-  voice() {
-    const to = this.outs[this.kind]; if (!to) return super.voice();
-    const c = this.ctx, lp = slow(c.createBiquadFilter()), mid = slow(c.createBiquadFilter()), g = held(c.createGain()), pan = PB3D.create(c);
-    if (!pan) throw new Error('The 3D sound has stopped');
-    mid.type = 'highshelf'; mid.frequency.value = 600; lp.type = 'lowpass'; lp.Q.value = -3; lp.frequency.value = 20000;
-    lp.connect(mid); mid.connect(g); g.connect(pan.input); pan.connect(to); this.voices++;
-    const v = { lp, mid, g, pan };
+  voice(to, wall) {
+    to = this.outs[this.kind] || to || this.out;
+    const c = this.ctx, v = super.voice(to, wall), pan = v.pan;
     if (this.leaning !== undefined) {
       const split = c.createChannelSplitter(2), l = held(c.createGain()), r = held(c.createGain()), join = c.createChannelMerger(2);
       pan.output.disconnect(); pan.output.connect(split); split.connect(l, 0); split.connect(r, 1); l.connect(join, 0, 0); r.connect(join, 0, 1); join.connect(to);
