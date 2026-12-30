@@ -1,8 +1,8 @@
-Purple Jam Audio Machine 2.42
-Taken from pitch-black-2 ffc937f. Fix faults in the engine's repository, not here.
+Purple Jam Audio Machine 2.43
+Taken from pitch-black-2 b282f4f. Fix faults in the engine's repository, not here.
 cfc7749b96f63bd3  LICENSE-SADIE.txt
 fbb33e0b8bb6c23c  NOTICE.txt
-fb300716a885af90  WORLD.md
+8431fad47f31359b  WORLD.md
 3a914b0733078dbf  ears.js
 3892f779a3d99810  echoes-pong.json
 e154f0d5c32fae82  echoes-pong/cln.bin
@@ -22,10 +22,10 @@ dd70398fc48152a6  heads/D2.bin
 d2afc9d065868440  heads/H12.bin
 9e59f1ca068376d2  heads/H3.bin
 5e9035e80a9c8895  heads/H5.bin
-cffc753532921808  late.wasm
+42d39c763825682c  late.wasm
 f2d99bed31a298e7  pb3d-worklet.js
 1124265bf540f9d3  pb3d.js
 463bba83c4647437  pb3d.wasm
 294540ca16e412df  rain.js
-aa7b7d84b9cf531e  world-worklet.js
-2a3a1333d77b955e  world.js
+30c55ccd706cbead  world-worklet.js
+c43c846698302f66  world.js
