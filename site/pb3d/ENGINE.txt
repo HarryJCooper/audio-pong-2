@@ -1,36 +1,31 @@
-Purple Jam Audio Machine 2.39.1
-Taken with take.cjs. Fix faults in that repository, not here.
+Purple Jam Audio Machine 2.41, not listed yet
+Taken from pitch-black-2 c059cb5. Fix faults in the engine's repository, not here.
 cfc7749b96f63bd3  LICENSE-SADIE.txt
 fbb33e0b8bb6c23c  NOTICE.txt
-622c0abede6c4731  WORLD.md
+47a661dff9cf15b4  WORLD.md
 3a914b0733078dbf  ears.js
+3cba570ca8d4dc2d  echoes-pong.json
+483ed600f17c8f4e  echoes-pong/cln.bin
+d9831a3cdad11027  echoes-pong/don.bin
+808e3bddbb6e23b1  echoes-pong/emp.bin
+26ddc004fde85397  echoes-pong/end.bin
+0f1fdf93f1e213fa  echoes-pong/mau.bin
+f433076092cd31d1  echoes-pong/meg.bin
+5b3317dd331b6631  echoes-pong/mum.bin
+a10faa51e3d993e8  echoes-pong/plain.bin
+1f49e078363b3f76  echoes-pong/sch.bin
+b7e02b034c329bef  echoes-pong/sis.bin
+345b6f47a01186e4  echoes-pong/sla.bin
+42d782bf2c976b3d  echoes-pong/wal.bin
 5087c4e6b293c3fa  heads/D1.bin
 dd70398fc48152a6  heads/D2.bin
-bc6cca482c21ca0e  heads/H10.bin
 d2afc9d065868440  heads/H12.bin
-411513b9e58d7347  heads/H13.bin
-5253503756a1938b  heads/H15.bin
-48117551d1f471bd  heads/H20.bin
 9e59f1ca068376d2  heads/H3.bin
 5e9035e80a9c8895  heads/H5.bin
-1c4585afac78dae5  heads/H7.bin
 06b565c5900de81c  late.wasm
 f2d99bed31a298e7  pb3d-worklet.js
 1124265bf540f9d3  pb3d.js
 e363f7a1403c6a02  pb3d.wasm
 294540ca16e412df  rain.js
 aa7b7d84b9cf531e  world-worklet.js
-f2338fdc2900fa8d  world.js
-79c440bf0cb35673  echoes-pong.json
-27fdb087f0bb0487  echoes-pong/cln.bin
-d33ec3f308f656e4  echoes-pong/don.bin
-38306a03ad65cd22  echoes-pong/emp.bin
-4e7b7d743050cce5  echoes-pong/end.bin
-7c6144cfd0d0b3ea  echoes-pong/mau.bin
-2a9a2f219263efe9  echoes-pong/meg.bin
-72469060503d5a7c  echoes-pong/mum.bin
-4d78e12abec1ae60  echoes-pong/plain.bin
-f024b3e3d9c2972e  echoes-pong/sch.bin
-56617c068bbe5eb7  echoes-pong/sis.bin
-c69b275501e99b00  echoes-pong/sla.bin
-ce23ba9033500737  echoes-pong/wal.bin
+06cf01288fdaf54d  world.js

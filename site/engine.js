@@ -835,7 +835,9 @@ class Src {
       // wet 0 is a sound that is not in the place at all, such as the guide.
       const speech=this.bus==='speech',ball=this.n==='roll'||this.n.startsWith('b_');
       const share=this.wet>.025?Math.min(1.3,.4+this.wet*3)*(ball?world.clear:1):0;
-      this.at3d=world.add(v,this.bus,{x:this.x,y:this.y,z:this.z,bal:this.bal,ref:this.ref,speech,wet:share*(speech?.36:1),echo:Math.min(1,share*mix.echo),travel:ball?world.pass:0});
+      this.at3d=world.add(v,this.bus,{x:this.x,y:this.y,z:this.z,bal:this.bal,ref:this.ref,speech,wet:share*(speech?.36:1),echo:Math.min(1,share*mix.echo),travel:ball?world.pass:0,
+        // A mouth throws little treble behind it. The ball and feet sound all ways, so the room answers them brighter.
+        round:ball||/^(step|squeak|wood|steel|rug|room_shoe)/.test(this.n)});
       this.place(true);
       return true;
     }catch(e){

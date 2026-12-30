@@ -182,13 +182,15 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Neighbouring lanes are at least 3.5 dB further apart than in 2.9.0 in all eleven arenas. In whole matches the places were recognised 95% of the time, against 96% for 2.17.0, and none of 127 stretches of speech was hard to hear.
 - An independent check told the lanes apart 98 to 100% of the time in all 15 settings. It recognised places 96% of the time in rallies and 71% over a match. 3 of 195 stretches of speech were hard to hear. Nobody has listened to it yet.
 
-**Version 2.19.0, 30 December.** Rooms traced through detailed models, on engine 2.39.1.
+**Version 2.19.0, 30 December.** Rooms traced through detailed models, on engine 2.41. An earlier build with this number (238b3a9, on 2.39.1) was held back before it reached anybody: after the first third of a second its rooms sounded inside your head.
 
 - Eleven of the fifteen places now ring as a detailed model of them does, shelves of cups, tyres and all. They were traced ahead of time by the engine's own tools. The barn, the police road, the boardroom and the air duct still make their echo from their walls.
 - Nothing of the game's own is added to any room now: no slaps, springs, whistles or hummed notes, and no ring lengths set by hand. The older sound (`?oldsound`) keeps all of them and is the same to the last bit.
 - In a big room a sound close by now rings differently from one far off. In the sewer and the underpass that made near sounds ring up to 10 dB louder than in 2.18.0 and blurred the ball, so `wet` turns those two rooms down.
+- The ball and footsteps sound all ways, where a voice throws little treble behind it, so rooms answer them a little brighter (`round`).
+- `tests/rings.cjs` plays a click through the game's own code in every place and checks that it rings for its full time. The engine has several ways into a room, and one of them used to cut a sound off after .4 s without a word.
+- Rain, running water and other sounds made by the game are made ahead, where the police road used to hold the page up for a third of a second.
 - The traced rooms are under 3 MB. Only the first is waited for. The rest arrive behind the title page.
-- Neighbouring lanes are at least 3.0 dB further apart than in 2.9.0 in all eleven arenas.
-- Over two rounds of whole matches the places were recognised 92% of the time, against 95% in one round for 2.18.0, and 5 of 184 stretches of speech were hard to hear. The rubber ball is the weakest at 74%, mostly taken for Slater's arcade. Among the cathedral, the sewer and the throne room, 2 pieces of 100 were taken for one of the others.
-- In rallies the engine's longest step was 5.3 ms. One pause of 283 ms showed up in a rally of Colin's match and didn't come back in three more. Its cause isn't known.
-- Nobody has listened to it yet.
+- Neighbouring lanes are at least 2.8 dB further apart than in 2.9.0 in all eleven arenas.
+- Those made sounds also wait until no ball is in play. Rain takes a fifth of a second to make, and in a match started at once it stopped the page in mid rally.
+- Over two rounds of whole matches our own check recognised the place 92% of the time, and 3 of 246 stretches of speech were hard to hear. No rally in any of the eleven matches had a wait in it. Nobody has listened to it yet.

@@ -100,21 +100,25 @@ class Arena extends PBWorld.World {
     (async () => { for (const id in this.all) if (!this.over) await this.ready([id]); })().catch(e => console.warn('Rooms:', e));
     return this;
   }
+  /* a breath, and not while a ball is in play: rain alone takes a fifth of a second to make */
+  async calm() { do await new Promise(ok => setTimeout(ok, 5)); while (globalThis.AP?.C?.live && document.querySelector('#pad')?.dataset.m === 'game' && !this.over && await new Promise(ok => setTimeout(ok, 95, true))); }
   /* have these rooms' echoes here and worked out. A room somebody is in already keeps the sound it has. */
   ready(ids) {
     return Promise.all(ids.filter(id => this.all[id]).map(id => {
-      if (!this.done.has(id)) this.done.set(id, super.prepare({ rooms: { [id]: this.all[id] } }).then(() => {
+      if (!this.done.has(id)) this.done.set(id, this.calm().then(() => super.prepare({ rooms: { [id]: this.all[id] } })).then(async () => {
+        for (const [what, , , , , hz] of PB.spaces.all[id]?.engine?.sounds || []) { await this.calm(); if (!this.over) this.sound(what, hz); }
         const r = this.space.byId[id], v = this.rooms.get(r);
         if (v && r !== this.here && !v.on && ![...this.sources].some(s => s.sends.has(r))) { v.end(); this.rooms.delete(r); }
       }));
       return this.done.get(id);
     }));
   }
+  /* one of the sounds made here. Rain on a road takes a tenth of a second or more, so ready() makes them ahead */
+  sound(what, hz) { const key = what + hz; if (!this.made.has(key)) this.made.set(key, make[what](this.ctx, hz)); return this.made.get(key); }
   /* what is always sounding in a place, for as long as its background plays */
   fittings(id, g) {
     return (PB.spaces.all[id]?.engine?.sounds || []).map(([what, x, y, z, loud, hz, wet = 0]) => {
-      const key = what + hz; if (!this.made.has(key)) this.made.set(key, make[what](this.ctx, hz));
-      const n = this.ctx.createBufferSource(), v = this.ctx.createGain(); n.buffer = this.made.get(key); n.loop = true;
+      const n = this.ctx.createBufferSource(), v = this.ctx.createGain(); n.buffer = this.sound(what, hz); n.loop = true;
       const at = this.add(v, 'fitting', { x, y, z, ref: 1, wet, echo: 0 });
       Object.defineProperty(at, 'cull', { get: () => false, set() {} });
       n.connect(v); v.gain.value = g * loud; n.start();
@@ -190,7 +194,7 @@ class Arena extends PBWorld.World {
     const was = this.kind, leaned = this.leaning;
     this.kind = kind;
     try {
-      const first = { ref: o.ref, wet: o.wet, echo: o.echo, travel: o.travel || 0, plain: o.speech, g: 1, kind, width: o.width || 0,
+      const first = { ref: o.ref, wet: o.wet, echo: o.echo, travel: o.travel || 0, plain: o.speech, g: 1, kind, round: !!o.round, width: o.width || 0,
         ...(o.speech ? { facing: Math.atan2(-o.x, o.z || -.001) } : {}) };   // people talk to you, so the wall behind you gets most of it
       this.put(first, o); this.leaning = first.lean;
       const s = this.play(sound, first), update = s.update;
