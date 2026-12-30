@@ -175,8 +175,9 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - In whole matches 2 of 137 stretches of speech were hard to hear. In rallies the engine's longest step was 3.2 ms, and no task took 50 ms or more.
 - An independent check told every lane apart in all 15 settings. It recognised places 97% of the time in rallies and 71% over a match. The bedroom is the hardest to recognise over a match, at 23%. 6 of 197 stretches of speech were hard to hear.
 
-**Next version, 29 December.** Lighter, subtler rooms. Harry had found the shared engine's reverb "a bit heavy" and not "nuanced enough" in another game.
+**Version 2.18.0, 30 December.** Lighter, subtler rooms. Harry had found the shared engine's reverb "a bit heavy" and not "nuanced enough" in another game.
 
 - Up to 2.15.0 this game made most rooms 2 to 15 dB louder than the engine's own and added echoes on top. The engine in 2.16.0 began to hand a room's sound over later, which left all of that out of 2.16.0 and 2.17.0 without a word. It is back in place, but only as a trace: a room may be at most 5.5 dB louder than the engine makes it, and `tests/spaces.js` holds it to that. `tests/hitches.cjs` now says in `own` whether a place's own sound really is in the room (the cathedral has nothing added, so it says false).
 - The sewer, bedroom, throne room, rubber ball and underpass ring for a shorter time. The garage and the squash court have lost their flutter, and most of the hummed notes are gone or much quieter.
 - Neighbouring lanes are at least 3.5 dB further apart than in 2.9.0 in all eleven arenas. In whole matches the places were recognised 95% of the time, against 96% for 2.17.0, and none of 127 stretches of speech was hard to hear.
+- An independent check told the lanes apart 98 to 100% of the time in all 15 settings. It recognised places 96% of the time in rallies and 71% over a match. 3 of 195 stretches of speech were hard to hear. Nobody has listened to it yet.
