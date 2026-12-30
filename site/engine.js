@@ -388,8 +388,15 @@ function setRoom(secs,wet,dark=4000,size=.02) {
 // collection of apparently valid, truncated sounds in the cache.
 const completePacks=new Set();
 const packOf=new Map();
+// Colin borrows four other places.
+const roomsOf=p=>p==='cln'?[p,'far','sla','sis','don']:[p];
 for(const [p,index] of Object.entries(PB.index))for(const n of Object.keys(index))packOf.set(n,p);
-function getPack(p) {
+// A place's sounds, and its room worked out. A room that's slow to come makes its own echo, so it is never waited for long.
+async function getPack(p) {
+  const room=world&&PB.spaces.all[p]&&Promise.race([world.ready(roomsOf(p)).catch(()=>{}),new Promise(ok=>setTimeout(ok,6000))]);
+  await loadPack(p);await room;
+}
+function loadPack(p) {
   if(!Object.hasOwn(PB.index,p))return Promise.reject(new Error('Unknown pack '+p));
   return packs[p] ||= (async () => {
     const entries=Object.entries(PB.index[p]);

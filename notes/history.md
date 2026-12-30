@@ -181,3 +181,12 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The sewer, bedroom, throne room, rubber ball and underpass ring for a shorter time. The garage and the squash court have lost their flutter, and most of the hummed notes are gone or much quieter.
 - Neighbouring lanes are at least 3.5 dB further apart than in 2.9.0 in all eleven arenas. In whole matches the places were recognised 95% of the time, against 96% for 2.17.0, and none of 127 stretches of speech was hard to hear.
 - An independent check told the lanes apart 98 to 100% of the time in all 15 settings. It recognised places 96% of the time in rallies and 71% over a match. 3 of 195 stretches of speech were hard to hear. Nobody has listened to it yet.
+
+**Next version, 30 December.** Rooms traced through detailed models. The shared engine is a copy of its unreleased `engine-work` ce5270a.
+
+- Twelve of the fifteen places now ring as a detailed model of them does, shelves of cups, tyres and all. They were traced ahead of time by the engine's own tools. The barn, the police road, the boardroom and the air duct still make their echo from their walls.
+- Nothing of the game's own is added to any room now: no slaps, springs, whistles or hummed notes, and no ring lengths set by hand. The older sound (`?oldsound`) keeps all of them and is the same to the last bit.
+- Slater's arcade and the throne room are about 12 dB quieter than in 2.18.0, the cathedral 8 and the sewer 7. Voices and the ball had been turned down there because the rooms were loud, so they get more of the room back.
+- The traced rooms are 7 MB. Only the first is waited for: at 5 Mbit/s the engine is ready 7 seconds after the first tap, against 20 when all were.
+- Neighbouring lanes are at least 3.4 dB further apart than in 2.9.0 in all eleven arenas, and a ball straight ahead stays within 1.2 dB of the middle. In rallies the engine's longest step was 5.5 ms and no task took 50 ms or more.
+- In two rounds of whole matches the places were recognised 93% of the time, against 95% for 2.18.0, and 7 of 234 stretches of speech were hard to hear. The announcer is louder on the way into the sewer, where the opening line was one of them. Nobody has listened to it yet.

@@ -14,7 +14,7 @@
      CLEAR  how much of its own echo the ball keeps. Echo comes from every side, so with all of it the ball is hard to place.
             Hits and bounces keep all of theirs, and those say where you are. A small bright place can ask for less
    Backgrounds and crowds sit in the room too: BED and CROWD are how loud, and spaces.js says where.
-   The odd things a place does (cups, springs, circling echoes) are worked out in spaces.js and put into the engine's room.
+   Nothing is added to the engine's rooms: most were traced through a detailed model of the place. spaces.js holds the odd things for the older sound.
 
    To take a newer engine: node take.cjs GAME/site/pb3d VERSION, in the engine's own repository, then
    npm run check, the recordings in tests/, and listen. If the engine can't start, or a phone can't keep up, the
@@ -30,15 +30,16 @@ const MADE = {
   hay: { soak: [.6, .75, .9], stop: [8, 18, 30] }, rubber: { soak: [.03, .06, .3], stop: [10, 22, 40] }, wedges: 'cloth', open: 'sky'
 };
 const made = m => MADE[m] || m;
-/* The engine stretches how long a place rings, more the longer it is. This finds what to ask for, to end up at secs. */
-const ask = secs => .7 * Math.pow(Math.min(5.5, secs) / .7, 1 / 1.42);
+/* Rooms whose echo was traced ahead of time through a detailed model of the place, in the engine's repository: pb3d/echoes-pong.
+   The rest, and any whose file can't be had, make their own from their size and walls. */
+const TRACED = new Set(['mau', 'sla', 'don', 'meg', 'sis', 'mum', 'emp', 'cln', 'wal', 'end', 'sch', 'plain']);
 const PLAIN = 'plain';
 function rooms() {
   const all = {}, ids = Object.keys(PB.spaces.all);
   [...ids, PLAIN].forEach((id, i) => {
-    const s = PB.spaces.all[id] || { size: [6, 3, 8], you: 3, side: 'plaster', roof: 'plaster', floor: 'carpet', secs: [0, 0, 0, .45] }, [w, h, d] = s.size, z = i * APART;
+    const s = PB.spaces.all[id] || { size: [6, 3, 8], you: 3, side: 'plaster', roof: 'plaster', floor: 'carpet' }, [w, h, d] = s.size, z = i * APART;
     all[id] = { x: [-w / 2, w / 2], z: [z + s.you - d, z + s.you], high: h, wall: made(s.side), floor: made(s.floor), roof: made(s.roof), longest: 5, home: z,
-      ...(s.dead ? { dead: true } : {}), ...(s.engine?.street ? { open: 'street', high: s.engine.street, wall: 'concrete' } : s.side === 'open' ? { open: true } : { secs: ask(PB.spaces.all[id] ? PB.spaces.seconds({ ...s, ...s.engine })[3] : s.secs[3]) }) };
+      ...(s.dead ? { dead: true } : {}), ...(s.engine?.street ? { open: 'street', high: s.engine.street, wall: 'concrete' } : s.side === 'open' ? { open: true } : {}), ...(TRACED.has(id) ? { echo: id } : {}) };
   });
   return all;
 }
@@ -84,18 +85,30 @@ class Arena extends PBWorld.World {
   /* outs: where each kind of sound goes, so that the volume controls and the ducking still work. pb3d keeps four apart. */
   constructor(ctx, { outs, out }) {
     super(ctx, { out, push: 1 });
-    this.outs = outs; this.gates = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
+    this.outs = outs; this.ways = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
     this.home = 0; this.walk = 0; this.seats = new Set(); this.made = new Map();
     // pb3d keeps the echoes of the first four ways out apart, so they have to be these.
     for (const to of Object.values(outs).slice(0, 4)) { const n = PB3D.create(ctx); n.connect(to); n.disconnect(); }
   }
-  // The engine works the rooms out one at a time with a breath between, so that nothing on the title page stops for them.
+  // Only the first rooms are waited for. The rest are fetched and worked out behind the title page, a bit at a time, or as soon as a match asks for one.
   async open() {
-    const map = { rooms: rooms() };
-    await super.prepare(map);
-    this.loading = true; this.load(map); this.loading = false;
+    this.all = rooms(); this.done = new Map();
+    try { await PBWorld.echoes(new URL('pb3d/echoes-pong', document.baseURI).href); } catch (e) { console.warn('Traced rooms:', e); }
+    this.loading = true; this.load({ rooms: this.all }); this.loading = false;
+    await this.ready(['far', PLAIN]);
     this.listener(0, 0, 0);
+    (async () => { for (const id in this.all) if (!this.over) await this.ready([id]); })().catch(e => console.warn('Rooms:', e));
     return this;
+  }
+  /* have these rooms' echoes here and worked out. A room somebody is in already keeps the sound it has. */
+  ready(ids) {
+    return Promise.all(ids.filter(id => this.all[id]).map(id => {
+      if (!this.done.has(id)) this.done.set(id, super.prepare({ rooms: { [id]: this.all[id] } }).then(() => {
+        const r = this.space.byId[id], v = this.rooms.get(r);
+        if (v && r !== this.here && !v.on && ![...this.sources].some(s => s.sends.has(r))) { v.end(); this.rooms.delete(r); }
+      }));
+      return this.done.get(id);
+    }));
   }
   /* what is always sounding in a place, for as long as its background plays */
   fittings(id, g) {
@@ -136,29 +149,20 @@ class Arena extends PBWorld.World {
   room(r) {
     if (this.loading) return null;
     let v = this.rooms.get(r);
-    if (!v) { v = super.room(r); this.furnish(r, v); this.gates.set(r, {}); this.#few(r); }
-    if (!this.kind) return v;
-    const gates = this.gates.get(r);
-    return { bus: gates[this.kind] ||= this.gate(this.kind, v.bus) };
+    if (!v) { v = super.room(r); this.#few(r); }
+    return v;
   }
-  /* the way into a place's echo for one kind of sound */
-  way(kind, r) { const was = this.kind; this.kind = kind; try { return this.room(r).bus; } finally { this.kind = was; } }
-  gate(kind, to) { const g = held(this.ctx.createGain()); g.gain.value = this.levels[kind] ?? 1; g.connect(to); return g; }
-  /* The engine hands a room's ring over to the browser the first time it is heard. Until then it waits in tail, so that is where the
-     place's own echoes go in. The buffer is shared with every room of the same shape, so it is copied, never written on. */
-  furnish(r, v) {
-    const b = v.tail || v.conv.buffer, s = PB.spaces.all[r.id];
-    if (r.id === PLAIN || !b || s.dead) return;
-    const sr = this.ctx.sampleRate, [l, q] = PB.spaces.build(r.id, 'near', sr, r.open === true ? null : [b.getChannelData(0), b.getChannelData(1)]);
-    const n = this.ctx.createBuffer(2, l.length, sr); n.copyToChannel(l, 0); n.copyToChannel(q, 1);
-    if (v.tail) v.tail = n; else v.conv.buffer = n;
+  /* the way into a place's echo for one kind of sound that comes from all over it, so equally by each of the engine's ways in */
+  way(kind, r) {
+    const g = held(this.ctx.createGain()); g.gain.value = this.levels[kind] ?? 1; this.room(r).take({ wait: g }, [.7, 0, .7, 0]);
+    this.ways.get(kind)?.disconnect(); this.ways.set(kind, g); return g;
   }
   #few(now) {
-    for (const [r, v] of this.rooms) { if (this.rooms.size <= 6) break; if (r === now || r === this.here || v.on || [...this.sources].some(s => s.sends.has(r))) continue; v.end(); this.rooms.delete(r); this.gates.delete(r); }
+    for (const [r, v] of this.rooms) { if (this.rooms.size <= 6) break; if (r === now || r === this.here || v.on || [...this.sources].some(s => s.sends.has(r))) continue; v.end(); this.rooms.delete(r); }
   }
   /* The first step into a place costs the most, up to a few frames. Take it now, in places a match will move to later. */
   visit(ids) { const { home, walk } = this; for (const id of ids) { this.home = this.prepare(id).home; this.stand(0); } this.home = home; this.stand(walk); }
-  prepare(id) { const kind = this.kind; this.kind = null; const r = this.space.byId[id]; this.room(r); this.kind = kind; return r; }
+  prepare(id) { const r = this.space.byId[id]; this.room(r); return r; }
   /* go into a place. What is playing comes along, and the last place's echo fades as this one's begins */
   enter(id) { const r = this.prepare(id); this.home = r.home; this.box = null; this.stand(); this.clear = PB.spaces.all[id]?.engine?.clear ?? CLEAR; this.spot = id; for (const q of this.seats) q.move(); return r; }
   /* the player walks from wall to wall as they cross the court. x from -1 to 1 */
@@ -186,7 +190,7 @@ class Arena extends PBWorld.World {
     const was = this.kind, leaned = this.leaning;
     this.kind = kind;
     try {
-      const first = { ref: o.ref, wet: o.wet, echo: o.echo, travel: o.travel || 0, plain: o.speech, g: 1, width: o.width || 0,
+      const first = { ref: o.ref, wet: o.wet, echo: o.echo, travel: o.travel || 0, plain: o.speech, g: 1, kind, width: o.width || 0,
         ...(o.speech ? { facing: Math.atan2(-o.x, o.z || -.001) } : {}) };   // people talk to you, so the wall behind you gets most of it
       this.put(first, o); this.leaning = first.lean;
       const s = this.play(sound, first), update = s.update;
@@ -215,7 +219,7 @@ class Arena extends PBWorld.World {
     const q = this.leaning || 0, off = LEAN * Math.abs(q) ** CURVE; this.set(v.lean.l.gain, PBSpace.db(q > 0 ? off : 0), first); this.set(v.lean.r.gain, PBSpace.db(q < 0 ? off : 0), first);
   }
   /* the late sound's share for each kind of sound */
-  level(kind, v, secs) { this.levels[kind] = v; for (const g of this.gates.values()) if (g[kind]) g[kind].gain.setTargetAtTime(v, this.ctx.currentTime, secs / 3); }
+  level(kind, v, secs) { this.levels[kind] = v; this.amount(kind, v); this.ways.get(kind)?.gain.setTargetAtTime(v, this.ctx.currentTime, secs / 3); }
   /* the audio clock falling behind the real one means the phone can't keep up. First the second echoes go, then the engine */
   keepUp() {
     const c = this.ctx, t = performance.now() / 1000, a = c.currentTime, m = this.clock;
@@ -227,7 +231,7 @@ class Arena extends PBWorld.World {
   }
   /* the place goes on ringing under a crowd or a hum as well as under single sounds */
   rings(busy) { busy.add(this.here); super.rings(busy, true); }
-  end() { for (const s of [...this.sources]) s.end(); for (const r of this.rooms.values()) r.end(); setTimeout(() => { this.late.disconnect(); this.out.disconnect(); }, 400); }
+  end() { this.over = true; for (const s of [...this.sources]) s.end(); for (const r of this.rooms.values()) r.end(); setTimeout(() => { this.late.disconnect(); this.out.disconnect(); }, 400); }
 }
 let off = false;
 try { off = new URLSearchParams(location.search).has('oldsound'); } catch {}
