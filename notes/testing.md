@@ -16,6 +16,7 @@ Start the game first with `npm start`, which serves http://127.0.0.1:8787/. Brow
 | `node tests/clash.cjs URL OLD_URL` | A new engine uses no name the game has given to something of its own |
 | `node tests/cost.cjs URL 9` | How much of one processor core each arena takes, with the same sounds in each. Nothing else may be running |
 | `node tests/long.cjs URL 300` | Hold-ups in rallies over five minutes of matches, and how many 3D players were made |
+| `python3 tests/back.py OUT` | Single echoes that could be taken for a second hit, in a recording from spaces-record.cjs |
 | `node tests/spaces-record.cjs URL OUT` then `python3 tests/spaces-check.py --dry DRY OUT` | How loud and long each arena's echo is, which arenas are easily confused, and whether the ball still comes from the right side. Record `DRY` with `ECHO=0` in the boardroom, `dir`. Add `?oldsound` to the URL to hear the game without the shared engine |
 | `node tests/spaces-tour.cjs URL OUT` | A short real rally in every arena, recorded. With `FULL=1`, the whole first meeting with everything they say, and a list of every sound that started, for finding what buries a line |
 | `node tests/sim.js` | How hard each opponent is |

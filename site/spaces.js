@@ -36,6 +36,8 @@ const SOAK = {
    engine: what changes in the shared engine, which works out for itself how loud a place rings.
    dip: how far the background falls while the ball is in play, .78 if it isn't given.
    clear: how much of its echo the rolling ball keeps there. Every other sound sets the room off as it would in life, so nothing here turns a room up or down. bed: where the place's recording comes from, right, up and behind, and crowd: where the people are.
+   off: how many metres the court lies to the right of the middle. In the middle of a wide hall both side walls answer at the same moment, like a second hit.
+   wall: what the side walls are to the engine, if not `side`.
    sounds: things that are always there, each with where it is from your ears (right, up, behind), how loud, and its pitch.
    The rest are the odd things that a few of the places do, each with its level against the plain room, and those, secs, near and far
    are for the older sound only. The shared engine's rooms are traced, and nothing is added to them. */
@@ -57,7 +59,7 @@ const SPACES = {
     near: -10.5, far: -7.5, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]], engine: { tame: .4, dip: .5, clear: .08, sounds: [['stream', .6, -1.4, -2.2, 2.4], ['drip', -.9, -1.2, -4, 1.1, 0, 1]], bed: [[-1.2, 1.1, -7], [1.1, -1.4, 4]], crowd: [0, .4, 9] } },
   sis: { name: 'a stone cathedral with a lantern tower',
     size: [24, 26, 62], you: 16, gap: 8, side: 'stone', roof: 'stone', floor: 'stone', back: 'stone', front: 'stone', full: 30, secs: [10, 9.5, 8.6, 7.2, 4.6, 2.3, 1],
-    near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { clear: .6, sounds: [['organ', 5, 3, -13, 7, 146.8]], dip: .2, swell: 0, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9] } },
+    near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { off: 3, wall: 'pillars', clear: .6, sounds: [['organ', 5, 3, -13, 7, 146.8]], dip: .2, swell: 0, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9] } },
   off: { name: 'a wet road between two blast walls, with nothing overhead',
     size: [30, 40, 90], you: 40, gap: 8, side: 'open', roof: 'open', floor: 'concrete', back: 'open', front: 'open', full: 0, secs: [.25, .25, .25, .2, .2, .15, .1],
     near: -8, far: -8, talk: -10, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]], engine: { street: 9, sounds: [['rain', 5.5, -.4, -4.5, 1.75, 'metal'], ['rain', -4, -1.5, -1.5, .87, 'concrete'], ['rain', 1.5, -1.5, 3, .64, 'concrete']], bed: [[-3, 1.6, 1], [12, -1, -5]], crowd: [2, .3, 6] } },

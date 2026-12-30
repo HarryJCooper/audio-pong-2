@@ -28,6 +28,7 @@ const LOUD = .62, LEAN = 31, CURVE = 1.64, ASIDE = .75, PASS = 2, CLEAR = .36, E
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* What the engine calls the surfaces in spaces.js. The numbers are the share soaked up at 250 Hz, 1 kHz and 4 kHz. */
 const MADE = {
+  pillars: { soak: [.05, .06, .1], stop: [12, 25, 44], rough: .6 },   // a stone wall with columns and chapels along it, which breaks up what it sends back
   boards: 'wood', machines: { soak: [.15, .12, .15], stop: [8, 20, 34] }, marble: 'stone', steel: 'metal', bedding: 'cloth',
   hay: { soak: [.6, .75, .9], stop: [8, 18, 30] }, rubber: { soak: [.2, .14, .3], stop: [10, 22, 40] }, wedges: 'cloth', open: 'sky'
 };
@@ -40,7 +41,8 @@ function rooms() {
   const all = {}, ids = Object.keys(PB.spaces.all);
   [...ids, PLAIN].forEach((id, i) => {
     const s = PB.spaces.all[id] || { size: [6, 3, 8], you: 3, side: 'plaster', roof: 'plaster', floor: 'carpet' }, [w, h, d] = s.size, z = i * APART;
-    all[id] = { x: [-w / 2, w / 2], z: [z + s.you - d, z + s.you], high: h, wall: made(s.side), floor: made(s.floor), roof: made(s.roof), longest: 5, home: z,
+    const off = s.engine?.off || 0;
+    all[id] = { x: [-w / 2 - off, w / 2 - off], z: [z + s.you - d, z + s.you], high: h, wall: made(s.engine?.wall || s.side), floor: made(s.floor), roof: made(s.roof), longest: 5, home: z,
       ...(s.dead ? { dead: true } : {}), ...(s.engine?.street ? { open: 'street', high: s.engine.street, wall: 'concrete' } : s.side === 'open' ? { open: true } : {}), ...(TRACED.has(id) ? { echo: id } : {}),
       // an end that is open sends nothing back. From engine 2.49; before that it says nothing
       ...(s.side !== 'open' && (s.back === 'open' || s.front === 'open') ? { ends: { front: s.front === 'open', back: s.back === 'open' } } : {}) };

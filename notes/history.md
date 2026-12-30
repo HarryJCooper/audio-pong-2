@@ -226,3 +226,7 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The engine now has a `ways` of its own, so ours is `inlets`. `tests/clash.cjs` finds names of that kind too.
 - `tests/cost.cjs` measures how much of a processor core each arena takes: 35% on average in a trial on a cloud machine, 32% in 2.21.0.
 - Every step between neighbouring lanes is at least 3 dB wider than in 2.9.0. Over two rounds of whole matches our own check recognised the place 91% of the time, 7 of 246 stretches of speech were hard to hear, and the ball stood out from everything else about as well as in 2.20.0. The longest wait in a rally was 90 ms, inside the browser. Nobody has listened to it yet.
+
+**Version 2.23.0, not finished.** It goes out with the next engine version. 2.22.0 is commit 3ac642a and passed its sound check.
+
+- In the cathedral a hit from the far end came back once, 62 ms later, like a faint second hit: the court lay in the middle, and both side walls answered at the same moment. The court now lies 3 m off the middle, and the walls are broken up by columns and chapels, as such walls are. The strongest single echo stands 6 dB out of the ring instead of 10. `tests/back.py` measures it.
