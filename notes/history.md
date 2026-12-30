@@ -214,7 +214,15 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The announcer is 2 dB louder when naming an arena, over the last of the menu music and the cheer.
 - Every step between neighbouring lanes is within about 1 dB of 2.20.0, and in whole matches the ball stands out from everything else about as well. Over two rounds of those our own check recognised the place 91% of the time, and 5 of 245 stretches of speech were hard to hear. No wait in a rally was over 65 ms. Nobody has listened to it yet.
 
-**Version 2.22.0, not finished.** It waits for engine 2.48 to pass its own checks. 2.21.0 is commit 30c413d.
+**Version 2.22.0, 30 December.** Truer rooms and no hold-ups in long games, on engine 2.48.
 
-- Hits at the garage are another 3 dB softer, because the ball was only just above their ring in the first instants. It now stands 8 to 9 dB clear .1 s after a hit, where 2.21.0 had 6.
-- `voice` in `arena.js` no longer stops the engine from using a finished sound's parts again, which 2.48 does. What leans the ball to one side now belongs to the way out and is used again with them. In five minutes of matches with 2.48, 82 players were made instead of 1,804. `tests/long.cjs` counts them.
+- The twelve traced rooms are worked out again with bare walls as they are in life, and nothing forces how long they ring. Most then rang two to three times too long. One reason was that the model walled up ends that are open in the game: the underpass and the sewer. Those are open now, and so are the back of the wall court and half the garage door.
+- The rest are furnished until they ring as a real place of that kind does: customers, coats and padded benches in the café, curtains and customers at Slater's, children and coats in the gym, side tunnels in the sewer, curtains and clothes in the bedroom, people and tapestries in the cathedral and the throne room. What is in each is in [places-pong.json](places-pong.json). The café rings for .7 s, the garage 1.4, the cathedral and the throne room about 5. If a room rings too long, change what is in it or its size, never the echo.
+- The giant ball's rubber soaks up more bass, because a blown-up skin lets it through. That is an estimate, not a measurement.
+- Hits at the garage are another 3 dB softer. With the shorter ring, the ball stands 9 to 10 dB clear of a hit .1 s after it, where 2.21.0 had 6.
+- Hits inside the giant ball are softer too, for the same reason.
+- The rolling ball at Slater's keeps less of the echo, now that the arcade has more.
+- `voice` in `arena.js` lets the engine use a finished sound's parts again. What leans the ball to one side belongs to the way out and is used again with them. `tests/long.cjs` counts what is made anew: 84 players in five minutes of matches instead of 1,804.
+- The engine now has a `ways` of its own, so ours is `inlets`. `tests/clash.cjs` finds names of that kind too.
+- `tests/cost.cjs` measures how much of a processor core each arena takes: 35% on average in a trial on a cloud machine, 32% in 2.21.0.
+- Every step between neighbouring lanes is at least 3 dB wider than in 2.9.0. Over two rounds of whole matches our own check recognised the place 91% of the time, 7 of 246 stretches of speech were hard to hear, and the ball stood out from everything else about as well as in 2.20.0. The longest wait in a rally was 90 ms, inside the browser. Nobody has listened to it yet.

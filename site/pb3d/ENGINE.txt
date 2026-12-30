@@ -1,31 +1,31 @@
-Purple Jam Audio Machine 2.47.1, not listed yet
-Taken from pitch-black-2 8f3da0c. Fix faults in the engine's repository, not here.
+Purple Jam Audio Machine 2.48
+Taken from pitch-black-2 bc811fc. Fix faults in the engine's repository, not here. The echoes-pong files are not that commit's: they were worked out with the same tracer, 30 December 2026, from the rooms in notes/places-pong.json.
 cfc7749b96f63bd3  LICENSE-SADIE.txt
 fbb33e0b8bb6c23c  NOTICE.txt
-0d293957865c6510  WORLD.md
+8da111d19e14e95e  WORLD.md
 3a914b0733078dbf  ears.js
-3892f779a3d99810  echoes-pong.json
-e154f0d5c32fae82  echoes-pong/cln.bin
-1c0e6ad21ac381cd  echoes-pong/don.bin
-5486300e561092e5  echoes-pong/emp.bin
-ee98ec69992721da  echoes-pong/end.bin
-95884856792cf7ef  echoes-pong/mau.bin
-0daa2ae9acd82d5f  echoes-pong/meg.bin
-01ac0ac54fb61a45  echoes-pong/mum.bin
-6d34651abf9d49bb  echoes-pong/plain.bin
-c3543d224354ad54  echoes-pong/sch.bin
-1b27be43999ae79a  echoes-pong/sis.bin
-3d1cc45a139aa124  echoes-pong/sla.bin
-397a6a12eac49269  echoes-pong/wal.bin
+a8f2906d19f3f377  echoes-pong.json
+c5ac20b78ea06346  echoes-pong/cln.bin
+cbfc75a7d9c84902  echoes-pong/don.bin
+78b915826166deb5  echoes-pong/emp.bin
+b6013c1d9fd69bef  echoes-pong/end.bin
+9664348b674fc8b2  echoes-pong/mau.bin
+0b168617682c7713  echoes-pong/meg.bin
+d6846c11bbc3708b  echoes-pong/mum.bin
+0bb8843adb83168d  echoes-pong/plain.bin
+ceea9de1edfb8008  echoes-pong/sch.bin
+3e7a66d9be47a567  echoes-pong/sis.bin
+c1a452bcaf8bf932  echoes-pong/sla.bin
+9ac055372bdd0c54  echoes-pong/wal.bin
 5087c4e6b293c3fa  heads/D1.bin
 dd70398fc48152a6  heads/D2.bin
 d2afc9d065868440  heads/H12.bin
 9e59f1ca068376d2  heads/H3.bin
 5e9035e80a9c8895  heads/H5.bin
 706e36a7b425c743  late.wasm
-f2d99bed31a298e7  pb3d-worklet.js
-1124265bf540f9d3  pb3d.js
+cd83484a8968f340  pb3d-worklet.js
+22fd8bdd7e636c47  pb3d.js
 463bba83c4647437  pb3d.wasm
 294540ca16e412df  rain.js
 00018292f9554c31  world-worklet.js
-c3e05ffceed8937e  world.js
+b1881aa3f888583a  world.js

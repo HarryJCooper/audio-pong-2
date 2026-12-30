@@ -29,7 +29,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* What the engine calls the surfaces in spaces.js. The numbers are the share soaked up at 250 Hz, 1 kHz and 4 kHz. */
 const MADE = {
   boards: 'wood', machines: { soak: [.15, .12, .15], stop: [8, 20, 34] }, marble: 'stone', steel: 'metal', bedding: 'cloth',
-  hay: { soak: [.6, .75, .9], stop: [8, 18, 30] }, rubber: { soak: [.03, .06, .3], stop: [10, 22, 40] }, wedges: 'cloth', open: 'sky'
+  hay: { soak: [.6, .75, .9], stop: [8, 18, 30] }, rubber: { soak: [.2, .14, .3], stop: [10, 22, 40] }, wedges: 'cloth', open: 'sky'
 };
 const made = m => MADE[m] || m;
 /* Rooms whose echo was traced ahead of time through a detailed model of the place, in the engine's repository: pb3d/echoes-pong.
@@ -41,7 +41,9 @@ function rooms() {
   [...ids, PLAIN].forEach((id, i) => {
     const s = PB.spaces.all[id] || { size: [6, 3, 8], you: 3, side: 'plaster', roof: 'plaster', floor: 'carpet' }, [w, h, d] = s.size, z = i * APART;
     all[id] = { x: [-w / 2, w / 2], z: [z + s.you - d, z + s.you], high: h, wall: made(s.side), floor: made(s.floor), roof: made(s.roof), longest: 5, home: z,
-      ...(s.dead ? { dead: true } : {}), ...(s.engine?.street ? { open: 'street', high: s.engine.street, wall: 'concrete' } : s.side === 'open' ? { open: true } : {}), ...(TRACED.has(id) ? { echo: id } : {}) };
+      ...(s.dead ? { dead: true } : {}), ...(s.engine?.street ? { open: 'street', high: s.engine.street, wall: 'concrete' } : s.side === 'open' ? { open: true } : {}), ...(TRACED.has(id) ? { echo: id } : {}),
+      // an end that is open sends nothing back. From engine 2.49; before that it says nothing
+      ...(s.side !== 'open' && (s.back === 'open' || s.front === 'open') ? { ends: { front: s.front === 'open', back: s.back === 'open' } } : {}) };
   });
   return all;
 }
@@ -96,7 +98,7 @@ class Arena extends PBWorld.World {
   /* outs: where each kind of sound goes, so that the volume controls and the ducking still work. pb3d keeps four apart. */
   constructor(ctx, { outs, out }) {
     super(ctx, { out, push: 0, barriers: 0 });
-    this.outs = outs; this.ways = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
+    this.outs = outs; this.inlets = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
     this.home = 0; this.walk = 0; this.beds = new Set(); this.made = new Map();
     // pb3d keeps the echoes of the first four ways out apart, so they have to be these.
     for (const to of Object.values(outs).slice(0, 4)) { const n = PB3D.create(ctx); n.connect(to); n.disconnect(); }
@@ -170,7 +172,7 @@ class Arena extends PBWorld.World {
   /* the way into a place's echo for one kind of sound that comes from all over it, so by the way in that the engine keeps for what is far off */
   way(kind, r) {
     const g = held(this.ctx.createGain()); g.gain.value = this.levels[kind] ?? 1; this.room(r).take({ wait: g }, [0, 0, 1, 0]);
-    this.ways.get(kind)?.disconnect(); this.ways.set(kind, g); return g;
+    this.inlets.get(kind)?.disconnect(); this.inlets.set(kind, g); return g;
   }
   #few(now) {
     for (const [r, v] of this.rooms) { if (this.rooms.size <= 6) break; if (r === now || r === this.here || v.on || [...this.sources].some(s => s.sends.has(r))) continue; v.end(); this.rooms.delete(r); }
@@ -242,7 +244,7 @@ class Arena extends PBWorld.World {
     const q = this.leaning || 0, off = LEAN * Math.abs(q) ** CURVE; this.set(v.lean.l.gain, PBSpace.db(q > 0 ? off : 0), first); this.set(v.lean.r.gain, PBSpace.db(q < 0 ? off : 0), first);
   }
   /* the late sound's share for each kind of sound */
-  level(kind, v, secs) { this.levels[kind] = v; this.amount(kind, v); this.ways.get(kind)?.gain.setTargetAtTime(v, this.ctx.currentTime, secs / 3); }
+  level(kind, v, secs) { this.levels[kind] = v; this.amount(kind, v); this.inlets.get(kind)?.gain.setTargetAtTime(v, this.ctx.currentTime, secs / 3); }
   /* the audio clock falling behind the real one means the phone can't keep up. First the second echoes go, then the engine */
   keepUp() {
     const c = this.ctx, t = performance.now() / 1000, a = c.currentTime, m = this.clock;
