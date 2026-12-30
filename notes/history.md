@@ -213,3 +213,8 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - The sewer's running water takes a fifth as long to make, which had held up the first ball of the last match by 180 ms.
 - The announcer is 2 dB louder when naming an arena, over the last of the menu music and the cheer.
 - Every step between neighbouring lanes is within about 1 dB of 2.20.0, and in whole matches the ball stands out from everything else about as well. Over two rounds of those our own check recognised the place 91% of the time, and 5 of 245 stretches of speech were hard to hear. No wait in a rally was over 65 ms. Nobody has listened to it yet.
+
+**Version 2.22.0, not finished.** It waits for engine 2.48 to pass its own checks. 2.21.0 is commit 30c413d.
+
+- Hits at the garage are another 3 dB softer, because the ball was only just above their ring in the first instants. It now stands 8 to 9 dB clear .1 s after a hit, where 2.21.0 had 6.
+- `voice` in `arena.js` no longer stops the engine from using a finished sound's parts again, which 2.48 does. What leans the ball to one side now belongs to the way out and is used again with them. In five minutes of matches with 2.48, 82 players were made instead of 1,804. `tests/long.cjs` counts them.

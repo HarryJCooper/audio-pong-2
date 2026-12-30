@@ -51,7 +51,7 @@ const SPACES = {
     near: -9, far: -8, springs: 4, talk: -2, engine: { dip: .5, clear: .35, sounds: [['games', -4.2, .1, -3.5, .42, 330], ['games', 4.2, .1, 1.5, .3, 196]], bed: [[-4.4, -.3, -3], [4.4, -.3, 2]], crowd: [0, .2, 3] } },
   don: { name: 'a corrugated steel garage that rattles between its walls',
     size: [6.2, 4, 12], you: 3.5, gap: 6, side: 'steel', roof: 'steel', floor: 'concrete', back: 'steel', front: 'steel', full: 14, secs: [1.4, 1.7, 2, 2, 1.7, 1.2, .7],
-    near: -3.5, far: -1, talk: -4, flutter: [0, 6.2, .7], ring: [[331, 1.2, -1], [517, 1, -2], [874, .8, -3]], engine: { clear: .066, bed: [[-2.7, -.5, 1.5], [2.7, 0, -3.5]], crowd: [0, .2, 2.8] } },
+    near: -3.5, far: -1, talk: -4, flutter: [0, 6.2, .7], ring: [[331, 1.2, -1], [517, 1, -2], [874, .8, -3]], engine: { tame: .35, clear: .066, bed: [[-2.7, -.5, 1.5], [2.7, 0, -3.5]], crowd: [0, .2, 2.8] } },
   meg: { name: 'a brick sewer pipe that goes on for ever',
     size: [3, 3, 120], you: 40, gap: 7, side: 'brick', roof: 'brick', floor: 'concrete', back: 'open', front: 'open', full: 3, secs: [4.2, 3.9, 3.4, 2.9, 2.2, 1.3, .7],
     near: -10.5, far: -7.5, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]], engine: { tame: .45, dip: .5, clear: .08, sounds: [['stream', .6, -1.4, -2.2, 2.4], ['drip', -.9, -1.2, -4, 1.1, 0, 1]], bed: [[-1.2, 1.1, -7], [1.1, -1.4, 4]], crowd: [0, .4, 9] } },

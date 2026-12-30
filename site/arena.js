@@ -222,15 +222,21 @@ class Arena extends PBWorld.World {
   /* as in world.js, but each kind of sound leaves by its own way out, so its volume control still works, and one ear can be favoured */
   voice(to, wall) {
     to = this.outs[this.kind] || to || this.out;
-    const c = this.ctx, v = super.voice(to, wall), pan = v.pan;
-    if (this.leaning !== undefined) {
-      const split = c.createChannelSplitter(2), l = held(c.createGain()), r = held(c.createGain()), join = c.createChannelMerger(2);
-      pan.output.disconnect(); pan.output.connect(split); split.connect(l, 0); split.connect(r, 1); l.connect(join, 0, 0); r.connect(join, 0, 1); join.connect(to);
-      v.lean = { l, r, all: [split, l, r, join] };
-    }
-    return v;
+    if (this.leaning === undefined) return super.voice(to, wall);
+    // From 2.48 the engine uses a finished sound's parts again, if they lead to the same place. So what does the leaning is part of the way out, and is found again with them.
+    const lean = this.spare?.find(o => o.to.lean?.to === to && !o.wall === !wall)?.to.lean || this.#lean(to);
+    for (const n of [lean.l, lean.r]) { n.gain.cancelScheduledValues(this.ctx.currentTime); n.gain.want = undefined; }
+    const v = super.voice(lean.all[0], wall); v.lean = lean; return v;
   }
-  drop(v, wait = 0) { super.drop(v, wait); if (v.lean) setTimeout(() => { for (const n of v.lean.all) n.disconnect(); }, wait + 260); }
+  #lean(to) {
+    const c = this.ctx, split = c.createChannelSplitter(2), l = held(c.createGain()), r = held(c.createGain()), join = c.createChannelMerger(2);
+    split.connect(l, 0); split.connect(r, 1); l.connect(join, 0, 0); r.connect(join, 0, 1); join.connect(to);
+    return split.lean = { to, l, r, all: [split, l, r, join] };
+  }
+  drop(v, wait = 0) {
+    const kept = this.resting; super.drop(v, wait);
+    if (v.lean && !(this.resting > kept)) setTimeout(() => { for (const n of v.lean.all) n.disconnect(); }, wait + 260);
+  }
   aim(v, at, g, loss, echo, first, y) { super.aim(v, at, g, loss, echo, first, y);
     if (!v.lean) return;
     const q = this.leaning || 0, off = LEAN * Math.abs(q) ** CURVE; this.set(v.lean.l.gain, PBSpace.db(q > 0 ? off : 0), first); this.set(v.lean.r.gain, PBSpace.db(q < 0 ? off : 0), first);
