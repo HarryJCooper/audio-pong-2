@@ -355,7 +355,7 @@ function stepInto(id,name,{swell=0,door=0,talk=0,wet=1}={}){
 }
 function setSpace(id){
   const s=PB.spaces.all[id];
-  if(world&&stepInto(id,id,{...s,...s.engine}))return;
+  if(world&&stepInto(id,id,{swell:s.swell,door:s.door,...s.engine}))return;
   moveTo(id,prepare(id),{hangs:Math.min(6,PB.spaces.seconds(s)[3]),swell:s.swell,door:s.door,talk:s.talk});
 }
 // Somebody opens the door, and shuts it again.
@@ -834,7 +834,7 @@ class Src {
       signal.connect(lp);lp.connect(v);
       // wet 0 is a sound that is not in the place at all, such as the guide.
       const speech=this.bus==='speech',ball=this.n==='roll'||this.n.startsWith('b_');
-      const share=this.wet>.025?Math.min(1.3,.4+this.wet*3)*(ball?world.clear:1):0;
+      const share=this.wet>.025?ball?world.clear:1:0;
       this.at3d=world.add(v,this.bus,{x:this.x,y:this.y,z:this.z,bal:this.bal,ref:this.ref,speech,wet:share*(speech?.36:1),echo:Math.min(1,share*mix.echo),travel:ball?world.pass:0,
         // A mouth throws little treble behind it. The ball and feet sound all ways, so the room answers them brighter.
         round:ball||/^(step|squeak|wood|steel|rug|room_shoe)/.test(this.n)});

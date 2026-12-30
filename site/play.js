@@ -1025,7 +1025,7 @@ async function match(i, o = {}) {
   ],true);
   if(id==='cln')PB.visit(['far','sla','sis','don']);
   PB.setSpace(id);
-  place('a_' + id, {far:.58,mum:.9,sis:.6}[id]||.83);
+  place('a_' + id, {far:.58,mum:.9,sis:.6,cln:.6,dir:.6}[id]||.83);
   const familiar=o.tournament&&!again&&save.met[id]&&save.best>i;
   PB.places?.arrive(id,{again:again||familiar,quick:o.quick,house:o.house});
   music('u_' + id, .4); if (!o.mute) PB.getPack((FOES[i + 1] || FOES[0]).id).catch(() => {});
@@ -1044,7 +1044,7 @@ async function match(i, o = {}) {
     crowd.fade(.012,.5);
     PB.musVol(.15,.5);
     await wait(.8);
-    await say(id+'_in',{g:1.25*(hall[id]||1)});
+    await say(id+'_in',{g:1.6*(hall[id]||1)});
     const follow=id==='cln'&&(!o.tournament||colinHits(save)!==211)?'cln_turn':id+'_hi2';
     await say(...[id+'_hi',follow].filter(k=>L[k]));
     if(id==='cln')await say('cln_q1','cln_q2','cln_q3');

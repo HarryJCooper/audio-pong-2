@@ -5,14 +5,16 @@
    first echoes back from the real walls, and rings the room. The walls stay put while you walk, so they close in
    on the side you run to.
 
-   A ball that is only true to life is hard to follow, so four things are pushed, all of them inside the engine:
+   The rooms are as they would be in life: how loud they answer, how long they ring and how big they are (push: 0). A ball that is
+   only true to life is hard to follow, so these are still pushed, for the sounds of the court alone and never for the room:
      LOUD   how strongly a sound grows as it comes, on top of the engine's own fall with distance
      LEAN   how much quieter a sound to one side gets in the other ear, in dB, on top of what the head itself does. That
             hardly changes past 60 degrees, so CURVE saves most of the lean for the last step out to the side
      ASIDE  how much less of its echo the ball has when it is right out to one side, where the echo would fill the far ear
      PASS   how much a moving sound's pitch bends
      CLEAR  how much of its own echo the ball keeps. Echo comes from every side, so with all of it the ball is hard to place.
-            Hits and bounces keep all of theirs, and those say where you are. A small bright place can ask for less
+            Hits, bounces, steps and voices keep all of theirs, as loud as in life, and those say where you are.
+            A small bright place leaves the ball less, because there the echo is louder than the ball
    Backgrounds and crowds sit in the room too: BED and CROWD are how loud, and spaces.js says where.
    Nothing is added to the engine's rooms: most were traced through a detailed model of the place. spaces.js holds the odd things for the older sound.
 
@@ -53,6 +55,7 @@ const slow = f => { for (const p of [f.frequency, f.detune, f.Q, f.gain]) try { 
 const loop = (ctx, secs, fill) => { const sr = ctx.sampleRate, n = Math.round(secs * sr), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0); let q = 7; fill(d, n, sr, () => { q = (Math.imul(1664525, q) + 1013904223) >>> 0; return q / 2147483648 - 1; });
   let e = 0; for (const v of d) e += v * v; e = .1 / Math.sqrt(e / n); for (let i = 0; i < n; i++) d[i] *= e; return b; };
 const hush = (d, n, sr, rnd, lo, hi) => { const w = Float32Array.from({ length: n }, rnd), a = 1 - Math.exp(-2 * Math.PI * hi / sr), c = 1 - Math.exp(-2 * Math.PI * lo / sr); let y = 0, z = 0, l = 0; for (let k = 0; k < 2 * n; k++) { const i = k % n; y += a * (w[i] - y); z += a * (y - z); l += c * (z - l); d[i] = z - l; } };
+const even = d => { let e = 0; for (const v of d) e += v * v; e = 1 / Math.sqrt(e / d.length); for (let i = 0; i < d.length; i++) d[i] *= e; };
 const make = {
   // an electric fan on a shelf, turning its head from side to side
   fan(ctx) { return loop(ctx, 7.2, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 250, 1500); let top = 0; for (const v of d) top += v * v; top = Math.sqrt(top / n);
@@ -66,12 +69,20 @@ const make = {
   // a strip light that nobody has reported: twice the mains, and the buzz above it
   strip(ctx) { return loop(ctx, 5, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 1500, 5000); for (let i = 0; i < n; i++) { const t = i / sr, b = 2 * Math.PI * 100 * t; d[i] *= 1.6 * Math.max(0, Math.sin(b)) ** 6;
     for (const [m, g] of [[1, .5], [2, .5], [3, .35], [4, .3], [6, .2], [8, .15], [11, .08]]) d[i] += g * .3 * Math.sin(m * b + m * m) * (1 + .15 * Math.sin(2 * Math.PI * .6 * t)); } }); },
+  // machines that nobody is playing, still trying to be played: a thin hiss from the backs of the sets, and now and then a few notes of each one's own tune
+  games(ctx, key) { return loop(ctx, 12.3, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 7000, 14000); even(d);
+    const tune = key > 250 ? [0, 4, 7, 12, 7, 12, 16] : [12, 10, 7, 5, 3, 0], step = key > 250 ? .085 : .12, len = Math.round(step * .9 * sr);
+    for (const from of key > 250 ? [.7, 3.9, 5.2, 9.6] : [2.2, 6.8, 8.1, 11.2]) tune.forEach((t, k) => { const hz = key * 2 ** (t / 12), at = Math.round((from + k * step) * sr);
+      for (let i = 0; i < len; i++) { const p = 2 * Math.PI * hz * i / sr, up = Math.min(1, i / 60, (len - i) / 200); d[(at + i) % n] += .55 * up * (Math.sin(p) + Math.sin(3 * p) / 3 + Math.sin(5 * p) / 5); } }); }); },
+  // air conditioning for people who never open a window: a low push of air, and the fan that does the pushing
+  duct(ctx) { return loop(ctx, 8.7, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 70, 330); even(d); const turns = Math.round(97 * 8.7), slow = Math.round(.35 * 8.7);
+    for (let i = 0; i < n; i++) { const t = i / n; d[i] *= 1 + .12 * Math.sin(2 * Math.PI * slow * t); d[i] += .35 * Math.sin(2 * Math.PI * turns * t) + .2 * Math.sin(4 * Math.PI * turns * t); } }); },
   // one pipe of an organ and the fifth above it, left sounding by a weight on the key
   organ(ctx, hz) { return loop(ctx, 8, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 400, 1600); for (let i = 0; i < n; i++) d[i] *= .15;
     for (const [m, g] of [[1, 1], [1.5, .55], [2, .45], [3, .22], [4, .1]]) for (const off of [0, 3]) { const turns = Math.round(hz * m * 8) + off; for (let i = 0; i < n; i++) d[i] += g * .5 * Math.sin(2 * Math.PI * turns * i / n + off); } }); },
-  // a pump keeping the rubber ball up: a slow breath in, a slower one out, and the skin creaking at the top
-  pump(ctx) { return loop(ctx, 4.6, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 120, 700); let top = 0; for (const v of d) top += v * v; top = Math.sqrt(top / n);
-    for (let i = 0; i < n; i++) { const t = i / n, a = t < .4 ? Math.sin(Math.PI * t / .4) ** 1.5 : .6 * Math.sin(Math.PI * (t - .4) / .6) ** 1.5; d[i] *= a / top; }
+  // a pump keeping the rubber ball up: a motor that never stops, a slow breath in, a slower one out, and the skin creaking at the top
+  pump(ctx) { return loop(ctx, 4.6, (d, n, sr, rnd) => { hush(d, n, sr, rnd, 60, 380); let top = 0; for (const v of d) top += v * v; top = Math.sqrt(top / n);
+    for (let i = 0; i < n; i++) { const t = i / n, a = t < .4 ? Math.sin(Math.PI * t / .4) ** 1.5 : .6 * Math.sin(Math.PI * (t - .4) / .6) ** 1.5; const hum = 2 * Math.PI * Math.round(58 * 4.6) * t; d[i] = d[i] * (.45 + .75 * a) / top + .3 * Math.sin(hum) + .3 * Math.sin(2 * hum) + .12 * Math.sin(3 * hum); }
     let ph = 0; for (let i = Math.round(.36 * n), z = Math.round(.47 * n), a = i; i < z; i++) { const u = (i - a) / (z - a); ph += 2 * Math.PI * (210 + 130 * u + 25 * Math.sin(u * 40)) / sr; d[i] += .8 * Math.sin(Math.PI * u) * (Math.sin(ph) + .5 * Math.sin(2 * ph) + .3 * Math.sin(3 * ph)); } }); },
   // rain on one kind of surface, from the engine
   rain(ctx, what) { return PBRain.patter(ctx, what, 0).far; },
@@ -84,7 +95,7 @@ const make = {
 class Arena extends PBWorld.World {
   /* outs: where each kind of sound goes, so that the volume controls and the ducking still work. pb3d keeps four apart. */
   constructor(ctx, { outs, out }) {
-    super(ctx, { out, push: 1 });
+    super(ctx, { out, push: 0, barriers: 0 });
     this.outs = outs; this.ways = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
     this.home = 0; this.walk = 0; this.seats = new Set(); this.made = new Map();
     // pb3d keeps the echoes of the first four ways out apart, so they have to be these.

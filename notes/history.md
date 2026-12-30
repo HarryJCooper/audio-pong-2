@@ -202,3 +202,11 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - On a slow line the school now waits for its traced room. It could start without it.
 - Neighbouring lanes are at least 2.6 dB further apart than in 2.9.0 in all eleven arenas. No rally in any of the eleven matches had a wait in it.
 - Over a round of whole matches our own check recognised the place 95% of the time, and 6 of 131 stretches of speech were hard to hear. Nobody has listened to it yet.
+
+**Version 2.21.0, not finished.** Rooms that ring as they would in life, and arenas told apart by their size, walls and backgrounds. It waits for the next engine version.
+
+- Nothing about a room is exaggerated any more: how loud it answers and how long it rings are the engine's figures for real life (`push: 0`). Small hard places come up most: the garage, the bedroom and the air duct by about 12 dB, the café by 8. The biggest stone rooms hardly change, and ring a little shorter. The sewer is no longer turned down, and the cathedral no longer swells in a long rally.
+- Every hit, bounce, step and voice sets the room off in full. Before, that depended on the sound, and voices were held back. Only the rolling ball keeps less, so that you can still place it. How the ball leans to one side, grows and bends in pitch as it comes is still exaggerated on purpose.
+- Slater's recorded background had almost the same tone as Colin's. Slater's now has two machines that nobody is playing, hissing and trying out their own tunes. Colin's air pump has a motor that never stops. The Director's boardroom has air conditioning, and Gerald's sewer has more water in it.
+- The announcer is 2 dB louder when naming an arena, over the last of the menu music and the cheer.
+- Every step between neighbouring lanes is within about 1 dB of 2.20.0. Over two rounds of whole matches our own check recognised the place 90% of the time, as it did with the exaggerated echo, and 4 of 230 stretches of speech were hard to hear.

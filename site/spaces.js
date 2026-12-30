@@ -35,53 +35,53 @@ const SOAK = {
    talk: how much less of it speech gets, where the words would drown.
    engine: what changes in the shared engine, which works out for itself how loud a place rings.
    dip: how far the background falls while the ball is in play, .78 if it isn't given.
-   clear: how much of its echo the ball keeps there. wet: how much of the room there is altogether, 1 if it isn't given. bed: where the place's recording comes from, right, up and behind, and crowd: where the people are.
+   clear: how much of its echo the rolling ball keeps there. Every other sound sets the room off as it would in life, so nothing here turns a room up or down. bed: where the place's recording comes from, right, up and behind, and crowd: where the people are.
    sounds: things that are always there, each with where it is from your ears (right, up, behind), how loud, and its pitch.
    The rest are the odd things that a few of the places do, each with its level against the plain room, and those, secs, near and far
    are for the older sound only. The shared engine's rooms are traced, and nothing is added to them. */
 const SPACES = {
   far: { name: 'a timber barn full of hay, with its big doors open on to a valley',
     size: [11, 6.5, 19], you: 5, gap: 7, side: 'boards', roof: 'boards', floor: 'hay', back: 'hay', front: 'open', full: 45,
-    near: -8.5, far: -7.5, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]], engine: { bed: [[-4.5, .2, -8], [4.6, -.6, 2.5]], crowd: [2.5, .4, 4], sounds: [['wind', -3.6, 1.8, -5, .8, 262], ['wind', 4.4, 2.2, 1.5, .5, 349]] } },
+    near: -8.5, far: -7.5, ring: [[142, .22, 0], [205, .16, -3]], slaps: [-3, [.55, 0, -.5, 1800], [.86, -6, .6, 1100]], engine: { clear: .22, bed: [[-4.5, .2, -8], [4.6, -.6, 2.5]], crowd: [2.5, .4, 4], sounds: [['wind', -3.6, 1.8, -5, .8, 262], ['wind', 4.4, 2.2, 1.5, .5, 349]] } },
   mau: { name: 'a tiny tiled café where every shelf is stacked with cups',
     size: [5, 2.5, 7.5], you: 2, gap: 4, side: 'tile', roof: 'plaster', floor: 'tile', back: 'tile', front: 'tile', full: 12, secs: [.5, .7, .9, 1.05, 1, .8, .5],
-    near: -5, far: -3, talk: -4, cups: -5, engine: { bed: [[2.1, -.2, -1.4], [-2, -.5, 1.1]], crowd: [-1, .2, 1.6], clear: .2 } },
+    near: -5, far: -3, talk: -4, cups: -5, engine: { bed: [[2.1, -.2, -1.4], [-2, -.5, 1.1]], crowd: [-1, .2, 1.6], clear: .081 } },
   sla: { name: 'a low arcade of pinball machines, with their springs twanging',
     size: [10, 2.6, 16], you: 5, gap: 6, side: 'machines', roof: 'plaster', floor: 'carpet', back: 'machines', front: 'machines', full: 60, secs: [.32, .3, .26, .22, .18, .15, .12],
-    near: -9, far: -8, springs: 4, talk: -2, engine: { dip: .5, clear: .8, talk: 0, bed: [[-4.4, -.3, -3], [4.4, -.3, 2]], crowd: [0, .2, 3] } },
+    near: -9, far: -8, springs: 4, talk: -2, engine: { dip: .5, clear: .35, sounds: [['games', -4.2, .1, -3.5, .42, 330], ['games', 4.2, .1, 1.5, .3, 196]], bed: [[-4.4, -.3, -3], [4.4, -.3, 2]], crowd: [0, .2, 3] } },
   don: { name: 'a corrugated steel garage that rattles between its walls',
     size: [6.2, 4, 12], you: 3.5, gap: 6, side: 'steel', roof: 'steel', floor: 'concrete', back: 'steel', front: 'steel', full: 14, secs: [1.4, 1.7, 2, 2, 1.7, 1.2, .7],
-    near: -3.5, far: -1, talk: -4, flutter: [0, 6.2, .7], ring: [[331, 1.2, -1], [517, 1, -2], [874, .8, -3]], engine: { clear: .28, bed: [[-2.7, -.5, 1.5], [2.7, 0, -3.5]], crowd: [0, .2, 2.8] } },
+    near: -3.5, far: -1, talk: -4, flutter: [0, 6.2, .7], ring: [[331, 1.2, -1], [517, 1, -2], [874, .8, -3]], engine: { clear: .066, bed: [[-2.7, -.5, 1.5], [2.7, 0, -3.5]], crowd: [0, .2, 2.8] } },
   meg: { name: 'a brick sewer pipe that goes on for ever',
     size: [3, 3, 120], you: 40, gap: 7, side: 'brick', roof: 'brick', floor: 'concrete', back: 'open', front: 'open', full: 3, secs: [4.2, 3.9, 3.4, 2.9, 2.2, 1.3, .7],
-    near: -10.5, far: -7.5, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]], engine: { dip: .5, wet: .5, clear: .25, sounds: [['stream', .6, -1.4, -2.2, 1.3], ['drip', -.9, -1.2, -4, 1.1, 0, 1]], bed: [[-1.2, 1.1, -7], [1.1, -1.4, 4]], crowd: [0, .4, 9] } },
+    near: -10.5, far: -7.5, talk: -10, zing: [4, 38, 3], ring: [[57, 2.4, 0], [115, 2.1, 0], [171, 1.8, -2]], engine: { dip: .5, clear: .08, sounds: [['stream', .6, -1.4, -2.2, 2.4], ['drip', -.9, -1.2, -4, 1.1, 0, 1]], bed: [[-1.2, 1.1, -7], [1.1, -1.4, 4]], crowd: [0, .4, 9] } },
   sis: { name: 'a stone cathedral with a lantern tower',
     size: [24, 26, 62], you: 16, gap: 8, side: 'stone', roof: 'stone', floor: 'stone', back: 'stone', front: 'stone', full: 30, secs: [10, 9.5, 8.6, 7.2, 4.6, 2.3, 1],
-    near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { clear: .6, sounds: [['organ', 5, 3, -13, 7, 146.8]], dip: .2, talk: -12, swell: 2.5, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9] } },
+    near: -8, far: -8, talk: -10, late: .03, swell: 5, engine: { clear: .6, sounds: [['organ', 5, 3, -13, 7, 146.8]], dip: .2, swell: 0, bed: [[-9, 0, -12], [8, 0, 8]], crowd: [0, 1, 9] } },
   off: { name: 'a wet road between two blast walls, with nothing overhead',
     size: [30, 40, 90], you: 40, gap: 8, side: 'open', roof: 'open', floor: 'concrete', back: 'open', front: 'open', full: 0, secs: [.25, .25, .25, .2, .2, .15, .1],
     near: -8, far: -8, talk: -10, slaps: [12, [.235, 0, -.6, 6000], [.41, -2, .6, 4800], [.7, -6, -.7, 3600]], engine: { street: 9, sounds: [['rain', 5.5, -.4, -4.5, 1.75, 'metal'], ['rain', -4, -1.5, -1.5, .87, 'concrete'], ['rain', 1.5, -1.5, 3, .64, 'concrete']], bed: [[-3, 1.6, 1], [12, -1, -5]], crowd: [2, .3, 6] } },
   dir: { name: 'a boardroom so padded that nothing comes back at all',
-    size: [9, 3, 14], you: 4, gap: 6, side: 'wedges', roof: 'wedges', floor: 'wedges', back: 'wedges', front: 'wedges', full: 60, dead: 1, near: 0, far: 0, engine: { dip: .5, sounds: [['strip', -1.2, 1.3, -1.6, .5]], bed: [[-4, -.6, -2.5], [3.8, -.6, 2]], crowd: [0, .1, 3] } },
+    size: [9, 3, 14], you: 4, gap: 6, side: 'wedges', roof: 'wedges', floor: 'wedges', back: 'wedges', front: 'wedges', full: 60, dead: 1, near: 0, far: 0, engine: { dip: .5, sounds: [['strip', -1.2, 1.3, -1.6, .8], ['duct', 1.6, 1.2, -3, 4]], bed: [[-4, -.6, -2.5], [3.8, -.6, 2]], crowd: [0, .1, 3] } },
   mum: { name: 'a little bedroom, with everybody else on the other side of the door',
     size: [2.7, 2.3, 3.6], you: 1.1, gap: 2, side: 'plaster', roof: 'plaster', floor: 'carpet', back: 'bedding', front: 'boards', full: 6, secs: [.5, .5, .42, .3, .18, .12, .08],
-    near: -9, far: -9, talk: -5, ring: [[127, .5, 0], [191, .45, 2], [254, .4, 2], [318, .3, 1]], door: 420, engine: { dip: .5, sounds: [['fan', .9, .1, .7, .75]], bed: [[-1.1, .1, .6]], crowd: [1.1, 0, -2.2], clear: .15, talk: -4 } },
+    near: -9, far: -9, talk: -5, ring: [[127, .5, 0], [191, .45, 2], [254, .4, 2], [318, .3, 1]], door: 420, engine: { dip: .5, sounds: [['fan', .9, .1, .7, .75]], bed: [[-1.1, .1, .6]], crowd: [1.1, 0, -2.2], clear: .036 } },
   emp: { name: 'a marble throne room, so long that everything you do comes back and bows',
     size: [34, 22, 76], you: 10, gap: 9, side: 'marble', roof: 'marble', floor: 'marble', back: 'marble', front: 'marble', full: 260, secs: [4.6, 5, 5.2, 5, 3.8, 2.3, 1.1],
-    near: -5, far: -2.5, talk: -12, slaps: [3, [.38, 0, 0, 5500], [.76, -5, 0, 2500], [1.14, -10, 0, 1400], [1.52, -15, 0, 900]], stairs: [-1, .2], engine: { dip: .5, talk: -12, bed: [[13, -.8, -4], [-12, 0, 4]], crowd: [0, 1, 7], clear: .25 } },
+    near: -5, far: -2.5, talk: -12, slaps: [3, [.38, 0, 0, 5500], [.76, -5, 0, 2500], [1.14, -10, 0, 1400], [1.52, -15, 0, 900]], stairs: [-1, .2], engine: { dip: .5, bed: [[13, -.8, -4], [-12, 0, 4]], crowd: [0, 1, 7], clear: .25 } },
   cln: { name: 'the inside of a giant rubber ball',
     size: [9, 9, 9], you: 2.5, gap: 5, side: 'rubber', roof: 'rubber', floor: 'rubber', back: 'rubber', front: 'rubber', full: 0, secs: [1.3, 1.2, .95, .65, .42, .26, .13],
-    near: -9, far: -6, talk: -7, whirl: [1, 9, .6], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]], engine: { dip: .5, sounds: [['pump', 1.5, .6, 2, 1.4]], bed: [[-4, 1.5, 1], [4, .5, -2]], crowd: [0, 1.5, 2], clear: .15, talk: -11 } },
+    near: -9, far: -6, talk: -7, whirl: [1, 9, .6], ring: [[88, 1, 2], [133, .9, 2], [177, .8, 2], [262, .6, 0]], engine: { dip: .35, sounds: [['pump', 1.5, .6, 2, 5]], bed: [[-4, 1.5, 1], [4, .5, -2]], crowd: [0, 1.5, 2], clear: .085 } },
   wal: { name: 'a bare concrete squash court',
-    size: [6.4, 5.8, 9.8], you: 3, gap: 5, side: 'concrete', roof: 'concrete', floor: 'boards', back: 'concrete', front: 'concrete', full: 40, secs: [1.2, 1.2, 1.2, 1.15, 1, .8, .5], near: -4, far: -3, flutter: [-5, 9.8, .65], engine: { dip: .5 } },
+    size: [6.4, 5.8, 9.8], you: 3, gap: 5, side: 'concrete', roof: 'concrete', floor: 'boards', back: 'concrete', front: 'concrete', full: 40, secs: [1.2, 1.2, 1.2, 1.15, 1, .8, .5], near: -4, far: -3, flutter: [-5, 9.8, .65], engine: { dip: .5, clear: .17 } },
   end: { name: 'an underpass, with the traffic going over',
     size: [5, 3.2, 40], you: 14, gap: 7, side: 'concrete', roof: 'concrete', floor: 'concrete', back: 'open', front: 'open', full: 12, secs: [5, 4.8, 4.2, 3.2, 2.2, 1.3, .7],
-    near: -4, far: -2, ring: [[54, 3, 0], [107, 2.4, 0]], engine: { wet: .6 } },
+    near: -4, far: -2, ring: [[54, 3, 0], [107, 2.4, 0]], engine: { clear: .09 } },
   vent: { name: 'a thin metal air duct',
     size: [.9, .7, 30], you: 9, gap: 6, side: 'steel', roof: 'steel', floor: 'steel', back: 'open', front: 'open', full: .6, secs: [1.6, 1.6, 1.4, 1.2, 1, .8, .5],
-    near: -5, far: -3, zing: [-2, 21, .8], ring: [[190, .8, 2], [245, .7, 1], [381, .5, 0]] },
+    near: -5, far: -3, zing: [-2, 21, .8], ring: [[190, .8, 2], [245, .7, 1], [381, .5, 0]], engine: { clear: .09 } },
   sch: { name: 'a school gym',
-    size: [9, 4.5, 14], you: 4, gap: 7, side: 'plaster', roof: 'plaster', floor: 'boards', back: 'boards', front: 'boards', full: 45, secs: [.8, .95, 1.05, 1.05, .95, .75, .45], near: -9, far: -7 }
+    size: [9, 4.5, 14], you: 4, gap: 7, side: 'plaster', roof: 'plaster', floor: 'boards', back: 'boards', front: 'boards', full: 45, secs: [.8, .95, 1.05, 1.05, .95, .75, .45], near: -9, far: -7, engine: { clear: .22 } }
 };
 const dB = v => Math.pow(10, v / 20);
 const seconds = s => {                                   // how long each band takes to die away by 60 dB
