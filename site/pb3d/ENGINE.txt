@@ -1,8 +1,8 @@
-Purple Jam Audio Machine 2.58
-Taken from pitch-black-2 36f88cf. Fix faults in the engine's repository, not here. The echoes-pong files are not that commit's: they were worked out with the same tracer, 30 December 2026, from the rooms in notes/places-pong.json.
+Purple Jam Audio Machine 2.62
+Taken from pitch-black-2 1dab47d. Fix faults in the engine's repository, not here. The echoes-pong files are not that commit's: they were worked out with the same tracer, 30 December 2026, from the rooms in notes/places-pong.json.
 cfc7749b96f63bd3  LICENSE-SADIE.txt
 569847abf8581e08  NOTICE.txt
-ed6c395ee4cd217c  WORLD.md
+aed0e82674456a05  WORLD.md
 3a914b0733078dbf  ears.js
 a8f2906d19f3f377  echoes-pong.json
 c5ac20b78ea06346  echoes-pong/cln.bin
@@ -24,8 +24,8 @@ d9ea46dda21713c8  heads/H12.bin
 bf50587cdcef85f8  heads/H5.bin
 706e36a7b425c743  late.wasm
 be853bf3ed097db3  pb3d-worklet.js
-8f9ebaf87738fb6e  pb3d.js
-fd6cd770f5f9a509  pb3d.wasm
+5873416eb222423a  pb3d.js
+9c5a4218baa2d7f2  pb3d.wasm
 294540ca16e412df  rain.js
 863768c75931134f  world-worklet.js
-006f6b1d8e49618b  world.js
+ccecff4c5ed5418e  world.js

@@ -169,9 +169,6 @@ class Arena extends PBWorld.World {
     };
     one.g = () => {}; this.beds.add(one); one.move(true); return one;
   }
-  /* The engine can play a small room's deep notes apart from its ring. That puts nine more parts behind every sound, in every place, and
-     the browser clears finished parts away thousands at a time, for up to a fifth of a second, also in a rally. So not here, for now. */
-  sound() {}
   // Rooms are only worked out when somebody is about to go in.
   room(r) {
     if (this.loading) return null;
