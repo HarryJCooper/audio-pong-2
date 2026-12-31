@@ -44,7 +44,7 @@ function rooms() {
     const off = s.engine?.off || 0;
     all[id] = { x: [-w / 2 - off, w / 2 - off], z: [z + s.you - d, z + s.you], high: h, wall: made(s.engine?.wall || s.side), floor: made(s.floor), roof: made(s.roof), longest: 5, home: z,
       ...(s.dead ? { dead: true } : {}), ...(s.engine?.street ? { open: 'street', high: s.engine.street, wall: 'concrete' } : s.side === 'open' ? { open: true } : {}), ...(TRACED.has(id) ? { echo: id } : {}),
-      // an end that is open sends nothing back. From engine 2.49; before that it says nothing
+      // an end that is open sends nothing back. Needs engine 2.49 or later
       ...(s.side !== 'open' && (s.back === 'open' || s.front === 'open') ? { ends: { front: s.front === 'open', back: s.back === 'open' } } : {}) };
   });
   return all;
