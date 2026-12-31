@@ -28,7 +28,7 @@ const LOUD = .62, LEAN = 31, CURVE = 1.64, ASIDE = .75, PASS = 2, CLEAR = .36, E
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* What the engine calls the surfaces in spaces.js. The numbers are the share soaked up at 250 Hz, 1 kHz and 4 kHz. */
 const MADE = {
-  pillars: { soak: [.05, .06, .1], stop: [12, 25, 44], rough: .6 },   // a stone wall with columns and chapels along it, which breaks up what it sends back
+  pillars: { soak: [.05, .06, .1], stop: [12, 25, 44], rough: .85 },   // a stone wall with columns and chapels along it, which breaks up what it sends back
   boards: 'wood', machines: { soak: [.15, .12, .15], stop: [8, 20, 34] }, marble: 'stone', steel: 'metal', bedding: 'cloth',
   hay: { soak: [.6, .75, .9], stop: [8, 18, 30] }, rubber: { soak: [.2, .14, .3], stop: [10, 22, 40] }, wedges: 'cloth', open: 'sky'
 };
@@ -98,8 +98,8 @@ const make = {
 };
 class Arena extends PBWorld.World {
   /* outs: where each kind of sound goes, so that the volume controls and the ducking still work. pb3d keeps four apart. */
-  constructor(ctx, { outs, out }) {
-    super(ctx, { out, push: 0, barriers: 0 });
+  constructor(ctx, { outs, out, wasm }) {
+    super(ctx, { out, push: 0, barriers: 0, wasm });
     this.outs = outs; this.inlets = new Map(); this.levels = {}; this.kind = null; this.speed = 2; this.fps = 60; this.pass = PASS; this.clear = CLEAR;
     this.home = 0; this.walk = 0; this.beds = new Set(); this.made = new Map();
     // pb3d keeps the echoes of the first four ways out apart, so they have to be these.
@@ -121,7 +121,12 @@ class Arena extends PBWorld.World {
   ready(ids) {
     return Promise.all(ids.filter(id => this.all[id]).map(id => {
       if (!this.done.has(id)) this.done.set(id, this.calm().then(() => super.prepare({ rooms: { [id]: this.all[id] } })).then(async () => {
-        for (const [what, , , , , hz] of PB.spaces.all[id]?.engine?.sounds || []) { await this.calm(); if (!this.over) this.homemade(what, hz); }
+        for (const [what, , , , , hz] of PB.spaces.all[id]?.engine?.sounds || []) {
+          await this.calm();
+          // rain takes a fifth of a second or more, so the engine makes it a piece at a time, as if a room had a roof of this
+          if (what === 'rain' && globalThis.PBRain?.ready) await PBRain.ready(this.ctx, { rooms: [{ top: hz }], props: [] }, .1, () => this.calm());
+          if (!this.over) this.homemade(what, hz);
+        }
         const r = this.space.byId[id], v = this.rooms.get(r);
         if (v && r !== this.here && !v.on && ![...this.sources].some(s => s.sends.has(r))) { v.end(); this.rooms.delete(r); }
       }));
@@ -164,6 +169,9 @@ class Arena extends PBWorld.World {
     };
     one.g = () => {}; this.beds.add(one); one.move(true); return one;
   }
+  /* The engine can play a small room's deep notes apart from its ring. That puts nine more parts behind every sound, in every place, and
+     the browser clears finished parts away thousands at a time, for up to a fifth of a second, also in a rally. So not here, for now. */
+  sound() {}
   // Rooms are only worked out when somebody is about to go in.
   room(r) {
     if (this.loading) return null;
@@ -215,7 +223,7 @@ class Arena extends PBWorld.World {
     const was = this.kind, leaned = this.leaning;
     this.kind = kind;
     try {
-      const first = { ref: o.ref, wet: o.wet, echo: o.echo, travel: o.travel || 0, plain: o.speech, g: 1, kind, round: !!o.round, width: o.width || 0,
+      const first = { ref: o.ref, wet: o.wet, echo: o.echo, travel: o.travel || 0, plain: o.speech, g: 1, kind, round: !!o.round, width: o.width || 0, clip: o.clip,
         ...(o.speech ? { facing: Math.atan2(-o.x, o.z || -.001) } : {}) };   // people talk to you, so the wall behind you gets most of it
       this.put(first, o); this.leaning = first.lean;
       const s = this.play(sound, first), update = s.update;
@@ -266,8 +274,9 @@ try { off = new URLSearchParams(location.search).has('oldsound'); } catch {}
 async function open(ctx, o) {
   if (off || !globalThis.PBWorld || !ctx.audioWorklet || !globalThis.WebAssembly) return null;
   const nowhere = ctx.createGain();
-  await PBWorld.create(ctx, { out: nowhere, fit: { profile: o.profile } });   // loads the engine
-  return new Arena(ctx, o).open();
+  // Loads the engine. `wasm` is its player for a room's echo. It sounds the same as the browser's own parts, costs less, and leaves fewer of them to clear away.
+  const { wasm } = await PBWorld.create(ctx, { out: nowhere, fit: { profile: o.profile } });
+  return new Arena(ctx, { ...o, wasm }).open();
 }
 PB.arenas = { open, rooms, version: globalThis.PBWorld?.version };
 }

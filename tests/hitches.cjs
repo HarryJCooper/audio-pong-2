@@ -1,5 +1,5 @@
 /* Does anything hold up a frame while the ball is in play? node tests/hitches.cjs URL [arena ...]
-   Prints, for each arena, the engine's longest step and the longest task, before and during rallies. */
+   Prints every wait in a rally and every long one between points, with the time and the score, then for each arena the engine's longest step and the longest wait. */
 const pw=require(process.env.PLAYWRIGHT_MODULE||'playwright'),[,,url,...only]=process.argv;
 (async()=>{
   const b=await pw.chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),p=await b.newPage(),errors=[];
@@ -8,9 +8,10 @@ const pw=require(process.env.PLAYWRIGHT_MODULE||'playwright'),[,,url,...only]=pr
   await p.evaluate(()=>{
     window.H={when:'opening',step:{},task:{}};const top=(o,k,v)=>{if(!(o[k]>=v))o[k]=Math.round(v*10)/10;};
     const W=PBWorld.World.prototype;for(const n of ['listener','frame','load']){const f=W[n];if(f)W[n]=function(...a){window.HW=this;const t=performance.now();try{return f.apply(this,a);}finally{top(H.step,H.when+' '+n,performance.now()-t);}};}
-    new PerformanceObserver(l=>{for(const e of l.getEntries())top(H.task,H.when,e.duration);}).observe({entryTypes:['longtask']});
+    new PerformanceObserver(l=>{for(const e of l.getEntries()){top(H.task,H.when,e.duration);(window.TT||=[]).push([e.startTime,e.duration,H.when,AP.C?.score+'']);}}).observe({entryTypes:['longtask']});
   });
   await p.click('#begin');await p.waitForFunction(()=>window.AP&&PB.ctx?.state==='running'&&PB.inEngine()&&AP.onTap&&document.querySelector('#pad').dataset.m==='menu',{},{timeout:120000});
+  
   const out=await p.evaluate(async only=>{
     const nap=ms=>new Promise(r=>setTimeout(r,ms)),out={title:H};
     for(const id of only.length?only:FOES.map(f=>f.id)){
@@ -20,5 +21,5 @@ const pw=require(process.env.PLAYWRIGHT_MODULE||'playwright'),[,,url,...only]=pr
       H.score=AP.C?.score;PB.cancel();await nap(600);
     }return out;
   },only);
-  for(const k in out)console.log(k,JSON.stringify(out[k]));console.log('errors',errors.length?errors:'none');await b.close();
+  const TT=await p.evaluate(()=>TT);for(const [at,d,when,sc] of TT)if(d>100||when==='rally')console.log('TASK',d,'at',Math.round(at),when,sc);for(const k in out)console.log(k,JSON.stringify(out[k]));console.log('errors',errors.length?errors:'none');await b.close();
 })();
