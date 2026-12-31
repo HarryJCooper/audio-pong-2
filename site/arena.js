@@ -24,7 +24,7 @@
 'use strict';
 {
 const PB = globalThis.PB || (globalThis.PB = {});
-const LOUD = .62, LEAN = 31, CURVE = 1.64, ASIDE = .75, PASS = 2, CLEAR = .36, EAR = 1.6, APART = 400, BED = .75, CROWD = 1.2;
+const LOUD = .62, LEAN = 31, CURVE = 1.64, ASIDE = .75, PASS = 2, CLEAR = .36, EAR = 1.6, EASE = .88, APART = 400, BED = .75, CROWD = 1.2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* What the engine calls the surfaces in spaces.js. The numbers are the share soaked up at 250 Hz, 1 kHz and 4 kHz. */
 const MADE = {
@@ -188,10 +188,10 @@ class Arena extends PBWorld.World {
   visit(ids) { const { home, walk } = this; for (const id of ids) { this.home = this.prepare(id).home; this.stand(0); } this.home = home; this.stand(walk); }
   prepare(id) { const r = this.space.byId[id]; this.room(r); return r; }
   /* A hit or a step sets the whole room ringing, as in life, and in a small hard room that ring would hide the ball as it sets off.
-     So the sound itself is softer there, by up to 9 dB, and never the ring alone. How strongly a room rings comes from the engine. */
+     So the sound itself is softer there, by up to 9 dB and 1 more everywhere, and never the ring alone. How strongly a room rings comes from the engine. */
   tame() {
-    const r = this.here, own = PB.spaces.all[this.spot]?.engine?.tame; if (own) return own; if (!r?.E) return 1;
-    return 10 ** (-clamp((10 * Math.log10((r.E[0] + r.E[1]) / 2 + 1e-9) + 4) * .75, 0, 9) / 20);
+    const r = this.here, own = PB.spaces.all[this.spot]?.engine?.tame; if (own) return own * EASE; if (!r?.E) return EASE;
+    return 10 ** (-clamp((10 * Math.log10((r.E[0] + r.E[1]) / 2 + 1e-9) + 4) * .75, 0, 9) / 20) * EASE;
   }
   /* go into a place. What is playing comes along, and the last place's echo fades as this one's begins */
   goInto(id) { const r = this.prepare(id); this.home = r.home; this.box = null; this.stand(); this.clear = PB.spaces.all[id]?.engine?.clear ?? CLEAR; this.spot = id; for (const q of this.beds) q.move(); return r; }

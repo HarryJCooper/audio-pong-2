@@ -244,3 +244,12 @@ The files in `rights/` other than `check_release.py`, and `tests/evidence/`, are
 - Rallies still don't freeze. In two runs against all eleven opponents the only waits over 50 ms, of 82 and 106 ms, came in the first quarter of a minute after the title page. That is the game making the arenas' own sounds. Five minutes of matches had none.
 - It takes about 5% more computing than 2.23.0, and about a fifth less than 2.22.0. `tests/cost.cjs` now takes the names of arenas, so that versions can be compared by turns.
 - Every step between neighbouring lanes is at least 2.8 dB wider than in 2.9.0, and at most 1.9 dB narrower than in 2.20.0. The ball stands as clear of a hit's ring as in 2.23.0, or clearer. Over two rounds of whole matches 7 of 268 stretches of speech were hard to hear, and our own check recognised the place 90% of the time. Nobody has listened to this version yet, and it hasn't been tried on a phone.
+
+**Version 2.25.0, 31 December.** The echo follows the ball, on engine 2.71. 2.24.0 is commit 7a9a363 and passed its sound check.
+
+- An arena's echo now changes with every few centimetres that you or the ball moves, as it does in a real room. Up to 2.24.0 the ball's echo changed in strength and side, but was otherwise the same wherever it was. In rooms that make up their own ring, the first hundredths of a second now reach both ears alike.
+- Everything that isn't a mouth, a horn or a radio is now marked as sounding all ways (`MOUTHS` in `site/engine.js`): bats, bells, doors and bricks as well as the ball and the steps. The engine sends 1.5 dB less of the rest into a room.
+- With that, hits covered the ball by about 1 dB more than in 2.24.0. So every hit and step is 1 dB softer (`EASE` in `site/arena.js`), and the ball stands as clear of them as before. The echo itself was not turned down.
+- It takes about a seventh less computing than 2.24.0 (24.6% of a processor core against 28.7%, fifteen measurements each, by turns).
+- There was no wait of over 50 ms in any rally against the eleven opponents. One of 122 ms came between two points, seven seconds after the title page. Five minutes of matches had none.
+- Every step between neighbouring lanes is at least 2.6 dB wider than in 2.9.0, and at most 2.6 dB narrower than in 2.20.0 (1.9 in 2.24.0). The narrowest is in the Cosy Bean Café. Over two rounds of whole matches 8 of 261 stretches of speech were hard to hear, and our own check recognised the place 90% of the time. Nobody has listened to this version yet, and it hasn't been tried on a phone.
